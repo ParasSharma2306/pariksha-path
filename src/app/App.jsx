@@ -1,0 +1,235 @@
+import { lazy, Suspense, useEffect } from 'react'
+import { carryOver } from '../engine/planner'
+import { store, update, useAppState, useSaveStatus } from '../storage/store'
+import { endPhase, pauseTimer, startTimer } from './actions'
+import { useData } from './data'
+import { go, setNav, TABS, useNav } from './nav'
+import { applyTheme } from './theme'
+import { Bar, Icon } from '../ui/kit'
+import { subjectProgress } from '../engine/subject'
+import { Setup } from '../features/setup'
+import { Today } from '../features/today'
+import { beep, Clock } from '../features/timer'
+import { Syllabus } from '../features/syllabus'
+
+const loadPractice = () => import('../features/practice')
+const loadProgress = () => import('../features/progress')
+const Practice = lazy(loadPractice)
+const Progress = lazy(loadProgress)
+// Fetch the other tabs once the first screen is up, so they open at once.
+setTimeout(() => {
+  void loadPractice()
+  void loadProgress()
+}, 1500)
+const About = lazy(() => import('../features/about'))
+const Palette = lazy(() => import('../features/palette'))
+const Settings = lazy(() => import('../features/settings'))
+export const TAB_NAME = { today: 'Today', syllabus: 'Syllabus', practice: 'Practice', progress: 'Progress' }
+
+function takeChallenge() {
+  const raw = window.__challenge || location.hash.slice(1)
+  window.__challenge = ''
+  if (location.hash) history.replaceState(null, '', location.pathname)
+  if (raw.startsWith('c=')) go('practice', undefined, { quick: raw })
+}
+
+function SaveBadge() {
+  const s = useSaveStatus()
+  const text = { loading: 'Loading', saved: 'Saved', saving: 'Saving', off: 'Not saving', error: 'Save failed' }[s]
+  return (
+    <span className={`save ${s}`} role="status">
+      <i aria-hidden="true" />
+      {text}
+    </span>
+  )
+}
+function StorageNotice() {
+  const s = useSaveStatus()
+  if (s === 'off')
+    return (
+      <p className="notice bad" role="alert">
+        <b>Your progress is not being saved.</b>{' '}
+        {store.problem ||
+          'This browser is blocking storage. Private windows and old browsers do this. Open the site in a normal, up-to-date browser window, or download a backup from Progress before you close this page.'}
+      </p>
+    )
+  if (s === 'error')
+    return (
+      <p className="notice bad" role="alert">
+        <b>The last change could not be saved.</b> We will keep trying. If your phone is full, free some space and keep
+        this page open.
+      </p>
+    )
+  if (store.repaired)
+    return (
+      <p className="notice">
+        The last save was cut off, so your previous save was loaded. A very recent change may be missing.
+      </p>
+    )
+  return null
+}
+
+export function App() {
+  const state = useAppState(),
+    nav = useNav(),
+    { day, missing, subjects } = useData()
+  useEffect(() => {
+    applyTheme(state.prefs)
+  }, [state.prefs])
+  useEffect(() => {
+    const mq = matchMedia('(prefers-color-scheme: dark)'),
+      re = () => applyTheme(store.state.prefs)
+    mq.addEventListener('change', re)
+    addEventListener('hashchange', takeChallenge)
+    takeChallenge()
+    return () => {
+      mq.removeEventListener('change', re)
+      removeEventListener('hashchange', takeChallenge)
+    }
+  }, [])
+  useEffect(() => {
+    if (state.carriedOn !== day) update((s) => ({ ...s, tasks: carryOver(s.tasks, day), carriedOn: day }))
+  }, [day, state.carriedOn])
+  const timer = state.timer
+  useEffect(() => {
+    if (!timer?.endsAt) return
+    const t = setInterval(() => {
+      if (Date.now() >= timer.endsAt) {
+        clearInterval(t)
+        beep()
+        endPhase(timer.id)
+      }
+    }, 500)
+    return () => clearInterval(t)
+  }, [timer])
+  useEffect(() => {
+    const key = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        if (store.state.profile.ready) setNav({ dialog: 'palette' })
+        return
+      }
+      const el = e.target
+      if (
+        e.code !== 'Space' ||
+        e.repeat ||
+        el.closest('input,textarea,select,button,a,summary,dialog,[contenteditable]')
+      )
+        return
+      const t = store.state.timer
+      if (t) {
+        e.preventDefault()
+        if (t.endsAt) pauseTimer()
+        else startTimer(t)
+      }
+    }
+    addEventListener('keydown', key)
+    return () => removeEventListener('keydown', key)
+  }, [])
+
+  if (!state.profile.ready && nav.page !== 'about')
+    return (
+      <main className="setup">
+        <StorageNotice />
+        <Setup />
+      </main>
+    )
+  const wait = <p className="empty">Loading</p>
+  const title = nav.page === 'about' ? 'About' : TAB_NAME[nav.page]
+  const openSubject = (id) => {
+    if (nav.page === 'practice') setNav({ subject: id })
+    else go('syllabus', undefined, { subject: id })
+  }
+  return (
+    <div className="shell">
+      <a
+        className="skip"
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault()
+          document.getElementById('main')?.focus()
+        }}
+      >
+        Skip to content
+      </a>
+      <header className="top">
+        <img className="logo" src="/icon.svg" alt="" width="32" height="32" />
+        <h1>{title}</h1>
+        <SaveBadge />
+        {timer?.endsAt && (
+          <button className="mini" onClick={() => go('today', 'focus')} aria-label="Open the running timer">
+            <Clock timer={timer} />
+          </button>
+        )}
+        <button className="icon search" aria-label="Search and commands" onClick={() => setNav({ dialog: 'palette' })}>
+          <Icon name="search" />
+          <span className="wide-only">
+            Search <kbd>Ctrl K</kbd>
+          </span>
+        </button>
+        <button className="icon" aria-label="Theme and settings" onClick={() => setNav({ dialog: 'settings' })}>
+          <Icon name="settings" />
+        </button>
+      </header>
+      <div className="side">
+        <p className="brand">
+          <img src="/icon.svg" alt="" width="34" height="34" />
+          Pariksha Path
+        </p>
+        <nav className="tabs" aria-label="Main">
+          {TABS.map((t) => (
+            <button key={t} aria-current={nav.page === t ? 'page' : undefined} onClick={() => go(t)}>
+              <i>
+                <Icon name={t} />
+              </i>
+              <span>{TAB_NAME[t]}</span>
+            </button>
+          ))}
+        </nav>
+        <nav className="side-subjects" aria-label="Subjects">
+          <h2>Subjects</h2>
+          {subjects.map((s) => {
+            const v = subjectProgress(s, state),
+              on =
+                (nav.page === 'syllabus' || nav.page === 'practice') &&
+                s.id === (subjects.find((x) => x.id === nav.subject) ?? subjects[0]).id
+            return (
+              <button key={s.id} aria-current={on ? 'true' : undefined} onClick={() => openSubject(s.id)}>
+                <span>{s.name}</span>
+                <small>{Math.round(v * 100)}%</small>
+                <Bar value={v} label={s.name} />
+              </button>
+            )
+          })}
+        </nav>
+      </div>
+      <main id="main" tabIndex={-1}>
+        <StorageNotice />
+        {missing.length > 0 && (
+          <p className="notice">
+            Some chapter lists have not loaded yet. Connect to the internet once and they will be kept for offline use.
+          </p>
+        )}
+        <div className="page" key={nav.page}>
+          {nav.page === 'today' && <Today />}
+          {nav.page === 'syllabus' && <Syllabus />}
+          <Suspense fallback={wait}>
+            {nav.page === 'practice' && <Practice />}
+            {nav.page === 'progress' && <Progress />}
+            {nav.page === 'about' && <About />}
+          </Suspense>
+        </div>
+      </main>
+      <footer>
+        Unofficial. Not affiliated with CBSE or NCERT.{' '}
+        <button className="link" onClick={() => go('about')}>
+          About and privacy
+        </button>
+      </footer>
+      <Suspense fallback={null}>
+        {nav.dialog === 'palette' && <Palette />}
+        {nav.dialog === 'settings' && <Settings />}
+      </Suspense>
+    </div>
+  )
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <title>Pariksha Path</title>
+    <meta
+      name="description"
+      content="See where your next marks are. A free, unofficial study tracker and practice site for CBSE Classes 9 to 12."
+    />
+    <meta name="theme-color" content="#f3f6f1" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Pariksha Path" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      // Keep challenge links out of page addresses before anything else can read them.
+      window.__challenge = location.hash.slice(1)
+      if (location.hash || location.search) history.replaceState(null, '', location.pathname)
+    </script>
+    <script defer src="https://umami.parassharma.in/script.js" data-website-id="2318b9ac-d23c-4b38-bc15-fcf47b4745c4"></script>
+    <style>
+      html {
+        background: #f3f6f1;
+        color: #16241f;
+        font-family: system-ui, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        html {
+          background: #101816;
+          color: #e6efea;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Pariksha Path needs JavaScript to run. It works offline after the first visit.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

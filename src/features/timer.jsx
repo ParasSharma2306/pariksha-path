@@ -1,0 +1,196 @@
+import { useEffect, useState } from 'react'
+import { endPhase, newTimer, pauseTimer, setTimer, startTimer } from '../app/actions'
+import { useData } from '../app/data'
+import { useAppState } from '../storage/store'
+import { Icon, NumberInput, Seg } from '../ui/kit'
+
+const PRESETS = [
+  [15, 3],
+  [25, 5],
+  [45, 10],
+  [60, 10],
+]
+let audio = null
+/** Phones allow sound only after a tap, so the start button wakes this up. */
+export const wakeSound = () => {
+  try {
+    audio ??= new AudioContext()
+    void audio.resume()
+  } catch {
+    /* no sound */
+  }
+}
+export function beep() {
+  navigator.vibrate?.([200, 100, 200])
+  if (!audio) return
+  const o = audio.createOscillator(),
+    g = audio.createGain(),
+    t = audio.currentTime
+  o.frequency.value = 660
+  g.gain.setValueAtTime(0.2, t)
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.8)
+  o.connect(g).connect(audio.destination)
+  o.start(t)
+  o.stop(t + 0.8)
+}
+const leftOf = (t) => (t.endsAt ? Math.max(0, t.endsAt - Date.now()) : t.left)
+export function Clock({ timer }) {
+  const [, tick] = useState(0)
+  useEffect(() => {
+    if (!timer.endsAt) return
+    const i = setInterval(() => tick((n) => n + 1), 500)
+    return () => clearInterval(i)
+  }, [timer.endsAt])
+  const s = Math.ceil(leftOf(timer) / 1000)
+  return (
+    <span className="clock">
+      {String(Math.floor(s / 60)).padStart(2, '0')}:{String(s % 60).padStart(2, '0')}
+    </span>
+  )
+}
+
+function Dial({ timer: t }) {
+  const [, tick] = useState(0)
+  useEffect(() => {
+    if (!t.endsAt) return
+    const i = setInterval(() => tick((n) => n + 1), 1000)
+    return () => clearInterval(i)
+  }, [t.endsAt])
+  const whole = (t.phase === 'focus' ? t.focus : t.rest) * 60_000
+  return (
+    <div className="timer" style={{ '--p': 1 - leftOf(t) / whole }}>
+      <Clock timer={t} />
+    </div>
+  )
+}
+
+export function FocusTimer() {
+  const state = useAppState(),
+    { subjects, chapterName } = useData()
+  const t = state.timer ?? newTimer(25, 5)
+  const preset = PRESETS.find(([f, r]) => f === t.focus && r === t.rest)
+  const [custom, setCustom] = useState(!preset)
+  const subject = subjects.find((s) => s.id === t.subjectId)
+  const fresh = !t.endsAt && t.left === (t.phase === 'focus' ? t.focus : t.rest) * 60_000
+  const link = { subjectId: t.subjectId, chapterId: t.chapterId, taskId: t.taskId }
+  const task = state.tasks.find((x) => x.id === t.taskId)
+  const len = (f, r) => setTimer(newTimer(f, r, link))
+  return (
+    <section className="card" id="focus" aria-label="Focus timer">
+      <div className="row between">
+        <h2>{t.phase === 'focus' ? 'Focus' : 'Break'}</h2>
+        <kbd className="wide-only">Space starts and pauses</kbd>
+      </div>
+      <Dial timer={t} />
+      <div className="row center">
+        {t.endsAt ? (
+          <button className="main" onClick={pauseTimer}>
+            <Icon name="pause" />
+            Pause
+          </button>
+        ) : (
+          <button
+            className="main"
+            onClick={() => {
+              wakeSound()
+              startTimer(t)
+            }}
+          >
+            <Icon name="play" />
+            {fresh ? 'Start' : 'Resume'}
+          </button>
+        )}
+        <button onClick={() => len(t.focus, t.rest)}>
+          <Icon name="reset" />
+          Reset
+        </button>
+        <button
+          onClick={() => {
+            if (state.timer) endPhase(t.id)
+            else setTimer({ ...t, phase: 'break', left: t.rest * 60_000 })
+          }}
+        >
+          <Icon name="skip" />
+          Skip
+        </button>
+      </div>
+      {fresh && t.phase === 'focus' && (
+        <>
+          <Seg
+            label="Timer length in minutes"
+            value={custom ? 'custom' : `${t.focus}/${t.rest}`}
+            onChange={(v) => {
+              setCustom(v === 'custom')
+              if (v !== 'custom') {
+                const [f, r] = v.split('/').map(Number)
+                len(f, r)
+              }
+            }}
+            options={[...PRESETS.map(([f, r]) => [`${f}/${r}`, `${f}/${r}`]), ['custom', 'Custom']]}
+          />
+          {custom && (
+            <div className="row">
+              <label className="field">
+                <span>Focus minutes</span>
+                <NumberInput
+                  label="Focus minutes"
+                  min={1}
+                  max={180}
+                  value={t.focus}
+                  onChange={(v) => v && len(v, t.rest)}
+                />
+              </label>
+              <label className="field">
+                <span>Break minutes</span>
+                <NumberInput
+                  label="Break minutes"
+                  min={1}
+                  max={60}
+                  value={t.rest}
+                  onChange={(v) => v && len(t.focus, v)}
+                />
+              </label>
+            </div>
+          )}
+        </>
+      )}
+      {task ? (
+        <p>
+          Working on: <b>{task.title}</b>
+        </p>
+      ) : (
+        <div className="grid2">
+          <label className="field">
+            <span>Subject</span>
+            <select
+              value={t.subjectId ?? ''}
+              onChange={(e) => setTimer({ ...t, subjectId: e.target.value || undefined, chapterId: undefined })}
+            >
+              <option value="">Not linked</option>
+              {subjects.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="field">
+            <span>Chapter</span>
+            <select
+              disabled={!subject}
+              value={t.chapterId ?? ''}
+              onChange={(e) => setTimer({ ...t, chapterId: e.target.value || undefined })}
+            >
+              <option value="">Any chapter</option>
+              {subject?.chapters.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {chapterName(c.id)}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+      )}
+    </section>
+  )
+}
