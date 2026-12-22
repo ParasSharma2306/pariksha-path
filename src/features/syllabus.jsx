@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { allDone, confidence, edit, patch, tick } from '../app/actions'
+import { allDone, confidence, edit, patch, remove, tick } from '../app/actions'
 import { useData } from '../app/data'
 import { setNav, useNav, useSeg } from '../app/nav'
 import { nice } from '../engine/dates'
@@ -7,6 +7,8 @@ import { uid } from '../engine/planner'
 import { averageMastery } from '../engine/subject'
 import { store, update, useAppState } from '../storage/store'
 import { Bar, Dialog, Empty, Field, Icon, Seg, SubjectSelect } from '../ui/kit'
+import { petals } from '../ui/petals'
+import { Rest } from '../ui/rest'
 import { checksOf, setChecks } from './checks'
 import { MarksMap } from './marksmap'
 import { SubjectPicker } from './setup'
@@ -20,7 +22,7 @@ function ChapterRow({ c, onEdit }) {
   const st = useAppState().chapters[c.id]
   const all = !!(st?.study && st.pyq && st.rev)
   return (
-    <li className="chapter">
+    <li className="chapter" data-all={all}>
       <div className="row between">
         <div>
           <b>{c.name}</b>
@@ -41,7 +43,10 @@ function ChapterRow({ c, onEdit }) {
             key={k}
             aria-pressed={!!st?.[k]}
             title={st?.[k] ? `Ticked ${nice(st[k])}` : undefined}
-            onClick={() => tick(c.id, k)}
+            onClick={(e) => {
+              if (!st?.[k] && ['study', 'pyq', 'rev'].every((x) => x === k || st?.[x])) petals(e.currentTarget)
+              tick(c.id, k)
+            }}
           >
             <Icon name={st?.[k] ? 'check' : 'plus'} size={15} />
             {{ study: 'Study', pyq: 'PYQs', rev: 'Revision' }[k]}
@@ -61,7 +66,14 @@ function ChapterRow({ c, onEdit }) {
             </button>
           ))}
         </div>
-        <button aria-pressed={all} aria-label={`All done: ${c.name}`} onClick={() => allDone(c.id)}>
+        <button
+          aria-pressed={all}
+          aria-label={`All done: ${c.name}`}
+          onClick={(e) => {
+            if (!all) petals(e.currentTarget)
+            allDone(c.id)
+          }}
+        >
           {all ? 'Clear' : 'All done'}
         </button>
       </div>
@@ -227,9 +239,9 @@ function Cards({ s }) {
           </select>
         </Field>
         {!list.length && (
-          <Empty>
+          <Rest>
             Ready-made cards are not available yet. They appear once two people have checked them. You can add your own.
-          </Empty>
+          </Rest>
         )}
         <ul className="cards">
           {list.map((c) => {
@@ -240,11 +252,7 @@ function Cards({ s }) {
                   <summary>{c.front}</summary>
                   <p>{c.back}</p>
                   {!mine && c.reviewers.length < 2 && <small className="tag">Unreviewed</small>}
-                  {mine && (
-                    <button onClick={() => update((x) => ({ ...x, cards: x.cards.filter((o) => o.id !== c.id) }))}>
-                      Delete card
-                    </button>
-                  )}
+                  {mine && <button onClick={() => remove('cards', c.id, 'Card')}>Delete card</button>}
                 </details>
               </li>
             )

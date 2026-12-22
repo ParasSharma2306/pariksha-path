@@ -1,7 +1,9 @@
-import { memo, useEffect, useRef, useState } from 'react'
+import { memo, useEffect, useId, useRef, useState } from 'react'
+import { Auto } from './auto'
 import { Icon } from './kit'
-import { useFonts, useWidth } from './measure'
-import { bigText, isWide, PHONE, planRoad, PLANTS, WIDE } from './road-plan'
+import { useFonts, useSize } from './measure'
+import { goalSpot } from './road-goal'
+import { bigText, heroFrame, planRoad, PLANTS } from './road-plan'
 
 /** A kilometre stone: straight sides, rounded top, painted cap. x and y are its bottom left corner. */
 function Stone({ x, y, w, h }) {
@@ -29,19 +31,6 @@ export function Milestone({ n }) {
   )
 }
 
-/** You, seen from behind. Drawn in a 40 by 44 box standing on its bottom edge. */
-export const Auto = () => (
-  <>
-    <ellipse cx="20" cy="43" rx="19" ry="2.500" fill="#000" opacity="0.3" />
-    <path d="M4 33h6v10H4zM30 33h6v10h-6z" fill="#0c0f10" />
-    <path d="M3 20h34v15q0 3-3 3H6q-3 0-3-3z" fill="#1f8a55" />
-    <path d="M5 21V11Q5 2 20 2T35 11V21z" fill="#ffc20e" />
-    <path d="M10 9.500h20V17H10z" fill="#1d2326" />
-    <path d="M3 21h34v2H3z" fill="#0f5a36" />
-    <path d="M14 28h12v5H14z" fill="#fff" />
-    <path d="M5 26h5v4H5zM30 26h5v4h-5z" fill="#f04a3e" />
-  </>
-)
 const Tree = ({ kind }) =>
   kind === 'palm' ? (
     <path d="M19 44q3-14 0-27-7-3-13 4 2-10 12-9-6-6-12-3 6-8 14 0 6-9 14-3-7 0-11 5 11-1 14 9-7-8-14-4 3 14 0 28z" />
@@ -67,13 +56,14 @@ const hills = (W, base, tall, seed) => {
   return `${d}V${base}Z`
 }
 
+const plateBox = ({ x, y, w, h }) => ({ x, y, width: w, height: h, rx: 3 })
 const BLANK = { id: '', name: '', note: '', days: 0, value: 0 }
 
 /** Rolls the road while it is on screen, at about 30 frames a second. */
-function useDriving(on, svg, W, count) {
+function useDriving(on, svg, W, count, view) {
   useEffect(() => {
     if (!on) return
-    const { s, clearOf } = planRoad(W, Array(count).fill(BLANK)),
+    const { s, clearOf } = planRoad(W, Array(count).fill(BLANK), view),
       el = svg.current,
       dash = el.querySelector('.dash'),
       kerb = el.querySelector('.kerb'),
@@ -99,7 +89,7 @@ function useDriving(on, svg, W, count) {
       watch.disconnect()
       cancelAnimationFrame(id)
     }
-  }, [on, svg, W, count])
+  }, [on, svg, W, count, view?.H])
 }
 export function useCalm() {
   const q = '(prefers-reduced-motion: reduce)',
@@ -116,35 +106,60 @@ export function useCalm() {
 /**
  * The road to the exam. Each stop is a milestone, nearest first: { id, name, days, note, value, text }.
  * The road leading up to a stone turns yellow as that paper's syllabus is covered.
+ * With `view`, it is an empty road that fills its parent, and `goal` (0 to 1) brings one last stone closer.
  */
-export function Road({ stops, near, moving, rich, onToggle }) {
+export function Road({ stops = [], near, moving, rich, onToggle, onPick, view, goal }) {
   const box = useRef(null),
-    W = useWidth(box),
+    [W, high] = useSize(box),
     calm = useCalm(),
     [solid, setSolid] = useState(false)
   useFonts()
+  const open = view && { ...view, H: high },
+    ready = W > 0 && (!view || high > 0),
+    plan = ready && !view ? planRoad(W, stops) : null,
+    same = { W, stops, near, view: open, goal }
+  // The part of the picture each paper takes up, so it can be tapped.
+  const spot = (i) => {
+    const b = i ? plan?.stones[i - 1] : plan?.big
+    if (!b) return null
+    const l = Math.min(b.x, b.plate?.x ?? b.x),
+      r = Math.max(b.x + b.w, b.plate ? b.plate.x + b.plate.w : 0)
+    return { left: l, width: r - l, top: b.y - b.h, height: b.h + 4 }
+  }
   return (
     <section
-      className="road"
+      className={view ? 'road open' : 'road'}
       data-solid={solid}
-      aria-label="Your road to the exams"
+      aria-label={view ? undefined : 'Your road to the exams'}
+      aria-hidden={view ? true : undefined}
       ref={box}
-      style={{ height: (isWide(W || innerWidth) ? WIDE : PHONE).H }}
+      style={view ? undefined : { height: heroFrame(W || innerWidth).H }}
     >
-      {W > 0 && <Scene W={W} stops={stops} near={near} moving={moving && !calm && !solid} />}
-      {W > 0 && rich && !calm && <Solid W={W} stops={stops} near={near} moving={moving} onShow={setSolid} />}
-      <ol className="sr" aria-label="Papers ahead">
-        {stops.map((s) => (
-          <li key={s.id}>{s.text}</li>
-        ))}
-      </ol>
+      {ready && <Scene {...same} moving={moving && !calm && !solid} />}
+      {ready && rich && !calm && <Solid {...same} moving={moving} onShow={setSolid} />}
+      {!view && (
+        <ol className="stops" aria-label="Papers ahead">
+          {stops.map((s, i) => (
+            <li key={s.id}>
+              {onPick && s.name && spot(i) ? (
+                <button style={spot(i)} onClick={() => onPick(s.id)}>
+                  <span className="sr">{s.text} Open its syllabus.</span>
+                </button>
+              ) : (
+                <span className="sr">{s.text}</span>
+              )}
+            </li>
+          ))}
+        </ol>
+      )}
       {onToggle && !calm && (
         <button
-          className="icon"
+          className={moving ? 'icon' : 'icon still'}
           aria-label={moving ? 'Stop the moving road' : 'Start the moving road'}
           onClick={onToggle}
         >
           <Icon name={moving ? 'pause' : 'play'} size={18} />
+          {!moving && <span aria-hidden="true">Drive</span>}
         </button>
       )}
     </section>
@@ -158,11 +173,11 @@ const canSolid = () => {
   return !!gl
 }
 /** The same road in 3D. It loads after the page is usable and takes over from the drawing. */
-function Solid({ W, stops, near, moving, onShow }) {
+function Solid({ W, stops, near, view, goal, moving, onShow }) {
   const box = useRef(null),
     road = useRef(null),
     latest = useRef(null)
-  latest.current = { W, stops, near, moving }
+  latest.current = { W, stops, near, view, goal, moving }
   useEffect(() => {
     let live = true
     const start = async () => {
@@ -191,25 +206,40 @@ function Solid({ W, stops, near, moving, onShow }) {
       onShow(false)
     }
   }, [onShow])
-  const key = JSON.stringify([W, stops, near])
+  const key = JSON.stringify([W, stops, near, view])
   useEffect(() => road.current?.update(latest.current), [key])
   useEffect(() => road.current?.drive(moving), [moving])
+  useEffect(() => road.current?.goal(goal), [goal])
   return <div className="solid" ref={box} aria-hidden="true" />
 }
-const Backdrop = memo(function Backdrop({ W, count }) {
-  const { s, clearOf } = planRoad(W, Array(count).fill(BLANK)),
+const Backdrop = memo(function Backdrop({ W, count, H: tall, at, horizon, car, sun: size }) {
+  const id = useId(),
+    { s, clearOf } = planRoad(W, Array(count).fill(BLANK), tall && { H: tall, at, horizon, car, sun: size }),
     { H, top, sun, mid, strip } = s
   return (
     <>
-      <path d={`M0 0H${W}V${top + 1}H0Z`} fill="var(--sky)" />
+      <linearGradient id={id} x2="0" y2="1">
+        <stop style={{ stopColor: 'var(--high)' }} />
+        <stop offset="1" style={{ stopColor: 'var(--sky)' }} />
+      </linearGradient>
+      <path d={`M0 0H${W}V${top + 1}H0Z`} fill={`url(#${id})`} />
       <g className="stars" fill="#fff">
         {Array.from({ length: Math.round(W / 22) }, (_, i) => (
           <circle key={i} cx={(i * 97.3) % W} cy={4 + ((i * 41.7) % (top * 0.6))} r={i % 3 ? 0.7 : 1.2} />
         ))}
       </g>
       <circle cx={mid(top) + sun * 0.4} cy={top - sun * 0.25} r={sun} className="sun" />
-      <path d={hills(W, top + 1, s.wide ? 40 : 24, 1.4)} className="far" />
-      <path d={hills(W, top + 1, s.wide ? 24 : 14, 4)} className="mid" />
+      <g className="clouds">
+        {[0.12, 0.42, 0.9].map((x, i) => (
+          <path
+            key={x}
+            transform={`translate(${W * x} ${top * (0.3 + 0.16 * i)}) scale(${(s.wide ? 1.3 : 0.8) - i * 0.15})`}
+            d="M-34 6q-9 0-9-7t11-6q3-11 15-9 8-9 18-1 12-3 14 8 11 0 10 8t-10 7z"
+          />
+        ))}
+      </g>
+      <path d={hills(W, top + 1, Math.min(top * 0.55, s.wide ? 40 : 24), 1.4)} className="far" />
+      <path d={hills(W, top + 1, Math.min(top * 0.35, s.wide ? 24 : 14), 4)} className="mid" />
       <path d={`M0 ${top}H${W}V${H}H0Z`} fill="var(--ground)" />
       <path d={strip(H, top, -2.6, -1.75) + strip(H, top, 1.6, 2.3)} className="field" />
       {PLANTS.map((p, i) => (
@@ -225,15 +255,17 @@ const Backdrop = memo(function Backdrop({ W, count }) {
     </>
   )
 })
-function Scene({ W, stops, near, moving }) {
+function Scene({ W, stops, near, view, goal, moving }) {
   const svg = useRef(null),
-    { s, parts, at, carSize, carX, big, stones } = planRoad(W, stops),
+    { s, parts, at, carSize, carX, big, stones } = planRoad(W, stops, view),
     { H, span, strip } = s,
     z = carSize / 40
-  useDriving(moving, svg, W, stops.length)
+  useDriving(moving, svg, W, stops.length, view)
+  const last = goal === undefined ? null : goalSpot(s, goal)
   return (
     <svg ref={svg} width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
-      <Backdrop W={W} count={stops.length} />
+      <Backdrop W={W} count={stops.length} {...view} />
+      {last && <Stone x={last.x - last.w / 2} y={last.y} w={last.w} h={last.w * 1.16} />}
       {parts.map(({ id, a, b, to, value }) => (
         <g key={id}>
           {parts.length > 1 && (
@@ -260,6 +292,7 @@ function Scene({ W, stops, near, moving }) {
           <text className="km" x={p.x + p.w / 2} y={p.y - p.h * 0.15} fontSize={p.kmSize} textAnchor="middle">
             {p.days}
           </text>
+          <rect {...plateBox(p.plate)} className="plate" />
           <g textAnchor={p.right ? 'start' : 'end'} className="sign">
             {p.lines.map((t, i) => (
               <text key={t} x={p.tx} y={p.ty - (p.lines.length - 1 - i) * p.fs * 1.05} fontSize={p.fs} fontWeight="700">
@@ -272,22 +305,26 @@ function Scene({ W, stops, near, moving }) {
           </g>
         </g>
       ))}
-      <ellipse cx={big.x + big.w / 2} cy={big.y} rx={big.w * 0.6} ry={big.w * 0.06} opacity="0.3" />
-      <Stone {...big} />
-      <g textAnchor="middle" fill="var(--stone-ink)">
-        {bigText(near, big.w, s.wide).map((l, i) => (
-          <text
-            key={i}
-            x={big.x + big.w / 2}
-            y={big.y - l.y}
-            fontSize={l.size}
-            fontWeight={l.weight}
-            fontFamily={l.font}
-          >
-            {l.t}
-          </text>
-        ))}
-      </g>
+      {big && (
+        <>
+          <ellipse cx={big.x + big.w / 2} cy={big.y} rx={big.w * 0.6} ry={big.w * 0.06} opacity="0.3" />
+          <Stone {...big} />
+          <g textAnchor="middle" fill="var(--stone-ink)">
+            {bigText(near, big.w, s.wide).map((l, i) => (
+              <text
+                key={i}
+                x={big.x + big.w / 2}
+                y={big.y - l.y}
+                fontSize={l.size}
+                fontWeight={l.weight}
+                fontFamily={l.font}
+              >
+                {l.t}
+              </text>
+            ))}
+          </g>
+        </>
+      )}
     </svg>
   )
 }

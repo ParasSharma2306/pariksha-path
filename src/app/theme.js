@@ -1,4 +1,7 @@
-/** Every theme also carries its own road: the ground beside it, the asphalt, and the milestone cap. */
+/**
+ * Every theme also carries its own road: the ground beside it, the asphalt, the milestone cap,
+ * the sky from its top (`high`) down to the horizon (`sky`), and what is in the air. `chart` draws lines on graphs.
+ */
 export const THEMES = [
   {
     id: 'trail',
@@ -14,7 +17,10 @@ export const THEMES = [
     ground: '#00573f',
     asphalt: '#33393d',
     cap: '#ffc20e',
-    sky: '#cfe4e6',
+    sky: '#e8f3e4',
+    high: '#8fc6d8',
+    chart: '#008a5e',
+    weather: 'birds',
   },
   {
     id: 'night',
@@ -30,7 +36,10 @@ export const THEMES = [
     ground: '#0b3a2c',
     asphalt: '#191e21',
     cap: '#f2b90f',
-    sky: '#121c26',
+    sky: '#23404a',
+    high: '#070d18',
+    chart: '#1fa97a',
+    weather: 'stars',
   },
   {
     id: 'dusk',
@@ -46,7 +55,10 @@ export const THEMES = [
     ground: '#2c2552',
     asphalt: '#13111f',
     cap: '#ffc46b',
-    sky: '#4b3260',
+    sky: '#c0607c',
+    high: '#251b4a',
+    chart: '#8f79f0',
+    weather: 'fireflies',
   },
   {
     id: 'monsoon',
@@ -62,7 +74,10 @@ export const THEMES = [
     ground: '#17507f',
     asphalt: '#2f3942',
     cap: '#ffc20e',
-    sky: '#b7c9d6',
+    sky: '#d3dee4',
+    high: '#7f98ab',
+    chart: '#1f5f99',
+    weather: 'rain',
   },
   {
     id: 'marigold',
@@ -78,7 +93,10 @@ export const THEMES = [
     ground: '#5b4310',
     asphalt: '#332c20',
     cap: '#ffb01f',
-    sky: '#fbdfa8',
+    sky: '#fff1d0',
+    high: '#f6bf5f',
+    chart: '#8a4b00',
+    weather: 'petals',
   },
   {
     id: 'contrast',
@@ -95,6 +113,9 @@ export const THEMES = [
     asphalt: '#262626',
     cap: '#ffe14d',
     sky: '#000000',
+    high: '#000000',
+    chart: '#b08600',
+    weather: 'none',
   },
 ]
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
@@ -136,14 +157,17 @@ export function applyTheme(p) {
     asphalt: t.asphalt,
     cap: t.cap,
     sky: t.sky,
+    high: t.high,
+    chart: t.chart,
     accent,
     on,
   }))
     el.style.setProperty(`--${k}`, v)
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', t.bg)
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', t.ground)
   el.style.colorScheme = t.dark ? 'dark' : 'light'
   el.dataset.motion = String(p.motion && !p.lowPower)
   el.dataset.hover = String(p.hover && !p.lowPower)
   el.toggleAttribute('data-theme-dark', t.dark)
   el.dataset.low = String(p.lowPower)
+  el.dataset.weather = t.weather
 }

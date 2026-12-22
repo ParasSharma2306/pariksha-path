@@ -1,21 +1,23 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
-import { addTask, active, newTimer, patch, startTimer } from '../app/actions'
+import { addTask, active, patch } from '../app/actions'
 import { useData } from '../app/data'
 import { install, installed, isApple, useInstall } from '../app/install'
-import { go, useNav, useSeg } from '../app/nav'
+import { go, setNav, still, useNav, useSeg } from '../app/nav'
 import { daysBetween, inDays, mins, nice, timeRange } from '../engine/dates'
 import { streak } from '../engine/planner'
 import { answerReview } from '../engine/revision'
 import { suggestions, topThree } from '../engine/score'
 import { subjectProgress } from '../engine/subject'
 import { store, update, useAppState } from '../storage/store'
-import { Empty, Icon, Seg, useWide } from '../ui/kit'
+import { Empty, Icon, Odo, Seg, Trip, useWide } from '../ui/kit'
+import { Rest } from '../ui/rest'
 import { Milestone, Road } from '../ui/road'
 import { stonesShown } from '../ui/road-plan'
 import { downloadBackup } from './backup'
 import { checksOf } from './checks'
 import { Planner, TaskDialog, TaskRow, usePlan } from './planner'
-import { FocusTimer, wakeSound } from './timer'
+import { toast } from '../ui/toast'
+import { drive, FocusTimer } from './timer'
 
 const SavedQuestion = lazy(() => import('./saved-question'))
 
@@ -104,8 +106,7 @@ export function Today() {
     plan = usePlan(),
     nav = useNav()
   const [seg, setSeg] = useSeg('today', 'day'),
-    [edit, setEdit] = useState(null),
-    [msg, setMsg] = useState('')
+    [edit, setEdit] = useState(null)
   const ideas = useMemo(() => topThree(suggestions(subjects, state, examDays, day)), [subjects, state, day])
   const papers = subjects
     .map((s) => ({ s, e: exam(s.id) }))
@@ -124,8 +125,8 @@ export function Today() {
   const wide = useWide()
   useEffect(() => {
     if (nav.seg.today === 'focus') {
-      document.getElementById('focus')?.scrollIntoView({ block: 'center' })
-      setSeg('day')
+      setNav({ seg: { ...nav.seg, today: 'day' } })
+      document.getElementById('focus')?.scrollIntoView({ block: 'center', behavior: still() ? 'auto' : 'smooth' })
     }
   }, [nav.seg.today])
   const tabs = <Seg views label="Today views" value={seg === 'focus' ? 'day' : seg} onChange={setSeg} options={VIEWS} />
@@ -189,6 +190,12 @@ export function Today() {
           Add
         </button>
       </div>
+      {tasks.length > 0 && (
+        <Trip
+          value={tasks.filter((t) => t.done).length / tasks.length}
+          label={`${tasks.filter((t) => t.done).length} of ${tasks.length} tasks done`}
+        />
+      )}
       {tasks.length ? (
         <ul className="tasks">
           {tasks.map((t) => (
@@ -196,7 +203,7 @@ export function Today() {
           ))}
         </ul>
       ) : (
-        <Empty>No tasks yet. Add one, or use “Plan my day”.</Empty>
+        <Rest>No tasks yet. Add one, or use “Plan my day”.</Rest>
       )}
     </section>
   )
@@ -208,6 +215,7 @@ export function Today() {
           <Road
             stops={stops}
             near={near}
+            onPick={(id) => go('syllabus', 'map', { subject: id })}
             rich={!state.prefs.lowPower}
             moving={state.prefs.motion && !state.prefs.lowPower}
             onToggle={
@@ -219,7 +227,11 @@ export function Today() {
           <p className="road-key">
             <span>
               <i className="swatch" aria-hidden="true" />
-              Syllabus covered, <b>{Math.round(progress * 100)}%</b> overall
+              Syllabus covered,{' '}
+              <b>
+                <Odo>{Math.round(progress * 100)}</Odo>%
+              </b>{' '}
+              overall
             </span>
             {more > 0 ? (
               <button className="ghost" onClick={() => setSeg('exams')}>
@@ -227,8 +239,12 @@ export function Today() {
               </button>
             ) : (
               run > 0 && (
-                <span>
-                  <b>{run}</b> day streak
+                <span className="streak">
+                  <Icon name="flame" size={17} />
+                  <b>
+                    <Odo>{run}</Odo>
+                  </b>{' '}
+                  day streak
                 </span>
               )
             )}
@@ -266,7 +282,7 @@ export function Today() {
                       aria-label={
                         has ? `${i.name} is in today’s plan` : `Add ${i.name} to today’s plan, ${i.minutes} min`
                       }
-                      onClick={() =>
+                      onClick={() => {
                         addTask({
                           date: day,
                           title: `${i.action} ${i.name}`,
@@ -274,9 +290,11 @@ export function Today() {
                           chapterId: i.chapterId,
                           minutes: i.minutes,
                         })
-                      }
+                        toast(`Added to today’s plan, ${i.minutes} min.`)
+                      }}
                     >
-                      {has ? 'Added' : 'Add'}
+                      {has && <Icon name="check" size={18} />}
+                      <span>{has ? 'Added' : 'Add'}</span>
                     </button>
                   </li>
                 )
@@ -285,14 +303,7 @@ export function Today() {
           </section>
           <div className="quick">
             {!wide && (
-              <button
-                className="main"
-                onClick={() => {
-                  wakeSound()
-                  startTimer(newTimer(25, 5))
-                  go('today', 'focus')
-                }}
-              >
+              <button className="main" onClick={() => drive(25)}>
                 <Icon name="play" size={18} />
                 25 min focus
               </button>
@@ -300,14 +311,13 @@ export function Today() {
             <button
               onClick={() => {
                 const n = plan([day])
-                setMsg(n ? `Added ${n} ${n === 1 ? 'task' : 'tasks'} for today.` : 'Today is already full.')
+                toast(n ? `Added ${n} ${n === 1 ? 'task' : 'tasks'} for today.` : 'Today is already full.')
               }}
             >
               Plan my day
             </button>
             <button onClick={() => go('practice')}>Practice test</button>
           </div>
-          {msg && <p role="status">{msg}</p>}
           {!wide && todo}
         </div>
         <div className="col rail">

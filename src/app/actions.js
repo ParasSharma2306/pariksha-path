@@ -2,7 +2,8 @@ import { addDays, daysBetween, today } from '../engine/dates'
 import { uid } from '../engine/planner'
 import { firstDue } from '../engine/revision'
 import { noEdits } from '../engine/subject'
-import { update } from '../storage/store'
+import { store, update } from '../storage/store'
+import { toast } from '../ui/toast'
 
 export const active = (s, day) => ({ ...s, activity: { ...s.activity, [day]: (s.activity[day] ?? 0) + 1 } })
 export const patch = (x) => update((s) => ({ ...s, ...x }))
@@ -52,7 +53,18 @@ export const toggleTask = (id) => {
     return t.done ? n : active(n, day)
   })
 }
-export const removeTask = (id) => update((s) => ({ ...s, tasks: s.tasks.filter((t) => t.id !== id) }))
+/** Deletes from a list in the saved state, and offers to put it back in the same place. */
+export function remove(key, id, what) {
+  const at = store.state[key].findIndex((x) => x.id === id),
+    item = store.state[key][at]
+  if (!item) return
+  update((s) => ({ ...s, [key]: s[key].filter((x) => x.id !== id) }))
+  toast(`${what} deleted.`, () =>
+    update((s) =>
+      s[key].some((x) => x.id === id) ? s : { ...s, [key]: [...s[key].slice(0, at), item, ...s[key].slice(at)] },
+    ),
+  )
+}
 
 /** A logged mistake also joins the revision queue. */
 export function logMistakes(list, examOf) {

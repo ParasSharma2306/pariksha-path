@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { active, logMistakes } from '../app/actions'
 import { useData } from '../app/data'
-import { setNav, useNav } from '../app/nav'
+import { setNav, useBack, useNav } from '../app/nav'
 import { buildPaper, buildSections, decodeChallenge, paperMinutes, sectionSources, sources } from '../engine/paper'
 import { uid } from '../engine/planner'
 import { newSeed } from '../engine/rng'
@@ -9,7 +9,9 @@ import { examined } from '../engine/subject'
 import { DIFFICULTIES, DIFFICULTY_LABEL, REASONS } from '../engine/constants'
 import { waitingFor } from '../generators'
 import { update, useAppState } from '../storage/store'
-import { Empty, Field, NumberInput, Seg, SubjectSelect } from '../ui/kit'
+import { Empty, Field, NumberInput, Odo, Seg, SubjectSelect, Trip } from '../ui/kit'
+import { petals } from '../ui/petals'
+import { toast } from '../ui/toast'
 import { REPO, Steps } from './question'
 
 const MODES = [
@@ -26,12 +28,31 @@ const TYPE = {
   case: 'case study',
 }
 
+/** The paper being answered. It stays here while you look at another tab, until you leave it. */
+const desk = { paper: null, parts: {} }
+function useDesk(name, first) {
+  const [v, set] = useState(() => (name in desk.parts ? desk.parts[name] : (desk.parts[name] = first())))
+  return [
+    v,
+    (x) => {
+      desk.parts[name] = x
+      set(x)
+    },
+  ]
+}
+
 export default function Practice() {
   const { subjects } = useData(),
     nav = useNav(),
-    [paper, setPaper] = useState(null),
+    [paper, putPaper] = useState(desk.paper),
     [bad, setBad] = useState(false),
     [open, setOpen] = useState(null)
+  const setPaper = (p) => {
+    desk.paper = p
+    desk.parts = {}
+    putPaper(p)
+    scrollTo(0, 0)
+  }
   const quick = nav.quick
   useEffect(() => {
     if (!quick) return
@@ -365,16 +386,17 @@ const asText = (p, key) =>
 function PaperView({ paper, onExit }) {
   const { exam, subject } = useData(),
     state = useAppState()
-  const [pick, setPick] = useState({}),
-    [shown, setShown] = useState([]),
-    [done, setDone] = useState(false),
+  const [pick, setPick] = useDesk('pick', () => ({})),
+    [shown, setShown] = useDesk('shown', () => []),
+    [done, setDone] = useDesk('done', () => false),
     [key, setKey] = useState(false),
-    [marks, setMarks] = useState({}),
+    [marks, setMarks] = useDesk('marks', () => ({})),
     [msg, setMsg] = useState(''),
     [link, setLink] = useState(''),
-    [saved, setSaved] = useState(false)
-  const [end] = useState(() => (paper.minutes ? Date.now() + paper.minutes * 60_000 : 0)),
+    [saved, setSaved] = useDesk('saved', () => false)
+  const [end] = useDesk('end', () => (paper.minutes ? Date.now() + paper.minutes * 60_000 : 0)),
     [now, setNow] = useState(Date.now)
+  useBack(true, onExit)
   const timed = !!paper.minutes
   useEffect(() => {
     if (!end || done) return
@@ -391,6 +413,7 @@ function PaperView({ paper, onExit }) {
         ? q.marks
         : 0
       : q.steps.reduce((a, s, k) => a + (marks[i]?.steps[k] ? s.marks : 0), 0)
+  const answered = paper.questions.filter((q, i) => see(i) || pick[i] !== undefined).length
   const score = paper.questions.reduce((a, q, i) => a + got(q, i), 0)
   const setMark = (i, x) =>
     setMarks({ ...marks, [i]: { steps: marks[i]?.steps ?? [], reason: marks[i]?.reason ?? 'silly', ...x } })
@@ -398,9 +421,9 @@ function PaperView({ paper, onExit }) {
   const copy = async (t, ok) => {
     try {
       await navigator.clipboard.writeText(t)
-      setMsg(ok)
+      toast(ok)
     } catch {
-      setMsg('Copying is blocked in this browser.')
+      toast('Copying is blocked in this browser.')
     }
   }
   const share = () => {
@@ -468,6 +491,12 @@ function PaperView({ paper, onExit }) {
         </Field>
       )}
       {msg && <p role="status">{msg}</p>}
+      <div className="paper-trip no-print">
+        <Trip value={answered / paper.questions.length} label={`${answered} of ${paper.questions.length} answered`} />
+        <small aria-hidden="true">
+          {answered} of {paper.questions.length}
+        </small>
+      </div>
       <ol className="questions">
         {paper.questions.map((q, i) => (
           <li key={i}>
@@ -569,12 +598,21 @@ function PaperView({ paper, onExit }) {
         {done || shown.length === paper.questions.length ? (
           <>
             <p className="count">
-              <b>{score}</b>
+              <b>
+                <Odo>{score}</Odo>
+              </b>
               <span>
                 of {paper.total} marks<small>Check your steps honestly, then save.</small>
               </span>
             </p>
-            <button className="main" disabled={saved} onClick={save}>
+            <button
+              className="main"
+              disabled={saved}
+              onClick={(e) => {
+                petals(e.currentTarget)
+                save()
+              }}
+            >
               {saved ? 'Saved' : 'Save score and mistakes'}
             </button>
           </>

@@ -1,29 +1,30 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { carryOver } from '../engine/planner'
 import { store, update, useAppState, useSaveStatus } from '../storage/store'
 import { endPhase, pauseTimer, startTimer } from './actions'
 import { useData } from './data'
 import { go, setNav, TABS, useNav } from './nav'
+import { ready } from './ready'
 import { applyTheme } from './theme'
-import { Bar, Icon } from '../ui/kit'
+import { AutoSide } from '../ui/auto'
+import { Bar, Icon, useMarker } from '../ui/kit'
+import { Toaster } from '../ui/toast'
 import { subjectProgress } from '../engine/subject'
 import { Setup } from '../features/setup'
 import { Today } from '../features/today'
 import { beep, Clock } from '../features/timer'
 import { Syllabus } from '../features/syllabus'
 
-const loadPractice = () => import('../features/practice')
-const loadProgress = () => import('../features/progress')
-const Practice = lazy(loadPractice)
-const Progress = lazy(loadProgress)
-// Fetch the other tabs once the first screen is up, so they open at once.
+const Practice = ready(() => import('../features/practice'))
+const Progress = ready(() => import('../features/progress'))
+const About = ready(() => import('../features/about'))
+const Palette = ready(() => import('../features/palette'))
+const Settings = ready(() => import('../features/settings'))
+const Drive = ready(() => import('../features/drive'))
+// Fetch the rest once the first screen is up, so everything opens at once.
 setTimeout(() => {
-  void loadPractice()
-  void loadProgress()
-}, 1500)
-const About = lazy(() => import('../features/about'))
-const Palette = lazy(() => import('../features/palette'))
-const Settings = lazy(() => import('../features/settings'))
+  for (const part of [Practice, Progress, Drive, Settings, Palette]) part.fetch().catch(() => {})
+}, 1200)
 export const TAB_NAME = { today: 'Today', syllabus: 'Syllabus', practice: 'Practice', progress: 'Progress' }
 
 function takeChallenge() {
@@ -33,6 +34,27 @@ function takeChallenge() {
   if (raw.startsWith('c=')) go('practice', undefined, { quick: raw })
 }
 
+/** The four tabs. On phones you drive along the top of the bar to the tab you choose. */
+function Tabs({ page }) {
+  const [ref, at] = useMarker(page)
+  return (
+    <nav className="tabs" aria-label="Main" ref={ref}>
+      {at && (
+        <i className="marker" style={at}>
+          <AutoSide size={34} />
+        </i>
+      )}
+      {TABS.map((t) => (
+        <button key={t} aria-current={page === t ? 'page' : undefined} onClick={() => go(t)}>
+          <i>
+            <Icon name={t} />
+          </i>
+          <span>{TAB_NAME[t]}</span>
+        </button>
+      ))}
+    </nav>
+  )
+}
 function SaveBadge() {
   const s = useSaveStatus()
   const text = { loading: 'Loading', saved: 'Saved', saving: 'Saving', off: 'Not saving', error: 'Save failed' }[s]
@@ -152,7 +174,7 @@ export function App() {
         <h1>{title}</h1>
         <SaveBadge />
         {timer?.endsAt && (
-          <button className="mini" onClick={() => go('today', 'focus')} aria-label="Open the running timer">
+          <button className="mini" onClick={() => setNav({ dialog: 'drive' })} aria-label="Open the running timer">
             <Clock timer={timer} />
           </button>
         )}
@@ -171,16 +193,7 @@ export function App() {
           <img src="/icon.svg" alt="" width="34" height="34" />
           Pariksha Path
         </p>
-        <nav className="tabs" aria-label="Main">
-          {TABS.map((t) => (
-            <button key={t} aria-current={nav.page === t ? 'page' : undefined} onClick={() => go(t)}>
-              <i>
-                <Icon name={t} />
-              </i>
-              <span>{TAB_NAME[t]}</span>
-            </button>
-          ))}
-        </nav>
+        <Tabs page={nav.page} />
         {nav.page !== 'practice' && (
           <nav className="side-subjects" aria-label="Subjects">
             <h2>Subjects</h2>
@@ -228,7 +241,9 @@ export function App() {
       <Suspense fallback={null}>
         {nav.dialog === 'palette' && <Palette />}
         {nav.dialog === 'settings' && <Settings />}
+        {nav.dialog === 'drive' && <Drive />}
       </Suspense>
+      <Toaster />
     </div>
   )
 }

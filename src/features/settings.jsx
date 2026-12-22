@@ -1,10 +1,33 @@
 import { patch } from '../app/actions'
 import { install, installed, isApple, useInstall } from '../app/install'
-import { setNav } from '../app/nav'
+import { reveal, setNav } from '../app/nav'
 import { resolveTheme, THEMES } from '../app/theme'
 import { emptyState } from '../storage/migrate'
 import { store, useAppState } from '../storage/store'
 import { Dialog, Switch } from '../ui/kit'
+
+function Postcard({ t }) {
+  const id = `card-${t.id}`
+  return (
+    <svg viewBox="0 0 120 64" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <linearGradient id={id} x2="0" y2="1">
+        <stop stopColor={t.high} />
+        <stop offset="1" stopColor={t.sky} />
+      </linearGradient>
+      <path d="M0 0h120v40H0z" fill={`url(#${id})`} />
+      <circle cx="78" cy="29" r="9" fill={t.dark && t.id !== 'dusk' ? '#f3ecd2' : t.cap} />
+      <path
+        d="M0 40V30q16-10 32-2t30-5 30 6 28-7v18z"
+        style={{ fill: `color-mix(in srgb, ${t.ground} 45%, ${t.sky})` }}
+      />
+      <path d="M0 37q60-5 120 0v27H0z" fill={t.ground} />
+      <path d="M68 36h5l24 28H46z" fill={t.asphalt} stroke={t.id === 'contrast' ? '#fff' : 'none'} />
+      <path d="M70.500 38L72 64" stroke="#fff" strokeWidth="1.800" strokeDasharray="4 4" />
+      <path d="M14 58V41q0-7 9-7t9 7v17z" fill="#fff" />
+      <path d="M14 43v-2q0-7 9-7t9 7v2z" fill={t.cap} />
+    </svg>
+  )
+}
 
 export default function Settings() {
   const p = useAppState().prefs,
@@ -14,19 +37,22 @@ export default function Settings() {
     <Dialog title="Theme and settings" onClose={() => setNav({ dialog: null })}>
       <div className="stack">
         <div className="themes" role="group" aria-label="Theme">
-          <button aria-pressed={p.theme === 'auto'} onClick={() => set({ theme: 'auto', accent: null })}>
-            Match my phone
+          <button
+            className="auto-theme"
+            aria-pressed={p.theme === 'auto'}
+            onClick={(e) => reveal(e, () => set({ theme: 'auto', accent: null }))}
+          >
+            Match my device
           </button>
           {THEMES.map((t) => (
             <button
               key={t.id}
               aria-pressed={p.theme === t.id}
-              onClick={() => set({ theme: t.id, accent: null })}
-              style={{ background: t.card, color: t.ink, borderColor: t.accent }}
+              onClick={(e) => reveal(e, () => set({ theme: t.id, accent: null }))}
+              style={{ background: t.card, color: t.ink }}
             >
-              <i style={{ background: t.ground }} />
-              <i style={{ background: t.cap }} />
-              {t.name}
+              <Postcard t={t} />
+              <span>{t.name}</span>
             </button>
           ))}
         </div>
@@ -50,7 +76,7 @@ export default function Settings() {
           label="Low-power mode"
           on={p.lowPower}
           set={(lowPower) => set({ lowPower })}
-          hint="Turns off all movement and shadows."
+          hint="Turns off all movement, 3D and shadows."
         />
         <button onClick={() => set(emptyState().prefs)}>Reset theme</button>
         {!installed() &&

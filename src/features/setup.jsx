@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { loadPack, PACKS, officialExam } from '../app/data'
-import { go } from '../app/nav'
+import { go, head, useBack } from '../app/nav'
 import { installed, isApple } from '../app/install'
 import { nice } from '../engine/dates'
 import { buildSubject, examined } from '../engine/subject'
-import { store, update } from '../storage/store'
-import { Seg } from '../ui/kit'
+import { store, update, useAppState } from '../storage/store'
+import { Odo, Seg } from '../ui/kit'
+import { petals } from '../ui/petals'
+import { Road } from '../ui/road'
 import { ImportBackup } from './backup'
 import { MapTiles } from './marksmap'
 
@@ -80,7 +82,10 @@ function Preview({ cls }) {
           <p role="status">
             {done.length ? (
               <>
-                <b className="km">{sum(groups.filter((g) => done.includes(g.id)))}</b> of {sum(groups)} marks covered
+                <b className="km">
+                  <Odo>{sum(groups.filter((g) => done.includes(g.id)))}</Odo>
+                </b>{' '}
+                of {sum(groups)} marks covered
               </>
             ) : (
               <>Class {cls} Maths. Tap what you have finished.</>
@@ -88,9 +93,13 @@ function Preview({ cls }) {
           </p>
           <MapTiles
             groups={groups}
-            shape={innerWidth < 1100 ? 0.68 : 0.74}
+            shape={innerWidth < 1100 ? 0.62 : 0.74}
             of={(g) => (done.includes(g.id) ? 1 : 0)}
-            onPick={(g) => setDone(done.includes(g.id) ? done.filter((x) => x !== g.id) : [...done, g.id])}
+            here={groups.find((g) => !done.includes(g.id))?.id}
+            onPick={(g, el) => {
+              if (!done.includes(g.id)) petals(el, 26)
+              setDone(done.includes(g.id) ? done.filter((x) => x !== g.id) : [...done, g.id])
+            }}
           />
         </>
       )}
@@ -98,12 +107,23 @@ function Preview({ cls }) {
   )
 }
 
+const HORIZON =
+  innerWidth < 1100 ? { horizon: 0.6, at: 0.8, car: 0.73, sun: 0.7 } : { horizon: 0.6, at: 0.66, car: 0.75 }
+const SKYLINE = { horizon: 0.74, at: 0.72, car: 0.98 }
+
 export function Setup() {
   const [step, setStep] = useState(0),
     [cls, setCls] = useState(10),
     [stream, setStream] = useState(''),
     [subjects, setSubjects] = useState(CORE[10]),
     [mins, setMins] = useState('120')
+  const { lowPower } = useAppState().prefs
+  const turn = (to) => {
+    head(step, to)
+    setStep(to)
+    scrollTo(0, 0)
+  }
+  useBack(step > 0, () => turn(0))
   const pickClass = (c) => {
     setCls(c)
     setStream(c > 10 ? 'pcm' : '')
@@ -128,6 +148,7 @@ export function Setup() {
   return (
     <section className={step ? 'subjects' : 'welcome'}>
       <div className="pitch">
+        <Road view={step ? SKYLINE : HORIZON} moving rich={!lowPower} />
         <p className="brand">
           <img src="/icon.svg" width="28" height="28" alt="" />
           Pariksha Path
@@ -141,7 +162,8 @@ export function Setup() {
               {[9, 10, 11, 12].map((c) => (
                 <button key={c} aria-pressed={cls === c} onClick={() => pickClass(c)}>
                   <span className="sr">Class </span>
-                  {c}
+                  <small aria-hidden="true">Class</small>
+                  <b>{c}</b>
                 </button>
               ))}
             </div>
@@ -173,7 +195,7 @@ export function Setup() {
               </>
             )}
             <div className="row go">
-              <button className="main" onClick={() => setStep(1)}>
+              <button className="main" onClick={() => turn(1)}>
                 Choose subjects
               </button>
               <button onClick={() => done(true)}>Skip setup</button>
@@ -203,7 +225,7 @@ export function Setup() {
               <button className="main" disabled={!subjects.length} onClick={() => done()}>
                 Start
               </button>
-              <button onClick={() => setStep(0)}>Back</button>
+              <button onClick={() => turn(0)}>Back</button>
             </div>
           </>
         )}

@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { newTimer, patch, startTimer } from '../app/actions'
+import { patch } from '../app/actions'
 import { useData } from '../app/data'
 import { go, setNav } from '../app/nav'
 import { THEMES } from '../app/theme'
 import { store } from '../storage/store'
 import { Dialog } from '../ui/kit'
 import { downloadBackup } from './backup'
-import { wakeSound } from './timer'
+import { drive } from './timer'
 
 export default function Palette() {
   const { subjects } = useData(),
@@ -32,11 +32,7 @@ export default function Palette() {
     {
       name: 'Start 25 minutes of focus',
       hint: 'Do',
-      run: () => {
-        wakeSound()
-        startTimer(newTimer(25, 5))
-        go('today', 'focus')
-      },
+      run: () => drive(25),
     },
     { name: 'Download backup', hint: 'Do', run: downloadBackup },
     { name: 'Theme and settings', hint: 'Do', run: () => setNav({ dialog: 'settings' }) },

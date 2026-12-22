@@ -1,13 +1,13 @@
 import { useState } from 'react'
-import { addTask, editTask, newTimer, removeTask, startTimer, toggleTask } from '../app/actions'
+import { addTask, editTask, remove, toggleTask } from '../app/actions'
 import { useData } from '../app/data'
-import { go } from '../app/nav'
 import { addDays, mins, nice, weekOf } from '../engine/dates'
 import { generatePlan, mockAverage, weekStats } from '../engine/planner'
 import { suggestions } from '../engine/score'
 import { store, update, useAppState } from '../storage/store'
-import { Bar, Dialog, Field, Icon, NumberInput } from '../ui/kit'
-import { wakeSound } from './timer'
+import { Bar, Dialog, Field, Icon, NumberInput, Odo } from '../ui/kit'
+import { toast } from '../ui/toast'
+import { drive } from './timer'
 
 export function usePlan() {
   const { subjects, day, exam, examDays } = useData()
@@ -25,14 +25,7 @@ export function usePlan() {
     return made.length
   }
 }
-const start = (t) => {
-  wakeSound()
-  const old = store.state.timer
-  startTimer(
-    newTimer(old?.focus ?? 25, old?.rest ?? 5, { subjectId: t.subjectId, chapterId: t.chapterId, taskId: t.id }),
-  )
-  go('today', 'focus')
-}
+const start = (t) => drive(null, { subjectId: t.subjectId, chapterId: t.chapterId, taskId: t.id })
 
 export function TaskRow({ task, days, onEdit }) {
   const { subject } = useData()
@@ -161,7 +154,7 @@ export function TaskDialog({ task, date, onClose }) {
             <button
               type="button"
               onClick={() => {
-                removeTask(task.id)
+                remove('tasks', task.id, 'Task')
                 onClose()
               }}
             >
@@ -180,14 +173,13 @@ export function Planner() {
     plan = usePlan()
   const [at, setAt] = useState(day),
     [open, setOpen] = useState(null),
-    [over, setOver] = useState(''),
-    [msg, setMsg] = useState('')
+    [over, setOver] = useState('')
   const week = weekOf(at),
     st = weekStats(state.tasks, state.sessions, at),
     next = [...week, ...weekOf(addDays(at, 7))].filter((d) => d >= day)
   const top = Math.max(1, ...st.bySubject.map((x) => x.minutes))
   const say = (n) =>
-    setMsg(
+    toast(
       n
         ? `Added ${n} ${n === 1 ? 'task' : 'tasks'}.`
         : 'Nothing to add. These days are already full, or every chapter is planned.',
@@ -228,7 +220,6 @@ export function Planner() {
           Fills each day up to your target. Subjects with lower mock marks get more time. Unfinished tasks move to the
           next day.
         </p>
-        {msg && <p role="status">{msg}</p>}
         <div className="week">
           {week.map((d) => {
             const list = state.tasks.filter((t) => t.date === d)
@@ -277,15 +268,21 @@ export function Planner() {
         <dl className="stats">
           <div>
             <dt>Assigned</dt>
-            <dd>{st.assigned}</dd>
+            <dd>
+              <Odo>{st.assigned}</Odo>
+            </dd>
           </div>
           <div>
             <dt>Completed</dt>
-            <dd>{st.completed}</dd>
+            <dd>
+              <Odo>{st.completed}</Odo>
+            </dd>
           </div>
           <div>
             <dt>Remaining</dt>
-            <dd>{st.remaining}</dd>
+            <dd>
+              <Odo>{st.remaining}</Odo>
+            </dd>
           </div>
           <div>
             <dt>Estimated time</dt>

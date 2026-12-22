@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { logMistakes, patch } from '../app/actions'
+import { useEffect, useRef, useState } from 'react'
+import { logMistakes, patch, remove } from '../app/actions'
 import { useData } from '../app/data'
 import { useSeg } from '../app/nav'
 import { nice } from '../engine/dates'
@@ -7,7 +7,9 @@ import { bestOf, percent, theoryNeeded } from '../engine/marks'
 import { mockAverage, uid } from '../engine/planner'
 import { REASONS } from '../engine/constants'
 import { store, update, useAppState } from '../storage/store'
-import { Bar, Empty, Field, Icon, NumberInput, Seg, useWide } from '../ui/kit'
+import { Speedometer, Trend } from '../ui/charts'
+import { Bar, Empty, Field, Icon, NumberInput, Odo, Seg, useWide } from '../ui/kit'
+import { toast } from '../ui/toast'
 import { downloadBackup, ImportBackup } from './backup'
 import { SecondExam } from './second'
 
@@ -41,7 +43,12 @@ function Mistakes() {
     [filter, setFilter] = useState(''),
     [open, setOpen] = useState(false),
     wide = useWide(),
+    form = useRef(null),
     none = !state.mistakes.length
+  // The button that opens the form goes away, so move on to the first field.
+  useEffect(() => {
+    if (open) form.current?.querySelector('select')?.focus()
+  }, [open])
   const list = state.mistakes.filter((m) => !filter || m.subjectId === filter),
     s = subject(f.subjectId)
   const leaks = REASONS.map((r) => ({
@@ -114,6 +121,7 @@ function Mistakes() {
       {(!none || wide || open) && (
         <form
           className="panel stack"
+          ref={form}
           onSubmit={(e) => {
             e.preventDefault()
             if (!f.subjectId) return
@@ -130,6 +138,7 @@ function Mistakes() {
               (id) => exam(id)?.date ?? null,
             )
             setF({ ...f, note: '' })
+            toast(f.chapterId ? 'Logged. It comes back on Today tomorrow.' : 'Mistake logged.')
           }}
         >
           <h2>Log a mistake</h2>
@@ -205,7 +214,7 @@ function Mistakes() {
                   <button
                     className="icon"
                     aria-label="Delete this mistake"
-                    onClick={() => update((x) => ({ ...x, mistakes: x.mistakes.filter((y) => y.id !== m.id) }))}
+                    onClick={() => remove('mistakes', m.id, 'Mistake')}
                   >
                     <Icon name="close" />
                   </button>
@@ -237,11 +246,18 @@ function Mocks() {
       }
     })
     .sort((a, b) => (a.last < b.last ? 1 : -1))
+  const trend = [...groups].reverse().map((x) => ({ name: x.g, date: x.last, value: x.avg }))
   const filled = Object.entries(rows).filter(([, r]) => r.got !== null && r.max && r.got <= r.max)
   const over = Object.values(rows).some((r) => r.got !== null && r.max !== null && r.got > r.max)
   return (
     <>
       <section className="card">
+        {trend.length > 1 && (
+          <>
+            <h2>Mock scores over time</h2>
+            <Trend points={trend} target={state.calc.target} />
+          </>
+        )}
         <h2>Average by subject</h2>
         {state.mocks.length ? (
           <ul className="bars">
@@ -271,6 +287,7 @@ function Mocks() {
             made = filled.map(([subjectId, r]) => ({ id: uid(), group: g, date, subjectId, got: r.got, max: r.max }))
           update((s) => ({ ...s, mocks: [...s.mocks, ...made] }))
           setRows({})
+          toast('Marks saved.')
         }}
       >
         <h2>Add mock marks</h2>
@@ -334,7 +351,7 @@ function Mocks() {
                   <button
                     className="icon"
                     aria-label="Delete these marks"
-                    onClick={() => update((s) => ({ ...s, mocks: s.mocks.filter((y) => y.id !== x.id) }))}
+                    onClick={() => remove('mocks', x.id, 'Marks')}
                   >
                     <Icon name="close" />
                   </button>
@@ -400,12 +417,15 @@ function Calculator() {
             />
           </Field>
         </div>
+        <Speedometer value={best.percent} target={c.target} />
         <p className="count" role="status">
           {best.percent === null ? (
             <span>Enter some marks below</span>
           ) : (
             <>
-              <b>{best.percent.toFixed(1)}%</b>
+              <b>
+                <Odo>{best.percent.toFixed(1)}</Odo>%
+              </b>
               <span>
                 best {best.ids.length}
                 <small>

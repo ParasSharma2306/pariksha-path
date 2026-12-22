@@ -1,17 +1,21 @@
-import { useMemo, useRef, useState } from 'react'
+import { useId, useMemo, useRef, useState } from 'react'
 import { tick } from '../app/actions'
 import { useData } from '../app/data'
 import { suggestions } from '../engine/score'
 import { averageMastery, examined, level, LEVELS, mastery, subjectProgress } from '../engine/subject'
 import { treemap } from '../engine/treemap'
 import { useAppState } from '../storage/store'
-import { Dialog, Icon, Seg, useWide } from '../ui/kit'
+import { AutoTop } from '../ui/auto'
+import { Dialog, Icon, Odo, Seg, useWide } from '../ui/kit'
+import { petals } from '../ui/petals'
 import { useWidth, wrap } from '../ui/measure'
 
 const NAME = '600 14px system-ui, sans-serif'
 const HEAD = 26,
   LINE = 18,
-  ROAD = 9,
+  /** Half the width of the road between two plots, and the extra road round the outside. */
+  ROAD = 5,
+  EDGE = 3,
   PAD = 8
 const fit = (list, w, h) =>
   treemap(
@@ -19,8 +23,8 @@ const fit = (list, w, h) =>
     w,
     h,
   ).map((r, i) => {
-    const lines = r.w < 76 ? null : wrap(list[i].name, NAME, r.w - PAD * 2 - 4),
-      room = r.h - 4 - PAD * 2 - ROAD - HEAD - (lines?.length ?? 0) * LINE
+    const lines = r.w < 80 ? null : wrap(list[i].name, NAME, r.w - ROAD * 2 - PAD * 2 - 2),
+      room = r.h - ROAD * 2 - PAD * 2 - HEAD - (lines?.length ?? 0) * LINE
     return { ...r, g: list[i], room, fits: !!lines && room >= 0 }
   })
 /** Sizes tiles by marks. Every name must be readable. Squaring the marks keeps the biggest units in. */
@@ -41,56 +45,108 @@ function layout(groups, w, shape) {
     }
   return { tiles: [], h: 0, rest: groups }
 }
-/** Tiles and rows. `of(group)` gives how much is done, 0 to 1. */
-export function MapTiles({ groups, of, onPick, picked, shape }) {
+/** The road round one plot, as a path that starts at its top left corner. */
+const ring = ({ x, y, w, h }) => {
+  const [l, t, r, b, c] = [x + 2.5, y + 2.5, x + w - 2.5, y + h - 2.5, 7]
+  return `M${l + c} ${t}H${r - c}Q${r} ${t} ${r} ${t + c}V${b - c}Q${r} ${b} ${r - c} ${b}H${l + c}Q${l} ${b} ${l} ${b - c}V${t + c}Q${l} ${t} ${l + c} ${t}`
+}
+/**
+ * The paper as a map seen from above: each group is a plot sized by its marks, with roads between.
+ * The road round a plot turns yellow as it is covered. `of(group)` gives how much, 0 to 1.
+ * You are parked at the plot `here`, the best one to work on next.
+ */
+export function MapTiles({ groups, of, onPick, picked, shape, here }) {
   const box = useRef(null),
-    w = useWidth(box)
+    w = useWidth(box),
+    id = useId()
   const key = groups.map((g) => g.name + g.marks).join()
-  const plan = useMemo(() => (w ? layout(groups, w, shape) : { tiles: [], h: 0, rest: [] }), [key, w, shape])
+  const plan = useMemo(() => (w ? layout(groups, w - EDGE * 2, shape) : { tiles: [], h: 0, rest: [] }), [w, shape, key])
   // Progress changes often, sizes do not, so tiles look up the current group.
   const live = (g) => groups.find((x) => x.id === g.id) ?? g
   const { h } = plan,
-    tiles = plan.tiles.map((t) => ({ ...t, g: live(t.g) })),
-    rest = plan.rest.map(live)
+    tiles = plan.tiles.map((t) => ({ ...t, x: t.x + EDGE, y: t.y + EDGE, g: live(t.g) })),
+    rest = plan.rest.map(live),
+    you = tiles.find((t) => t.g.id === here)
   const face = (g) => {
     const m = of(g)
     return { m, l: level(m), pct: `${Math.round(m * 100)}%` }
   }
   return (
     <div className="map-box" ref={box}>
-      <div className="map" style={{ height: h }}>
-        {tiles.map(({ g, room, ...r }) => {
-          const x = face(g),
-            list = examined(g.chapters),
-            more = Math.floor((room - 4) / 17)
-          return (
-            <button
-              key={g.id}
-              className="tile"
-              data-level={x.l}
-              aria-pressed={picked === undefined ? undefined : picked === g}
-              style={{ left: r.x, top: r.y, width: r.w, height: r.h, '--m': x.m }}
-              onClick={() => onPick(g)}
-              aria-label={`${g.name}: ${g.marks} marks${list.length > 1 ? ` shared by ${list.length} chapters` : ''}, ${LEVELS[x.l]}, ${x.pct}`}
-            >
-              <span>
-                <b>
-                  {g.marks}
-                  {r.w > 130 && <small> marks</small>}
-                  <strong>
-                    {x.l === 4 && <Icon name="check" size={14} />}
-                    {x.pct}
-                  </strong>
-                </b>
-                <em>{g.name}</em>
-                {list.length > 1 && r.w > 170 && more > 0 && (
-                  <u style={{ WebkitLineClamp: Math.min(more, 5) }}>{list.map((c) => c.name).join(', ')}</u>
-                )}
-              </span>
-            </button>
-          )
-        })}
-      </div>
+      {h > 0 && (
+        <div className="map" style={{ height: h + EDGE * 2 }} key={key}>
+          {tiles.map(({ g, room, ...r }, i) => {
+            const x = face(g),
+              list = examined(g.chapters),
+              more = Math.floor((room - 4) / 17)
+            return (
+              <button
+                key={g.id}
+                className="tile"
+                data-level={x.l}
+                aria-pressed={picked === undefined ? undefined : picked === g}
+                style={{
+                  ...{ left: r.x + ROAD, top: r.y + ROAD, width: r.w - ROAD * 2, height: r.h - ROAD * 2 },
+                  ...{ '--m': x.m, '--i': i, '--turn': `${[90, 0, 118, 62, 0, 90][i % 6]}deg` },
+                }}
+                onClick={(e) => onPick(g, e.currentTarget)}
+                aria-label={`${g.name}: ${g.marks} marks${list.length > 1 ? ` shared by ${list.length} chapters` : ''}, ${LEVELS[x.l]}, ${x.pct}`}
+              >
+                <span>
+                  <b>
+                    {g.marks}
+                    {r.w > (x.l === 4 ? 158 : 134) && <small> marks</small>}
+                    <strong>
+                      {x.l === 4 && <Icon name="check" size={14} />}
+                      {x.pct}
+                    </strong>
+                  </b>
+                  <em>{g.name}</em>
+                  {list.length > 1 && r.w > 170 && more > 0 && (
+                    <u style={{ WebkitLineClamp: Math.min(more, 5) }}>{list.map((c) => c.name).join(', ')}</u>
+                  )}
+                </span>
+              </button>
+            )
+          })}
+          <svg className="lanes" width={w} height={h + EDGE * 2} aria-hidden="true">
+            {/* Each stretch of road is drawn once, as the right or bottom side of a plot. */}
+            <path
+              className="lane-dash"
+              d={tiles
+                .map(
+                  (t) =>
+                    (t.x + t.w < w - EDGE - 1 ? `M${t.x + t.w} ${t.y + 9}V${t.y + t.h - 7}` : '') +
+                    (t.y + t.h < h + EDGE - 1 ? `M${t.x + 9} ${t.y + t.h}H${t.x + t.w - 7}` : ''),
+                )
+                .join('')}
+            />
+            {tiles.map((t) => {
+              const { m } = face(t.g)
+              return (
+                <path
+                  key={t.g.id}
+                  className="lane-done"
+                  d={ring(t)}
+                  pathLength="1"
+                  style={{ strokeDashoffset: 1 - m, opacity: m ? 1 : 0 }}
+                />
+              )
+            })}
+            {you && (
+              <g
+                key={`${id}${here}`}
+                className="you-here"
+                style={{ offsetPath: `path("${ring(you)}")`, offsetDistance: `${Math.max(3, face(you.g).m * 100)}%` }}
+              >
+                <g transform="scale(1.300)">
+                  <AutoTop />
+                </g>
+              </g>
+            )}
+          </svg>
+        </div>
+      )}
       {rest.length > 0 && <GroupRows groups={rest} face={face} onPick={onPick} picked={picked} />}
     </div>
   )
@@ -105,7 +161,7 @@ function GroupRows({ groups, face, onPick, picked }) {
             <button
               className="list-row"
               aria-pressed={picked === undefined ? undefined : picked === g}
-              onClick={() => onPick(g)}
+              onClick={(e) => onPick(g, e.currentTarget)}
             >
               <b className="km">{g.marks ?? '–'}</b>
               <span>
@@ -140,17 +196,19 @@ export function MarksMap({ subject: s }) {
     )
   const of = (g) => averageMastery(g.chapters, state)
   const face = (g) => ({ m: of(g), pct: `${Math.round(of(g) * 100)}%` })
-  // On a PC the side panel always shows something useful: the group holding the best next step.
-  const best = wide ? suggestions([s], state, examDays, day)[0] : null
-  const open =
-    groups.find((g) => g.id === picked) ??
-    (wide ? (groups.find((g) => g.chapters.some((c) => c.id === best?.chapterId)) ?? groups[0]) : null)
+  // Where the best next step is. On a PC the side panel shows it until another plot is picked.
+  const best = suggestions([s], state, examDays, day)[0],
+    here = groups.find((g) => g.chapters.some((c) => c.id === best?.chapterId))
+  const open = groups.find((g) => g.id === picked) ?? (wide ? (here ?? groups[0]) : null)
   return (
     <div className="map-page">
       <section aria-label={`Marks Map for ${s.name}`}>
         <div className="row between">
           <p className="map-sum">
-            <b>{Math.round(subjectProgress(s, state) * 100)}%</b> ready
+            <b>
+              <Odo>{Math.round(subjectProgress(s, state) * 100)}</Odo>%
+            </b>{' '}
+            ready
             {known && ` across ${groups.reduce((a, g) => a + g.marks, 0)} marks`}
           </p>
           {known && (
@@ -176,6 +234,7 @@ export function MarksMap({ subject: s }) {
           <MapTiles
             groups={groups}
             of={of}
+            here={here?.id}
             shape={wide ? 0.62 : 1.02}
             picked={wide ? open : undefined}
             onPick={(g) => setPicked(g.id)}
@@ -185,8 +244,9 @@ export function MarksMap({ subject: s }) {
         )}
         {known && (
           <p className="fine">
-            More marks, bigger tile. The yellow line moves along as you study, practise and revise. Marks given to a
-            whole unit are never split between its chapters.
+            More marks, bigger plot. The road round a plot turns yellow as you study, practise and revise it.
+            {here && ' The auto waits at your best next step.'} Marks given to a whole unit are never split between its
+            chapters.
           </p>
         )}
       </section>
@@ -226,7 +286,14 @@ function GroupSteps({ subject, group }) {
               <small>{x.why}</small>
               <small>{Math.round(mastery(state.chapters[x.chapterId]) * 100)}% done</small>
             </div>
-            <button className="soft" onClick={() => tick(x.chapterId, x.step)}>
+            <button
+              className="soft"
+              onClick={(e) => {
+                const c = state.chapters[x.chapterId] ?? {}
+                if (['study', 'pyq', 'rev'].every((k) => k === x.step || c[k])) petals(e.currentTarget)
+                tick(x.chapterId, x.step)
+              }}
+            >
               {x.step === 'study' ? 'Studied' : x.step === 'pyq' ? 'PYQs done' : 'Revised'}
             </button>
           </li>

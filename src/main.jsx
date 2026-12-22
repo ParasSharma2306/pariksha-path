@@ -5,6 +5,7 @@ import { DataProvider } from './app/data'
 import { applyTheme } from './app/theme'
 import { store } from './storage/store'
 import './styles.css'
+import './motion.css'
 
 applyTheme(store.state.prefs)
 void store.start().then(() => {

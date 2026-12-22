@@ -28,17 +28,23 @@ export function clip(text, font, max) {
   while (n > 1 && textWidth(`${text.slice(0, n).trimEnd()}…`, font) > max) n--
   return `${text.slice(0, n).trimEnd()}…`
 }
-export function useWidth(ref) {
-  const [w, set] = useState(0)
+/** Size of an element's content box, kept up to date. */
+export function useSize(ref) {
+  const [size, set] = useState([0, 0])
   useLayoutEffect(() => {
-    const el = ref.current
-    set(el.clientWidth)
-    const r = new ResizeObserver(() => set(el.clientWidth))
+    const el = ref.current,
+      look = () =>
+        set((old) =>
+          old[0] === el.clientWidth && old[1] === el.clientHeight ? old : [el.clientWidth, el.clientHeight],
+        )
+    look()
+    const r = new ResizeObserver(look)
     r.observe(el)
     return () => r.disconnect()
   }, [])
-  return w
+  return size
 }
+export const useWidth = (ref) => useSize(ref)[0]
 /** Draws again once the heading font has arrived, because it changes how wide text is. */
 export function useFonts() {
   const [, set] = useState(false)
