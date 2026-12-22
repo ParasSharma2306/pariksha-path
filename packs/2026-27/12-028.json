@@ -1,0 +1,468 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "12-028",
+ "class": 12,
+ "code": "028",
+ "name": "Political Science",
+ "short": "Political Science",
+ "theory": {
+  "marks": 80,
+  "minutes": 180,
+  "source": {
+   "url": "https://www.cbse.gov.in/cbsenew/documents/Circular_Marks_Bifurcation_06112026%20-.pdf",
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "project",
+   "marks": 20,
+   "source": {
+    "url": "https://www.cbse.gov.in/cbsenew/documents/Circular_Marks_Bifurcation_06112026%20-.pdf",
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 6,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 6,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 6,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 6,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g5",
+   "marks": 6,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g6",
+   "marks": 6,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g7",
+   "marks": 4,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g8",
+   "marks": 6,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g9",
+   "marks": 4,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g10",
+   "marks": 2,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g11",
+   "marks": 6,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g12",
+   "marks": 4,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g13",
+   "marks": 4,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g14",
+   "marks": 6,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g15",
+   "marks": 8,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-the-end-of-bipolarity",
+   "name": "The End of Bipolarity",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "12-028.the-end-of-bipolarity",
+     "name": "The End of Bipolarity",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-contemporary-centres-of-power",
+   "name": "Contemporary Centres of Power",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "12-028.contemporary-centres-of-power",
+     "name": "Contemporary Centres of Power",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-contemporary-south-asia",
+   "name": "Contemporary South Asia",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "12-028.contemporary-south-asia",
+     "name": "Contemporary South Asia",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-international-organizations",
+   "name": "International Organizations",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "12-028.international-organizations",
+     "name": "International Organizations",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-security-in-the-contemporary-world",
+   "name": "Security in the Contemporary World",
+   "weightGroup": "g5",
+   "chapters": [
+    {
+     "id": "12-028.security-in-the-contemporary-world",
+     "name": "Security in the Contemporary World",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-environment-and-natural-resources",
+   "name": "Environment and Natural Resources",
+   "weightGroup": "g6",
+   "chapters": [
+    {
+     "id": "12-028.environment-and-natural-resources",
+     "name": "Environment and Natural Resources",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-globalisation",
+   "name": "Globalisation",
+   "weightGroup": "g7",
+   "chapters": [
+    {
+     "id": "12-028.globalisation",
+     "name": "Globalisation",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-challenges-of-nation-building",
+   "name": "Challenges of Nation-Building",
+   "weightGroup": "g8",
+   "chapters": [
+    {
+     "id": "12-028.challenges-of-nation-building",
+     "name": "Challenges of Nation-Building",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-era-of-one-party-dominance",
+   "name": "Era of One-Party Dominance",
+   "weightGroup": "g9",
+   "chapters": [
+    {
+     "id": "12-028.era-of-one-party-dominance",
+     "name": "Era of One-Party Dominance",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-politics-of-planned-development",
+   "name": "Politics of Planned Development",
+   "weightGroup": "g10",
+   "chapters": [
+    {
+     "id": "12-028.politics-of-planned-development",
+     "name": "Politics of Planned Development",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-indias-external-relations",
+   "name": "India's External Relations",
+   "weightGroup": "g11",
+   "chapters": [
+    {
+     "id": "12-028.indias-external-relations",
+     "name": "India's External Relations",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-challenges-to-and-restoration-of-the-congress-sy",
+   "name": "Challenges to and Restoration of the Congress System",
+   "weightGroup": "g12",
+   "chapters": [
+    {
+     "id": "12-028.challenges-to-and-restoration-of-the-congress-sy",
+     "name": "Challenges to and Restoration of the Congress System",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-the-crisis-of-democratic-order",
+   "name": "The Crisis of Democratic Order",
+   "weightGroup": "g13",
+   "chapters": [
+    {
+     "id": "12-028.the-crisis-of-democratic-order",
+     "name": "The Crisis of Democratic Order",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-regional-aspirations",
+   "name": "Regional Aspirations",
+   "weightGroup": "g14",
+   "chapters": [
+    {
+     "id": "12-028.regional-aspirations",
+     "name": "Regional Aspirations",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-recent-developments-in-indian-politics",
+   "name": "Recent Developments in Indian Politics",
+   "weightGroup": "g15",
+   "chapters": [
+    {
+     "id": "12-028.recent-developments-in-indian-politics",
+     "name": "Recent Developments in Indian Politics",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [],
+ "cards": [],
+ "papers": [
+  {
+   "label": "Sample paper 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/PolSci-SQP.pdf"
+  },
+  {
+   "label": "Marking scheme 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/PolSci-MS.pdf"
+  }
+ ],
+ "reviewers": []
+}

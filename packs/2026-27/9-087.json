@@ -1,0 +1,197 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "9-087",
+ "class": 9,
+ "code": "087",
+ "name": "Social Science",
+ "short": "Social Science",
+ "note": "CBSE has not published unit marks for this subject yet. The syllabus says the course structure \"will be provided shortly\".",
+ "theory": {
+  "marks": 80,
+  "minutes": 180,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Curriculum_SecP1_2026-27.pdf",
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "internal",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Curriculum_SecP1_2026-27.pdf",
+    "page": 23,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": null,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1IX_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": null,
+    "status": "unverified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": null,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1IX_2026-27.pdf",
+    "page": 12,
+    "verifiedOn": null,
+    "status": "unverified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-part-1",
+   "name": "Part 1",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "9-087.understanding-social-science",
+     "name": "Understanding Social Science",
+     "assessed": "full"
+    },
+    {
+     "id": "9-087.shaping-of-the-earths-surface",
+     "name": "Shaping of the Earth's Surface",
+     "assessed": "full"
+    },
+    {
+     "id": "9-087.atmosphere-and-climate",
+     "name": "Atmosphere and Climate",
+     "assessed": "full"
+    },
+    {
+     "id": "9-087.early-humans-and-beginning-of-civilisation",
+     "name": "Early Humans and Beginning of Civilisation",
+     "assessed": "full"
+    },
+    {
+     "id": "9-087.state-and-society-up-to-1000-ce",
+     "name": "State and Society (up to 1000 CE)",
+     "assessed": "full"
+    },
+    {
+     "id": "9-087.democracy",
+     "name": "Democracy",
+     "assessed": "full"
+    },
+    {
+     "id": "9-087.elections",
+     "name": "Elections",
+     "assessed": "full"
+    },
+    {
+     "id": "9-087.building-blocks-in-economics",
+     "name": "Building Blocks in Economics",
+     "assessed": "full"
+    },
+    {
+     "id": "9-087.the-price-puzzle-what-drives-the-market",
+     "name": "The Price Puzzle: What Drives the Market",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1IX_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-part-2",
+   "name": "Part 2",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "9-087.oceans-and-life",
+     "name": "Oceans and Life",
+     "assessed": "full"
+    },
+    {
+     "id": "9-087.life-on-earth",
+     "name": "Life on Earth",
+     "assessed": "full"
+    },
+    {
+     "id": "9-087.resistance-and-resilience-1000-ce-to-1700-ce",
+     "name": "Resistance and Resilience (1000 CE to 1700 CE)",
+     "assessed": "full"
+    },
+    {
+     "id": "9-087.india-and-the-world-i-1900-bce-to-1200-ce",
+     "name": "India and the World I (1900 BCE to 1200 CE)",
+     "assessed": "full"
+    },
+    {
+     "id": "9-087.authority",
+     "name": "Authority",
+     "assessed": "full"
+    },
+    {
+     "id": "9-087.from-ideas-to-startups",
+     "name": "From Ideas to Startups",
+     "assessed": "full"
+    },
+    {
+     "id": "9-087.smart-ways-to-manage-your-finances",
+     "name": "Smart Ways to Manage Your Finances",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1IX_2026-27.pdf",
+    "page": 12,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "internal-assessment-20-marks",
+   "kind": "internal",
+   "title": "Internal assessment (20 marks)",
+   "items": [
+    {
+     "id": "periodic-assessment-pen-paper-test-5-marks",
+     "text": "Periodic assessment: pen-paper test (5 marks)"
+    },
+    {
+     "id": "multiple-assessment-5-marks",
+     "text": "Multiple assessment (5 marks)"
+    },
+    {
+     "id": "subject-enrichment-interdisciplinary-project-5-m",
+     "text": "Subject enrichment: interdisciplinary project (5 marks)"
+    },
+    {
+     "id": "portfolio-5-marks",
+     "text": "Portfolio (5 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1IX_2026-27.pdf",
+    "page": 14,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [],
+ "reviewers": []
+}

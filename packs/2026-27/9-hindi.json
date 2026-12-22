@@ -1,0 +1,189 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "9-hindi",
+ "class": 9,
+ "code": null,
+ "name": "Hindi",
+ "short": "Hindi",
+ "note": "Marks shown are for the R1 paper. R2 differs inside the grammar and writing sections.",
+ "theory": {
+  "marks": 80,
+  "minutes": 180,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_SecP1IX_2026-27.pdf",
+   "page": 4,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "internal",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_SecP1IX_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 14,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_SecP1IX_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 16,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_SecP1IX_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 30,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_SecP1IX_2026-27.pdf",
+    "page": 5,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_SecP1IX_2026-27.pdf",
+    "page": 5,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-unseen-reading",
+   "name": "Unseen Reading",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "9-hindi.unseen-prose-passage",
+     "name": "Unseen Prose Passage",
+     "assessed": "full"
+    },
+    {
+     "id": "9-hindi.unseen-poem",
+     "name": "Unseen Poem",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_SecP1IX_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-practical-grammar",
+   "name": "Practical Grammar",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "9-hindi.word-formation-prefixes-and-suffixes",
+     "name": "Word Formation: Prefixes and Suffixes",
+     "assessed": "full"
+    },
+    {
+     "id": "9-hindi.noun-pronoun-adjective-and-verb",
+     "name": "Noun, Pronoun, Adjective and Verb",
+     "assessed": "full"
+    },
+    {
+     "id": "9-hindi.sentence-types-by-meaning",
+     "name": "Sentence Types by Meaning",
+     "assessed": "full"
+    },
+    {
+     "id": "9-hindi.figures-of-speech-alankar",
+     "name": "Figures of Speech (Alankar)",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_SecP1IX_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-textbook",
+   "name": "Textbook",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "9-hindi.textbook-prose-and-poetry",
+     "name": "Textbook Prose and Poetry",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_SecP1IX_2026-27.pdf",
+    "page": 5,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-creative-writing",
+   "name": "Creative Writing",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "9-hindi.paragraph-writing",
+     "name": "Paragraph Writing",
+     "assessed": "full"
+    },
+    {
+     "id": "9-hindi.informal-letter",
+     "name": "Informal Letter",
+     "assessed": "full"
+    },
+    {
+     "id": "9-hindi.dialogue-writing",
+     "name": "Dialogue Writing",
+     "assessed": "full"
+    },
+    {
+     "id": "9-hindi.notice-writing",
+     "name": "Notice Writing",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_SecP1IX_2026-27.pdf",
+    "page": 5,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [],
+ "cards": [],
+ "papers": [],
+ "reviewers": []
+}

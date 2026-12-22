@@ -1,0 +1,254 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "9-041",
+ "class": 9,
+ "code": "041",
+ "name": "Mathematics",
+ "short": "Maths",
+ "theory": {
+  "marks": 80,
+  "minutes": 180,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+   "page": 4,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "internal",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Curriculum_SecP1_2026-27.pdf",
+    "page": 23,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 7,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 4,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 25,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g5",
+   "marks": 14,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g6",
+   "marks": 10,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-number-system",
+   "name": "Number System",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "9-041.number-system",
+     "name": "Number System",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-algebra",
+   "name": "Algebra",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "9-041.introduction-to-polynomials",
+     "name": "Introduction to Polynomials",
+     "assessed": "full"
+    },
+    {
+     "id": "9-041.sequences-and-progressions",
+     "name": "Sequences and Progressions",
+     "assessed": "full"
+    },
+    {
+     "id": "9-041.exploring-algebraic-identities",
+     "name": "Exploring Algebraic Identities",
+     "assessed": "full"
+    },
+    {
+     "id": "9-041.linear-equations-in-two-variables",
+     "name": "Linear Equations in Two Variables",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-coordinate-geometry",
+   "name": "Coordinate Geometry",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "9-041.coordinate-geometry",
+     "name": "Coordinate Geometry",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-geometry",
+   "name": "Geometry",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "9-041.introduction-to-euclids-geometry-axioms-and-post",
+     "name": "Introduction to Euclid's Geometry: Axioms and Postulates",
+     "assessed": "full"
+    },
+    {
+     "id": "9-041.lines-and-angles",
+     "name": "Lines and Angles",
+     "assessed": "full"
+    },
+    {
+     "id": "9-041.triangles-congruence-theorems",
+     "name": "Triangles: Congruence Theorems",
+     "assessed": "full"
+    },
+    {
+     "id": "9-041.4-gons-quadrilaterals",
+     "name": "4-gons (Quadrilaterals)",
+     "assessed": "full"
+    },
+    {
+     "id": "9-041.circles",
+     "name": "Circles",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-mensuration",
+   "name": "Mensuration",
+   "weightGroup": "g5",
+   "chapters": [
+    {
+     "id": "9-041.area-and-perimeter",
+     "name": "Area and Perimeter",
+     "assessed": "full"
+    },
+    {
+     "id": "9-041.surface-area-and-volume",
+     "name": "Surface Area and Volume",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-statistics-and-probability",
+   "name": "Statistics and Probability",
+   "weightGroup": "g6",
+   "chapters": [
+    {
+     "id": "9-041.statistics",
+     "name": "Statistics",
+     "assessed": "full"
+    },
+    {
+     "id": "9-041.introduction-to-probability",
+     "name": "Introduction to Probability",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [],
+ "cards": [],
+ "papers": [],
+ "reviewers": []
+}

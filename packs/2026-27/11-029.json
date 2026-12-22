@@ -1,0 +1,449 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "11-029",
+ "class": 11,
+ "code": "029",
+ "name": "Geography",
+ "short": "Geography",
+ "theory": {
+  "marks": 70,
+  "minutes": 180,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+   "page": 3,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "practical",
+   "marks": 30,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 3,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 9,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 6,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 8,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g5",
+   "marks": 4,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g6",
+   "marks": 5,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g7",
+   "marks": 5,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g8",
+   "marks": 13,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g9",
+   "marks": 12,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g10",
+   "marks": 5,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-geography-as-a-discipline",
+   "name": "Geography as a Discipline",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "11-029.geography-as-a-discipline",
+     "name": "Geography as a Discipline",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-the-earth",
+   "name": "The Earth",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "11-029.the-origin-and-evolution-of-the-earth",
+     "name": "The Origin and Evolution of the Earth",
+     "assessed": "full"
+    },
+    {
+     "id": "11-029.interior-of-the-earth",
+     "name": "Interior of the Earth",
+     "assessed": "full"
+    },
+    {
+     "id": "11-029.distribution-of-oceans-and-continents",
+     "name": "Distribution of Oceans and Continents",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-landforms",
+   "name": "Landforms",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "11-029.geomorphic-processes",
+     "name": "Geomorphic Processes",
+     "assessed": "full"
+    },
+    {
+     "id": "11-029.landforms-and-their-evolution",
+     "name": "Landforms and their Evolution",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-climate",
+   "name": "Climate",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "11-029.composition-and-structure-of-atmosphere",
+     "name": "Composition and Structure of Atmosphere",
+     "assessed": "full"
+    },
+    {
+     "id": "11-029.solar-radiation-heat-balance-and-temperature",
+     "name": "Solar Radiation, Heat Balance and Temperature",
+     "assessed": "full"
+    },
+    {
+     "id": "11-029.atmospheric-circulations-and-weather-systems",
+     "name": "Atmospheric Circulations and Weather Systems",
+     "assessed": "full"
+    },
+    {
+     "id": "11-029.water-in-the-atmosphere",
+     "name": "Water in the Atmosphere",
+     "assessed": "full"
+    },
+    {
+     "id": "11-029.world-climate-and-climate-change",
+     "name": "World Climate and Climate Change",
+     "assessed": "none",
+     "note": "Tested only through projects and presentations in school."
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-water-oceans",
+   "name": "Water (Oceans)",
+   "weightGroup": "g5",
+   "chapters": [
+    {
+     "id": "11-029.water-oceans",
+     "name": "Water (Oceans)",
+     "assessed": "full"
+    },
+    {
+     "id": "11-029.movements-of-ocean-water",
+     "name": "Movements of Ocean Water",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-life-on-the-earth",
+   "name": "Life on the Earth",
+   "weightGroup": "g5",
+   "chapters": [
+    {
+     "id": "11-029.biodiversity-and-conservation",
+     "name": "Biodiversity and Conservation",
+     "assessed": "none",
+     "note": "Tested only through projects and presentations in school."
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-map-work-physical-geography",
+   "name": "Map Work: Physical Geography",
+   "weightGroup": "g6",
+   "chapters": [
+    {
+     "id": "11-029.map-work-physical-geography",
+     "name": "Map Work: Physical Geography",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-india-location",
+   "name": "India: Location",
+   "weightGroup": "g7",
+   "chapters": [
+    {
+     "id": "11-029.india-location",
+     "name": "India: Location",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-physiography",
+   "name": "Physiography",
+   "weightGroup": "g8",
+   "chapters": [
+    {
+     "id": "11-029.structure-and-physiography",
+     "name": "Structure and Physiography",
+     "assessed": "full"
+    },
+    {
+     "id": "11-029.drainage-system",
+     "name": "Drainage System",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-climate-vegetation-and-soil",
+   "name": "Climate, Vegetation and Soil",
+   "weightGroup": "g9",
+   "chapters": [
+    {
+     "id": "11-029.climate",
+     "name": "Climate",
+     "assessed": "full"
+    },
+    {
+     "id": "11-029.natural-vegetation",
+     "name": "Natural Vegetation",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-natural-hazards-and-disasters",
+   "name": "Natural Hazards and Disasters",
+   "weightGroup": "g9",
+   "chapters": [
+    {
+     "id": "11-029.natural-hazards-and-disasters",
+     "name": "Natural Hazards and Disasters",
+     "assessed": "none",
+     "note": "Tested only through projects and presentations in school."
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-map-work-india",
+   "name": "Map Work: India",
+   "weightGroup": "g10",
+   "chapters": [
+    {
+     "id": "11-029.map-work-india",
+     "name": "Map Work: India",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "practical-30-marks",
+   "kind": "practical",
+   "title": "Practical (30 marks)",
+   "items": [
+    {
+     "id": "written-practical-exam-25-marks",
+     "text": "Written practical exam (25 marks)"
+    },
+    {
+     "id": "practical-file",
+     "text": "Practical file"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "viva",
+   "kind": "viva",
+   "title": "Viva",
+   "items": [
+    {
+     "id": "viva-on-the-practical-syllabus",
+     "text": "Viva on the practical syllabus"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [],
+ "reviewers": []
+}

@@ -1,0 +1,231 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "12-083",
+ "class": 12,
+ "code": "083",
+ "name": "Computer Science",
+ "short": "Computer Science",
+ "theory": {
+  "marks": 70,
+  "minutes": 180,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Computer_Science_SecP2_2026-27.pdf",
+   "page": 5,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "practical",
+   "marks": 30,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Computer_Science_SecP2_2026-27.pdf",
+    "page": 7,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 40,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Computer_Science_SecP2_2026-27.pdf",
+    "page": 5,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 10,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Computer_Science_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Computer_Science_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-computational-thinking-and-programming-2",
+   "name": "Computational Thinking and Programming 2",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "12-083.revision-of-class-11-python",
+     "name": "Revision of Class 11 Python",
+     "assessed": "full"
+    },
+    {
+     "id": "12-083.functions",
+     "name": "Functions",
+     "assessed": "full"
+    },
+    {
+     "id": "12-083.exception-handling",
+     "name": "Exception Handling",
+     "assessed": "full"
+    },
+    {
+     "id": "12-083.text-files",
+     "name": "Text Files",
+     "assessed": "full"
+    },
+    {
+     "id": "12-083.binary-files",
+     "name": "Binary Files",
+     "assessed": "full"
+    },
+    {
+     "id": "12-083.csv-files",
+     "name": "CSV Files",
+     "assessed": "full"
+    },
+    {
+     "id": "12-083.data-structure-stack",
+     "name": "Data Structure: Stack",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Computer_Science_SecP2_2026-27.pdf",
+    "page": 5,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-computer-networks",
+   "name": "Computer Networks",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "12-083.networking-basics-and-transmission-media",
+     "name": "Networking Basics and Transmission Media",
+     "assessed": "full"
+    },
+    {
+     "id": "12-083.network-devices-and-topologies",
+     "name": "Network Devices and Topologies",
+     "assessed": "full"
+    },
+    {
+     "id": "12-083.network-protocols-and-web-services",
+     "name": "Network Protocols and Web Services",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Computer_Science_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-database-management",
+   "name": "Database Management",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "12-083.database-concepts-and-relational-model",
+     "name": "Database Concepts and Relational Model",
+     "assessed": "full"
+    },
+    {
+     "id": "12-083.structured-query-language",
+     "name": "Structured Query Language",
+     "assessed": "full"
+    },
+    {
+     "id": "12-083.python-and-sql-interface",
+     "name": "Python and SQL Interface",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Computer_Science_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "practical-30-marks",
+   "kind": "practical",
+   "title": "Practical (30 marks)",
+   "items": [
+    {
+     "id": "lab-test-python-program-8-marks",
+     "text": "Lab test: Python program (8 marks)"
+    },
+    {
+     "id": "lab-test-sql-queries-4-marks",
+     "text": "Lab test: SQL queries (4 marks)"
+    },
+    {
+     "id": "report-file-15-python-programs-5-sql-sets-4-conn",
+     "text": "Report file: 15 Python programs, 5 SQL sets, 4 connectivity programs (7 marks)"
+    },
+    {
+     "id": "project-8-marks",
+     "text": "Project (8 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Computer_Science_SecP2_2026-27.pdf",
+    "page": 7,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "viva",
+   "kind": "viva",
+   "title": "Viva",
+   "items": [
+    {
+     "id": "viva-voce-3-marks",
+     "text": "Viva voce (3 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Computer_Science_SecP2_2026-27.pdf",
+    "page": 7,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [
+  {
+   "label": "Sample paper 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/ComputerScience-SQP.pdf"
+  },
+  {
+   "label": "Marking scheme 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/ComputerScience-MS.pdf"
+  }
+ ],
+ "reviewers": []
+}

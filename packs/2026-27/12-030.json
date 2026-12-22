@@ -1,0 +1,337 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "12-030",
+ "class": 12,
+ "code": "030",
+ "name": "Economics",
+ "short": "Economics",
+ "theory": {
+  "marks": 80,
+  "minutes": 180,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf",
+   "page": 6,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "project",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 10,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 6,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 12,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 6,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g5",
+   "marks": 6,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g6",
+   "marks": 12,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g7",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g8",
+   "marks": 8,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-national-income-and-related-aggregates",
+   "name": "National Income and Related Aggregates",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "12-030.national-income-and-related-aggregates",
+     "name": "National Income and Related Aggregates",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-money-and-banking",
+   "name": "Money and Banking",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "12-030.money-and-banking",
+     "name": "Money and Banking",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-determination-of-income-and-employment",
+   "name": "Determination of Income and Employment",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "12-030.determination-of-income-and-employment",
+     "name": "Determination of Income and Employment",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-government-budget-and-the-economy",
+   "name": "Government Budget and the Economy",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "12-030.government-budget-and-the-economy",
+     "name": "Government Budget and the Economy",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-balance-of-payments",
+   "name": "Balance of Payments",
+   "weightGroup": "g5",
+   "chapters": [
+    {
+     "id": "12-030.balance-of-payments",
+     "name": "Balance of Payments",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-development-experience-1947-90-and-economic-refo",
+   "name": "Development Experience (1947-90) and Economic Reforms since 1991",
+   "weightGroup": "g6",
+   "chapters": [
+    {
+     "id": "12-030.development-experience-1947-90",
+     "name": "Development Experience (1947-90)",
+     "assessed": "full"
+    },
+    {
+     "id": "12-030.economic-reforms-since-1991",
+     "name": "Economic Reforms since 1991",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-current-challenges-facing-indian-economy",
+   "name": "Current Challenges facing Indian Economy",
+   "weightGroup": "g7",
+   "chapters": [
+    {
+     "id": "12-030.human-capital-formation",
+     "name": "Human Capital Formation",
+     "assessed": "full"
+    },
+    {
+     "id": "12-030.rural-development",
+     "name": "Rural Development",
+     "assessed": "full"
+    },
+    {
+     "id": "12-030.employment",
+     "name": "Employment",
+     "assessed": "full"
+    },
+    {
+     "id": "12-030.sustainable-economic-development",
+     "name": "Sustainable Economic Development",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-development-experience-of-india-a-comparison-wit",
+   "name": "Development Experience of India: A Comparison with Neighbours",
+   "weightGroup": "g8",
+   "chapters": [
+    {
+     "id": "12-030.india-china-and-pakistan-compared",
+     "name": "India, China and Pakistan Compared",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "project-work-20-marks",
+   "kind": "project",
+   "title": "Project work (20 marks)",
+   "items": [
+    {
+     "id": "relevance-of-the-topic-3-marks",
+     "text": "Relevance of the topic (3 marks)"
+    },
+    {
+     "id": "knowledge-content-and-research-6-marks",
+     "text": "Knowledge content and research (6 marks)"
+    },
+    {
+     "id": "presentation-technique-3-marks",
+     "text": "Presentation technique (3 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf",
+    "page": 11,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "viva",
+   "kind": "viva",
+   "title": "Viva",
+   "items": [
+    {
+     "id": "viva-voce-8-marks",
+     "text": "Viva voce (8 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf",
+    "page": 11,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [
+  {
+   "label": "Sample paper 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Economics-SQP.pdf"
+  },
+  {
+   "label": "Marking scheme 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Economics-MS.pdf"
+  }
+ ],
+ "reviewers": []
+}

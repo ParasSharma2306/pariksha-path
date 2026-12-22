@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Subject pack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "packVersion", "session", "id", "class", "code", "name", "short", "theory", "other", "countsInAggregate", "weightGroups", "units", "checklists", "cards", "papers", "reviewers"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "packVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "session": { "type": "string", "pattern": "^\\d{4}-\\d{2}$" },
+    "id": { "type": "string", "pattern": "^(9|10|11|12)-[a-z0-9-]+$" },
+    "class": { "enum": [9, 10, 11, 12] },
+    "code": { "type": ["string", "null"], "pattern": "^\\d{3}$" },
+    "name": { "type": "string", "minLength": 2 },
+    "short": { "type": "string", "minLength": 2 },
+    "note": { "type": "string" },
+    "theory": {
+      "type": "object", "additionalProperties": false, "required": ["marks", "minutes", "source"],
+      "properties": { "marks": { "type": ["number", "null"] }, "minutes": { "type": ["number", "null"] }, "source": { "$ref": "#/definitions/source" } }
+    },
+    "other": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["kind", "marks", "source"],
+        "properties": { "kind": { "enum": ["practical", "project", "internal"] }, "marks": { "type": ["number", "null"] }, "source": { "$ref": "#/definitions/source" } }
+      }
+    },
+    "countsInAggregate": { "type": "boolean" },
+    "weightGroups": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "marks", "source"],
+        "properties": { "id": { "type": "string" }, "marks": { "type": ["number", "null"], "exclusiveMinimum": 0 }, "source": { "$ref": "#/definitions/source" } }
+      }
+    },
+    "units": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "name", "weightGroup", "chapters", "source"],
+        "properties": {
+          "id": { "type": "string" }, "name": { "type": "string", "minLength": 2 }, "weightGroup": { "type": ["string", "null"] }, "source": { "$ref": "#/definitions/source" },
+          "chapters": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["id", "name", "assessed"],
+              "properties": { "id": { "type": "string" }, "name": { "type": "string", "minLength": 2 }, "assessed": { "enum": ["full", "partial", "none"] }, "note": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "checklists": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "kind", "title", "items", "source"],
+        "properties": {
+          "id": { "type": "string" }, "kind": { "enum": ["practical", "viva", "project", "internal"] }, "title": { "type": "string" }, "source": { "$ref": "#/definitions/source" },
+          "items": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["id", "text"], "properties": { "id": { "type": "string" }, "text": { "type": "string" } } } }
+        }
+      }
+    },
+    "cards": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "chapterId", "kind", "front", "back", "reviewers"],
+        "properties": { "id": { "type": "string" }, "chapterId": { "type": "string" }, "kind": { "enum": ["formula", "definition"] }, "front": { "type": "string" }, "back": { "type": "string" }, "reviewers": { "$ref": "#/definitions/reviewers" } }
+      }
+    },
+    "papers": {
+      "type": "array",
+      "items": { "type": "object", "additionalProperties": false, "required": ["label", "url"], "properties": { "label": { "type": "string" }, "url": { "type": "string", "pattern": "^https://(www\\.)?(cbse\\.gov\\.in|cbseacademic\\.nic\\.in)/" } } }
+    },
+    "blueprint": {
+      "type": "object", "additionalProperties": false, "required": ["source", "sections"],
+      "properties": {
+        "source": { "$ref": "#/definitions/source" },
+        "sections": {
+          "type": "array", "minItems": 1,
+          "items": { "type": "object", "additionalProperties": false, "required": ["name", "type", "count", "marks"], "properties": { "name": { "type": "string" }, "type": { "enum": ["mcq", "very-short", "short", "case", "long"] }, "count": { "type": "integer", "minimum": 1 }, "marks": { "type": "integer", "minimum": 1 } } }
+        }
+      }
+    },
+    "reviewers": { "$ref": "#/definitions/reviewers" }
+  },
+  "definitions": {
+    "reviewers": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 2 } },
+    "source": {
+      "type": "object", "additionalProperties": false, "required": ["url", "verifiedOn", "status"],
+      "properties": {
+        "url": { "type": ["string", "null"], "pattern": "^https://(www\\.)?(cbse\\.gov\\.in|cbseacademic\\.nic\\.in)/" },
+        "page": { "type": "integer", "minimum": 1 },
+        "verifiedOn": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "status": { "enum": ["verified", "unverified"] }
+      }
+    }
+  }
+}

@@ -1,0 +1,384 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "12-241",
+ "class": 12,
+ "code": "241",
+ "name": "Applied Mathematics",
+ "short": "Applied Maths",
+ "theory": {
+  "marks": 80,
+  "minutes": 180,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+   "page": 10,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "internal",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 11,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 10,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 15,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 10,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g5",
+   "marks": 5,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g6",
+   "marks": 6,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g7",
+   "marks": 15,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g8",
+   "marks": 8,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-numbers-quantification-and-numerical-application",
+   "name": "Numbers, Quantification and Numerical Applications",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "12-241.modulo-arithmetic",
+     "name": "Modulo Arithmetic",
+     "assessed": "full"
+    },
+    {
+     "id": "12-241.alligation-and-mixture",
+     "name": "Alligation and Mixture",
+     "assessed": "full"
+    },
+    {
+     "id": "12-241.numerical-problems",
+     "name": "Numerical Problems",
+     "assessed": "full"
+    },
+    {
+     "id": "12-241.numerical-inequalities",
+     "name": "Numerical Inequalities",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-algebra",
+   "name": "Algebra",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "12-241.matrices",
+     "name": "Matrices",
+     "assessed": "full"
+    },
+    {
+     "id": "12-241.determinants-and-systems-of-equations",
+     "name": "Determinants and Systems of Equations",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-calculus",
+   "name": "Calculus",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "12-241.differentiation-and-its-applications",
+     "name": "Differentiation and its Applications",
+     "assessed": "full"
+    },
+    {
+     "id": "12-241.integration-and-its-applications",
+     "name": "Integration and its Applications",
+     "assessed": "full"
+    },
+    {
+     "id": "12-241.differential-equations",
+     "name": "Differential Equations",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-probability-distributions",
+   "name": "Probability Distributions",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "12-241.probability-distribution-and-expectation",
+     "name": "Probability Distribution and Expectation",
+     "assessed": "full"
+    },
+    {
+     "id": "12-241.binomial-distribution",
+     "name": "Binomial Distribution",
+     "assessed": "full"
+    },
+    {
+     "id": "12-241.poisson-distribution",
+     "name": "Poisson Distribution",
+     "assessed": "full"
+    },
+    {
+     "id": "12-241.normal-distribution",
+     "name": "Normal Distribution",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-inferential-statistics",
+   "name": "Inferential Statistics",
+   "weightGroup": "g5",
+   "chapters": [
+    {
+     "id": "12-241.population-sample-and-statistical-inference",
+     "name": "Population, Sample and Statistical Inference",
+     "assessed": "full"
+    },
+    {
+     "id": "12-241.t-test",
+     "name": "t-Test",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-time-based-data",
+   "name": "Time-based Data",
+   "weightGroup": "g6",
+   "chapters": [
+    {
+     "id": "12-241.time-series-and-trend",
+     "name": "Time Series and Trend",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-financial-mathematics",
+   "name": "Financial Mathematics",
+   "weightGroup": "g7",
+   "chapters": [
+    {
+     "id": "12-241.perpetuity-and-sinking-funds",
+     "name": "Perpetuity and Sinking Funds",
+     "assessed": "full"
+    },
+    {
+     "id": "12-241.valuation-of-bonds",
+     "name": "Valuation of Bonds",
+     "assessed": "full"
+    },
+    {
+     "id": "12-241.calculation-of-emi",
+     "name": "Calculation of EMI",
+     "assessed": "full"
+    },
+    {
+     "id": "12-241.compound-annual-growth-rate",
+     "name": "Compound Annual Growth Rate",
+     "assessed": "full"
+    },
+    {
+     "id": "12-241.linear-method-of-depreciation",
+     "name": "Linear Method of Depreciation",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-linear-programming",
+   "name": "Linear Programming",
+   "weightGroup": "g8",
+   "chapters": [
+    {
+     "id": "12-241.linear-programming",
+     "name": "Linear Programming",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [],
+ "cards": [],
+ "papers": [
+  {
+   "label": "Sample paper 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Applied-Maths-SQP.pdf"
+  },
+  {
+   "label": "Marking scheme 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Applied-Maths-MS.pdf"
+  }
+ ],
+ "blueprint": {
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Applied-Maths-SQP.pdf",
+   "page": 1,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  },
+  "sections": [
+   {
+    "name": "A",
+    "type": "mcq",
+    "count": 20,
+    "marks": 1
+   },
+   {
+    "name": "B",
+    "type": "very-short",
+    "count": 5,
+    "marks": 2
+   },
+   {
+    "name": "C",
+    "type": "short",
+    "count": 6,
+    "marks": 3
+   },
+   {
+    "name": "D",
+    "type": "long",
+    "count": 4,
+    "marks": 5
+   },
+   {
+    "name": "E",
+    "type": "case",
+    "count": 3,
+    "marks": 4
+   }
+  ]
+ },
+ "reviewers": []
+}

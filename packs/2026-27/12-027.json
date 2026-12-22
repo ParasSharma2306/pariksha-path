@@ -1,0 +1,250 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "12-027",
+ "class": 12,
+ "code": "027",
+ "name": "History",
+ "short": "History",
+ "theory": {
+  "marks": 80,
+  "minutes": 180,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/History_SecP2_2026-27.pdf",
+   "page": 9,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "project",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/History_SecP2_2026-27.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 25,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/History_SecP2_2026-27.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 25,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/History_SecP2_2026-27.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 25,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/History_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 5,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/History_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-themes-in-indian-history-part-i",
+   "name": "Themes in Indian History Part I",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "12-027.bricks-beads-and-bones",
+     "name": "Bricks, Beads and Bones",
+     "assessed": "full"
+    },
+    {
+     "id": "12-027.kings-farmers-and-towns",
+     "name": "Kings, Farmers and Towns",
+     "assessed": "full"
+    },
+    {
+     "id": "12-027.kinship-caste-and-class",
+     "name": "Kinship, Caste and Class",
+     "assessed": "full"
+    },
+    {
+     "id": "12-027.thinkers-beliefs-and-buildings",
+     "name": "Thinkers, Beliefs and Buildings",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/History_SecP2_2026-27.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-themes-in-indian-history-part-ii",
+   "name": "Themes in Indian History Part II",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "12-027.through-the-eyes-of-travellers",
+     "name": "Through the Eyes of Travellers",
+     "assessed": "full"
+    },
+    {
+     "id": "12-027.bhakti-sufi-traditions",
+     "name": "Bhakti-Sufi Traditions",
+     "assessed": "full"
+    },
+    {
+     "id": "12-027.an-imperial-capital-vijayanagara",
+     "name": "An Imperial Capital: Vijayanagara",
+     "assessed": "full"
+    },
+    {
+     "id": "12-027.peasants-zamindars-and-the-state",
+     "name": "Peasants, Zamindars and the State",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/History_SecP2_2026-27.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-themes-in-indian-history-part-iii",
+   "name": "Themes in Indian History Part III",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "12-027.colonialism-and-the-countryside",
+     "name": "Colonialism and the Countryside",
+     "assessed": "full"
+    },
+    {
+     "id": "12-027.rebels-and-the-raj",
+     "name": "Rebels and the Raj",
+     "assessed": "full"
+    },
+    {
+     "id": "12-027.mahatma-gandhi-and-the-national-movement",
+     "name": "Mahatma Gandhi and the National Movement",
+     "assessed": "full"
+    },
+    {
+     "id": "12-027.framing-the-constitution",
+     "name": "Framing the Constitution",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/History_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-map-work",
+   "name": "Map Work",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "12-027.map-work",
+     "name": "Map Work",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/History_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "project-work-20-marks",
+   "kind": "project",
+   "title": "Project work (20 marks)",
+   "items": [
+    {
+     "id": "topic-synopsis-and-review-of-literature-6-marks",
+     "text": "Topic, synopsis and review of literature (6 marks)"
+    },
+    {
+     "id": "data-collection-and-challenges-5-marks",
+     "text": "Data collection and challenges (5 marks)"
+    },
+    {
+     "id": "analysis-conclusion-and-presentation-5-marks",
+     "text": "Analysis, conclusion and presentation (5 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/History_SecP2_2026-27.pdf",
+    "page": 18,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "viva",
+   "kind": "viva",
+   "title": "Viva",
+   "items": [
+    {
+     "id": "viva-based-on-the-project-4-marks",
+     "text": "Viva based on the project (4 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/History_SecP2_2026-27.pdf",
+    "page": 18,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [
+  {
+   "label": "Sample paper 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/History-SQP.pdf"
+  },
+  {
+   "label": "Marking scheme 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/History-MS.pdf"
+  }
+ ],
+ "reviewers": []
+}

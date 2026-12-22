@@ -1,0 +1,83 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "9-maths-advanced",
+ "class": 9,
+ "code": null,
+ "name": "Mathematics Advanced",
+ "short": "Advanced Maths",
+ "note": "Optional paper. Passing it is noted on the marksheet, but the marks are not added to the total.",
+ "theory": {
+  "marks": 25,
+  "minutes": 60,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Curriculum_SecP1_2026-27.pdf",
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [],
+ "countsInAggregate": false,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 25,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/MathsAd_SecP1_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-mathematics-advanced",
+   "name": "Mathematics Advanced",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "9-maths-advanced.sets",
+     "name": "Sets",
+     "assessed": "full"
+    },
+    {
+     "id": "9-maths-advanced.logarithms",
+     "name": "Logarithms",
+     "assessed": "full"
+    },
+    {
+     "id": "9-maths-advanced.relations-and-functions",
+     "name": "Relations and Functions",
+     "assessed": "full"
+    },
+    {
+     "id": "9-maths-advanced.coordinate-geometry",
+     "name": "Coordinate Geometry",
+     "assessed": "full"
+    },
+    {
+     "id": "9-maths-advanced.combinatorics",
+     "name": "Combinatorics",
+     "assessed": "full"
+    },
+    {
+     "id": "9-maths-advanced.exploring-some-more-progressions",
+     "name": "Exploring Some More Progressions",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/MathsAd_SecP1_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [],
+ "cards": [],
+ "papers": [],
+ "reviewers": []
+}

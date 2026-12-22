@@ -1,0 +1,205 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "10-085",
+ "class": 10,
+ "code": "085",
+ "name": "Hindi Course B",
+ "short": "Hindi B",
+ "theory": {
+  "marks": 80,
+  "minutes": 180,
+  "source": {
+   "url": "https://www.cbse.gov.in/cbsenew/documents/Circular_Marks_Bifurcation_06112026%20-.pdf",
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "internal",
+   "marks": 20,
+   "source": {
+    "url": "https://www.cbse.gov.in/cbsenew/documents/Circular_Marks_Bifurcation_06112026%20-.pdf",
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 14,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_B_SecP1_2026-27.pdf",
+    "page": 7,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 16,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_B_SecP1_2026-27.pdf",
+    "page": 7,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 28,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_B_SecP1_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 22,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_B_SecP1_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-unseen-reading",
+   "name": "Unseen Reading",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "10-085.two-unseen-prose-passages",
+     "name": "Two Unseen Prose Passages",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_B_SecP1_2026-27.pdf",
+    "page": 7,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-practical-grammar",
+   "name": "Practical Grammar",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "10-085.phrases-padbandh",
+     "name": "Phrases (Padbandh)",
+     "assessed": "full"
+    },
+    {
+     "id": "10-085.sentence-transformation",
+     "name": "Sentence Transformation",
+     "assessed": "full"
+    },
+    {
+     "id": "10-085.compounds-samas",
+     "name": "Compounds (Samas)",
+     "assessed": "full"
+    },
+    {
+     "id": "10-085.idioms-muhavare",
+     "name": "Idioms (Muhavare)",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_B_SecP1_2026-27.pdf",
+    "page": 7,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-textbooks",
+   "name": "Textbooks",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "10-085.sparsh-2-prose",
+     "name": "Sparsh 2: Prose",
+     "assessed": "full"
+    },
+    {
+     "id": "10-085.sparsh-2-poetry",
+     "name": "Sparsh 2: Poetry",
+     "assessed": "full"
+    },
+    {
+     "id": "10-085.sanchayan-2",
+     "name": "Sanchayan 2",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_B_SecP1_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-creative-writing",
+   "name": "Creative Writing",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "10-085.paragraph-writing",
+     "name": "Paragraph Writing",
+     "assessed": "full"
+    },
+    {
+     "id": "10-085.formal-letter",
+     "name": "Formal Letter",
+     "assessed": "full"
+    },
+    {
+     "id": "10-085.notice-writing",
+     "name": "Notice Writing",
+     "assessed": "full"
+    },
+    {
+     "id": "10-085.advertisement",
+     "name": "Advertisement",
+     "assessed": "full"
+    },
+    {
+     "id": "10-085.email-or-short-story",
+     "name": "Email or Short Story",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_B_SecP1_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [],
+ "cards": [],
+ "papers": [
+  {
+   "label": "Sample paper 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/HindiCourseB-SQP.pdf"
+  },
+  {
+   "label": "Marking scheme 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/HindiCourseB-MS.pdf"
+  }
+ ],
+ "reviewers": []
+}

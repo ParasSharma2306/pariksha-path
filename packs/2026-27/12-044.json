@@ -1,0 +1,281 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "12-044",
+ "class": 12,
+ "code": "044",
+ "name": "Biology",
+ "short": "Biology",
+ "theory": {
+  "marks": 70,
+  "minutes": 180,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Biology_SecP2_2026-27.pdf",
+   "page": 9,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "practical",
+   "marks": 30,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Biology_SecP2_2026-27.pdf",
+    "page": 12,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 16,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Biology_SecP2_2026-27.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Biology_SecP2_2026-27.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 12,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Biology_SecP2_2026-27.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 12,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Biology_SecP2_2026-27.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g5",
+   "marks": 10,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Biology_SecP2_2026-27.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-reproduction",
+   "name": "Reproduction",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "12-044.sexual-reproduction-in-flowering-plants",
+     "name": "Sexual Reproduction in Flowering Plants",
+     "assessed": "full"
+    },
+    {
+     "id": "12-044.human-reproduction",
+     "name": "Human Reproduction",
+     "assessed": "full"
+    },
+    {
+     "id": "12-044.reproductive-health",
+     "name": "Reproductive Health",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Biology_SecP2_2026-27.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-genetics-and-evolution",
+   "name": "Genetics and Evolution",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "12-044.principles-of-inheritance-and-variation",
+     "name": "Principles of Inheritance and Variation",
+     "assessed": "full"
+    },
+    {
+     "id": "12-044.molecular-basis-of-inheritance",
+     "name": "Molecular Basis of Inheritance",
+     "assessed": "full"
+    },
+    {
+     "id": "12-044.evolution",
+     "name": "Evolution",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Biology_SecP2_2026-27.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-biology-and-human-welfare",
+   "name": "Biology and Human Welfare",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "12-044.human-health-and-diseases",
+     "name": "Human Health and Diseases",
+     "assessed": "full"
+    },
+    {
+     "id": "12-044.microbes-in-human-welfare",
+     "name": "Microbes in Human Welfare",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Biology_SecP2_2026-27.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-biotechnology-and-its-applications",
+   "name": "Biotechnology and its Applications",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "12-044.biotechnology-principles-and-processes",
+     "name": "Biotechnology: Principles and Processes",
+     "assessed": "full"
+    },
+    {
+     "id": "12-044.biotechnology-and-its-applications",
+     "name": "Biotechnology and its Applications",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Biology_SecP2_2026-27.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-ecology-and-environment",
+   "name": "Ecology and Environment",
+   "weightGroup": "g5",
+   "chapters": [
+    {
+     "id": "12-044.organisms-and-populations",
+     "name": "Organisms and Populations",
+     "assessed": "full"
+    },
+    {
+     "id": "12-044.ecosystem",
+     "name": "Ecosystem",
+     "assessed": "full"
+    },
+    {
+     "id": "12-044.biodiversity-and-its-conservation",
+     "name": "Biodiversity and its Conservation",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Biology_SecP2_2026-27.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "practical-exam-30-marks",
+   "kind": "practical",
+   "title": "Practical exam (30 marks)",
+   "items": [
+    {
+     "id": "one-major-experiment-5-marks",
+     "text": "One major experiment (5 marks)"
+    },
+    {
+     "id": "one-minor-experiment-4-marks",
+     "text": "One minor experiment (4 marks)"
+    },
+    {
+     "id": "slide-preparation-5-marks",
+     "text": "Slide preparation (5 marks)"
+    },
+    {
+     "id": "spotting-7-marks",
+     "text": "Spotting (7 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Biology_SecP2_2026-27.pdf",
+    "page": 12,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "record-and-viva",
+   "kind": "viva",
+   "title": "Record and viva",
+   "items": [
+    {
+     "id": "practical-record-and-viva-4-marks",
+     "text": "Practical record and viva (4 marks)"
+    },
+    {
+     "id": "project-record-and-viva-5-marks",
+     "text": "Project record and viva (5 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Biology_SecP2_2026-27.pdf",
+    "page": 12,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [
+  {
+   "label": "Sample paper 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Biology-SQP.pdf"
+  },
+  {
+   "label": "Marking scheme 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Biology-MS.pdf"
+  }
+ ],
+ "reviewers": []
+}

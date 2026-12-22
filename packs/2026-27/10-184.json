@@ -1,0 +1,328 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "10-184",
+ "class": 10,
+ "code": "184",
+ "name": "English Language and Literature",
+ "short": "English",
+ "theory": {
+  "marks": 80,
+  "minutes": 180,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1_2026-27.pdf",
+   "page": 2,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "internal",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 40,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-reading-skills",
+   "name": "Reading Skills",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "10-184.discursive-passage",
+     "name": "Discursive Passage",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.case-based-factual-passage",
+     "name": "Case-based Factual Passage",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-writing-skills-and-grammar",
+   "name": "Writing Skills and Grammar",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "10-184.grammar",
+     "name": "Grammar",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.formal-letter",
+     "name": "Formal Letter",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.analytical-paragraph",
+     "name": "Analytical Paragraph",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-first-flight-prose",
+   "name": "First Flight: Prose",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "10-184.a-letter-to-god",
+     "name": "A Letter to God",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.nelson-mandela-long-walk-to-freedom",
+     "name": "Nelson Mandela: Long Walk to Freedom",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.stories-about-flying",
+     "name": "Stories About Flying",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.from-the-diary-of-anne-frank",
+     "name": "From the Diary of Anne Frank",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.glimpses-of-india",
+     "name": "Glimpses of India",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.mijbil-the-otter",
+     "name": "Mijbil the Otter",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.madam-rides-the-bus",
+     "name": "Madam Rides the Bus",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.the-sermon-at-benares",
+     "name": "The Sermon at Benares",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.the-proposal",
+     "name": "The Proposal",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-first-flight-poems",
+   "name": "First Flight: Poems",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "10-184.dust-of-snow",
+     "name": "Dust of Snow",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.fire-and-ice",
+     "name": "Fire and Ice",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.a-tiger-in-the-zoo",
+     "name": "A Tiger in the Zoo",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.how-to-tell-wild-animals",
+     "name": "How to Tell Wild Animals",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.the-ball-poem",
+     "name": "The Ball Poem",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.amanda",
+     "name": "Amanda!",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.the-trees",
+     "name": "The Trees",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.fog",
+     "name": "Fog",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.the-tale-of-custard-the-dragon",
+     "name": "The Tale of Custard the Dragon",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.for-anne-gregory",
+     "name": "For Anne Gregory",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-footprints-without-feet",
+   "name": "Footprints Without Feet",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "10-184.a-triumph-of-surgery",
+     "name": "A Triumph of Surgery",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.the-thiefs-story",
+     "name": "The Thief's Story",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.the-midnight-visitor",
+     "name": "The Midnight Visitor",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.a-question-of-trust",
+     "name": "A Question of Trust",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.footprints-without-feet",
+     "name": "Footprints Without Feet",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.the-making-of-a-scientist",
+     "name": "The Making of a Scientist",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.the-necklace",
+     "name": "The Necklace",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.bholi",
+     "name": "Bholi",
+     "assessed": "full"
+    },
+    {
+     "id": "10-184.the-book-that-saved-the-earth",
+     "name": "The Book that Saved the Earth",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "listening-and-speaking",
+   "kind": "internal",
+   "title": "Listening and speaking",
+   "items": [
+    {
+     "id": "assessment-of-listening-and-speaking-skills-5-ma",
+     "text": "Assessment of listening and speaking skills (5 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1_2026-27.pdf",
+    "page": 5,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [
+  {
+   "label": "Sample paper 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/EnglishL-SQP.pdf"
+  },
+  {
+   "label": "Marking scheme 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/EnglishL-MS.pdf"
+  }
+ ],
+ "reviewers": []
+}

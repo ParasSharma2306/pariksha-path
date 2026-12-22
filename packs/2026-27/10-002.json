@@ -1,0 +1,237 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "10-002",
+ "class": 10,
+ "code": "002",
+ "name": "Hindi Course A",
+ "short": "Hindi A",
+ "theory": {
+  "marks": 80,
+  "minutes": 180,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_A_SecP1_2026-27.pdf",
+   "page": 9,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "internal",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_A_SecP1_2026-27.pdf",
+    "page": 11,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 14,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_A_SecP1_2026-27.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 16,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_A_SecP1_2026-27.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 30,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_A_SecP1_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_A_SecP1_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-unseen-reading",
+   "name": "Unseen Reading",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "10-002.unseen-prose-passage",
+     "name": "Unseen Prose Passage",
+     "assessed": "full"
+    },
+    {
+     "id": "10-002.unseen-poem",
+     "name": "Unseen Poem",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_A_SecP1_2026-27.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-practical-grammar",
+   "name": "Practical Grammar",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "10-002.sentence-types-by-structure",
+     "name": "Sentence Types by Structure",
+     "assessed": "full"
+    },
+    {
+     "id": "10-002.voice-vachya",
+     "name": "Voice (Vachya)",
+     "assessed": "full"
+    },
+    {
+     "id": "10-002.parts-of-speech-in-context-pad-parichay",
+     "name": "Parts of Speech in Context (Pad Parichay)",
+     "assessed": "full"
+    },
+    {
+     "id": "10-002.figures-of-speech-alankar",
+     "name": "Figures of Speech (Alankar)",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_A_SecP1_2026-27.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-textbooks",
+   "name": "Textbooks",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "10-002.kshitij-2-prose",
+     "name": "Kshitij 2: Prose",
+     "assessed": "full"
+    },
+    {
+     "id": "10-002.kshitij-2-poetry",
+     "name": "Kshitij 2: Poetry",
+     "assessed": "full"
+    },
+    {
+     "id": "10-002.kritika-2",
+     "name": "Kritika 2",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_A_SecP1_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-creative-writing",
+   "name": "Creative Writing",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "10-002.paragraph-writing",
+     "name": "Paragraph Writing",
+     "assessed": "full"
+    },
+    {
+     "id": "10-002.letter-writing",
+     "name": "Letter Writing",
+     "assessed": "full"
+    },
+    {
+     "id": "10-002.self-profile-or-email",
+     "name": "Self-profile or Email",
+     "assessed": "full"
+    },
+    {
+     "id": "10-002.advertisement-or-message",
+     "name": "Advertisement or Message",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_A_SecP1_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "internal-assessment-20-marks",
+   "kind": "internal",
+   "title": "Internal assessment (20 marks)",
+   "items": [
+    {
+     "id": "periodic-assessment-5-marks",
+     "text": "Periodic assessment (5 marks)"
+    },
+    {
+     "id": "multiple-assessment-5-marks",
+     "text": "Multiple assessment (5 marks)"
+    },
+    {
+     "id": "portfolio-5-marks",
+     "text": "Portfolio (5 marks)"
+    },
+    {
+     "id": "listening-and-reading-aloud-5-marks",
+     "text": "Listening and reading aloud (5 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_A_SecP1_2026-27.pdf",
+    "page": 11,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [
+  {
+   "label": "Sample paper 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/HindiCourseA-SQP.pdf"
+  },
+  {
+   "label": "Marking scheme 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/HindiCourseA-MS.pdf"
+  }
+ ],
+ "reviewers": []
+}

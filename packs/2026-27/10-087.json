@@ -1,0 +1,273 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "10-087",
+ "class": 10,
+ "code": "087",
+ "name": "Social Science",
+ "short": "Social Science",
+ "theory": {
+  "marks": 80,
+  "minutes": 180,
+  "source": {
+   "url": "https://www.cbse.gov.in/cbsenew/documents/Circular_Marks_Bifurcation_06112026%20-.pdf",
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "internal",
+   "marks": 20,
+   "source": {
+    "url": "https://www.cbse.gov.in/cbsenew/documents/Circular_Marks_Bifurcation_06112026%20-.pdf",
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+    "page": 1,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+    "page": 1,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-history-india-and-the-contemporary-world-ii",
+   "name": "History: India and the Contemporary World II",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "10-087.the-rise-of-nationalism-in-europe",
+     "name": "The Rise of Nationalism in Europe",
+     "assessed": "full"
+    },
+    {
+     "id": "10-087.nationalism-in-india",
+     "name": "Nationalism in India",
+     "assessed": "full"
+    },
+    {
+     "id": "10-087.the-making-of-a-global-world",
+     "name": "The Making of a Global World",
+     "assessed": "partial",
+     "note": "Only subtopics 1 to 1.3 are in the board exam. The rest is a school project."
+    },
+    {
+     "id": "10-087.the-age-of-industrialisation",
+     "name": "The Age of Industrialisation",
+     "assessed": "none",
+     "note": "Assessed only in periodic tests."
+    },
+    {
+     "id": "10-087.print-culture-and-the-modern-world",
+     "name": "Print Culture and the Modern World",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+    "page": 1,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-geography-contemporary-india-ii",
+   "name": "Geography: Contemporary India II",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "10-087.resources-and-development",
+     "name": "Resources and Development",
+     "assessed": "full"
+    },
+    {
+     "id": "10-087.forest-and-wildlife-resources",
+     "name": "Forest and Wildlife Resources",
+     "assessed": "full"
+    },
+    {
+     "id": "10-087.water-resources",
+     "name": "Water Resources",
+     "assessed": "full"
+    },
+    {
+     "id": "10-087.agriculture",
+     "name": "Agriculture",
+     "assessed": "full"
+    },
+    {
+     "id": "10-087.minerals-and-energy-resources",
+     "name": "Minerals and Energy Resources",
+     "assessed": "full"
+    },
+    {
+     "id": "10-087.manufacturing-industries",
+     "name": "Manufacturing Industries",
+     "assessed": "full"
+    },
+    {
+     "id": "10-087.lifelines-of-national-economy",
+     "name": "Lifelines of National Economy",
+     "assessed": "partial",
+     "note": "Only map pointing is in the board exam."
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+    "page": 1,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-political-science-democratic-politics-ii",
+   "name": "Political Science: Democratic Politics II",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "10-087.power-sharing",
+     "name": "Power-sharing",
+     "assessed": "full"
+    },
+    {
+     "id": "10-087.federalism",
+     "name": "Federalism",
+     "assessed": "full"
+    },
+    {
+     "id": "10-087.gender-religion-and-caste",
+     "name": "Gender, Religion and Caste",
+     "assessed": "full"
+    },
+    {
+     "id": "10-087.political-parties",
+     "name": "Political Parties",
+     "assessed": "full"
+    },
+    {
+     "id": "10-087.outcomes-of-democracy",
+     "name": "Outcomes of Democracy",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-economics-understanding-economic-development",
+   "name": "Economics: Understanding Economic Development",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "10-087.development",
+     "name": "Development",
+     "assessed": "full"
+    },
+    {
+     "id": "10-087.sectors-of-the-indian-economy",
+     "name": "Sectors of the Indian Economy",
+     "assessed": "full"
+    },
+    {
+     "id": "10-087.money-and-credit",
+     "name": "Money and Credit",
+     "assessed": "full"
+    },
+    {
+     "id": "10-087.globalisation-and-the-indian-economy",
+     "name": "Globalisation and the Indian Economy",
+     "assessed": "partial",
+     "note": "Only \"What is Globalisation?\" and \"Factors that have enabled Globalisation\" are in the board exam."
+    },
+    {
+     "id": "10-087.consumer-rights",
+     "name": "Consumer Rights",
+     "assessed": "none",
+     "note": "Project work."
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "interdisciplinary-project",
+   "kind": "project",
+   "title": "Interdisciplinary project",
+   "items": [
+    {
+     "id": "project-linking-global-world-lifelines-of-the-ec",
+     "text": "Project linking global world, lifelines of the economy and globalisation (5 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [
+  {
+   "label": "Sample paper 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/SocialScience-SQP.pdf"
+  },
+  {
+   "label": "Marking scheme 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/SocialScience-MS.pdf"
+  }
+ ],
+ "reviewers": []
+}

@@ -1,0 +1,191 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "9-english",
+ "class": 9,
+ "code": null,
+ "name": "English",
+ "short": "English",
+ "note": "Marks shown are for the R1 paper. The R2 paper splits marks differently inside each section.",
+ "theory": {
+  "marks": 80,
+  "minutes": 180,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1IX_2026-27.pdf",
+   "page": 12,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "internal",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1IX_2026-27.pdf",
+    "page": 14,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1IX_2026-27.pdf",
+    "page": 12,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 30,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1IX_2026-27.pdf",
+    "page": 13,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 30,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1IX_2026-27.pdf",
+    "page": 13,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-reading-skills",
+   "name": "Reading Skills",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "9-english.descriptive-or-discursive-passage",
+     "name": "Descriptive or Discursive Passage",
+     "assessed": "full"
+    },
+    {
+     "id": "9-english.case-based-passage",
+     "name": "Case-based Passage",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1IX_2026-27.pdf",
+    "page": 12,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-writing-skills-and-grammar",
+   "name": "Writing Skills and Grammar",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "9-english.grammar",
+     "name": "Grammar",
+     "assessed": "full"
+    },
+    {
+     "id": "9-english.notice-or-informal-invitation",
+     "name": "Notice or Informal Invitation",
+     "assessed": "full"
+    },
+    {
+     "id": "9-english.letter-to-editor-or-formal-email",
+     "name": "Letter to Editor or Formal Email",
+     "assessed": "full"
+    },
+    {
+     "id": "9-english.factual-description-or-article",
+     "name": "Factual Description or Article",
+     "assessed": "full"
+    },
+    {
+     "id": "9-english.descriptive-or-narrative-essay",
+     "name": "Descriptive or Narrative Essay",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1IX_2026-27.pdf",
+    "page": 13,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-language-through-literature",
+   "name": "Language through Literature",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "9-english.extract-based-questions",
+     "name": "Extract-based Questions",
+     "assessed": "full"
+    },
+    {
+     "id": "9-english.short-answers-from-the-textbook",
+     "name": "Short Answers from the Textbook",
+     "assessed": "full"
+    },
+    {
+     "id": "9-english.long-answers-from-the-textbook",
+     "name": "Long Answers from the Textbook",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1IX_2026-27.pdf",
+    "page": 13,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "internal-assessment-20-marks",
+   "kind": "internal",
+   "title": "Internal assessment (20 marks)",
+   "items": [
+    {
+     "id": "periodic-pen-and-paper-tests-5-marks",
+     "text": "Periodic pen and paper tests (5 marks)"
+    },
+    {
+     "id": "multiple-assessment-5-marks",
+     "text": "Multiple assessment (5 marks)"
+    },
+    {
+     "id": "portfolio-5-marks",
+     "text": "Portfolio (5 marks)"
+    },
+    {
+     "id": "subject-enrichment-projects-5-marks",
+     "text": "Subject enrichment projects (5 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1IX_2026-27.pdf",
+    "page": 14,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [],
+ "reviewers": []
+}

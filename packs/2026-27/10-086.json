@@ -1,0 +1,323 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "10-086",
+ "class": 10,
+ "code": "086",
+ "name": "Science",
+ "short": "Science",
+ "theory": {
+  "marks": 80,
+  "minutes": 180,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+   "page": 4,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "internal",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 25,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 25,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 12,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 13,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g5",
+   "marks": 5,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-chemical-substances-nature-and-behaviour",
+   "name": "Chemical Substances: Nature and Behaviour",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "10-086.chemical-reactions-and-equations",
+     "name": "Chemical Reactions and Equations",
+     "assessed": "full"
+    },
+    {
+     "id": "10-086.acids-bases-and-salts",
+     "name": "Acids, Bases and Salts",
+     "assessed": "full"
+    },
+    {
+     "id": "10-086.metals-and-non-metals",
+     "name": "Metals and Non-metals",
+     "assessed": "full"
+    },
+    {
+     "id": "10-086.carbon-and-its-compounds",
+     "name": "Carbon and its Compounds",
+     "assessed": "full"
+    },
+    {
+     "id": "10-086.periodic-classification-of-elements",
+     "name": "Periodic Classification of Elements",
+     "assessed": "none",
+     "note": "Assessed only within school, not in the board exam."
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-world-of-living",
+   "name": "World of Living",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "10-086.life-processes",
+     "name": "Life Processes",
+     "assessed": "full"
+    },
+    {
+     "id": "10-086.control-and-coordination",
+     "name": "Control and Coordination",
+     "assessed": "full"
+    },
+    {
+     "id": "10-086.reproduction",
+     "name": "Reproduction",
+     "assessed": "full"
+    },
+    {
+     "id": "10-086.heredity",
+     "name": "Heredity",
+     "assessed": "full"
+    },
+    {
+     "id": "10-086.evolution",
+     "name": "Evolution",
+     "assessed": "none",
+     "note": "Assessed only within school, not in the board exam."
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-natural-phenomena",
+   "name": "Natural Phenomena",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "10-086.reflection-and-refraction-of-light",
+     "name": "Reflection and Refraction of Light",
+     "assessed": "full"
+    },
+    {
+     "id": "10-086.the-human-eye-and-dispersion",
+     "name": "The Human Eye and Dispersion",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-effects-of-current",
+   "name": "Effects of Current",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "10-086.electricity",
+     "name": "Electricity",
+     "assessed": "full"
+    },
+    {
+     "id": "10-086.magnetic-effects-of-current",
+     "name": "Magnetic Effects of Current",
+     "assessed": "full"
+    },
+    {
+     "id": "10-086.motor-electromagnetic-induction-and-generator",
+     "name": "Motor, Electromagnetic Induction and Generator",
+     "assessed": "none",
+     "note": "Assessed only within school, not in the board exam."
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-natural-resources",
+   "name": "Natural Resources",
+   "weightGroup": "g5",
+   "chapters": [
+    {
+     "id": "10-086.our-environment",
+     "name": "Our Environment",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "lab-experiments",
+   "kind": "internal",
+   "title": "Lab experiments",
+   "items": [
+    {
+     "id": "ph-of-samples-properties-of-acids-and-bases",
+     "text": "pH of samples; properties of acids and bases"
+    },
+    {
+     "id": "types-of-chemical-reactions",
+     "text": "Types of chemical reactions"
+    },
+    {
+     "id": "metals-with-salt-solutions-order-of-reactivity",
+     "text": "Metals with salt solutions; order of reactivity"
+    },
+    {
+     "id": "v-and-i-across-a-resistor-v-i-graph",
+     "text": "V and I across a resistor; V-I graph"
+    },
+    {
+     "id": "resistors-in-series-and-in-parallel",
+     "text": "Resistors in series and in parallel"
+    },
+    {
+     "id": "leaf-peel-mount-to-show-stomata",
+     "text": "Leaf peel mount to show stomata"
+    },
+    {
+     "id": "carbon-dioxide-released-in-respiration",
+     "text": "Carbon dioxide released in respiration"
+    },
+    {
+     "id": "properties-of-acetic-acid",
+     "text": "Properties of acetic acid"
+    },
+    {
+     "id": "cleaning-capacity-of-soap-in-soft-and-hard-water",
+     "text": "Cleaning capacity of soap in soft and hard water"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+    "page": 7,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [
+  {
+   "id": "10-086.card-1",
+   "chapterId": "10-086.electricity",
+   "kind": "formula",
+   "front": "Ohm's law",
+   "back": "V = IR, at constant temperature",
+   "reviewers": []
+  },
+  {
+   "id": "10-086.card-2",
+   "chapterId": "10-086.reflection-and-refraction-of-light",
+   "kind": "formula",
+   "front": "Mirror formula",
+   "back": "1/v + 1/u = 1/f",
+   "reviewers": []
+  },
+  {
+   "id": "10-086.card-3",
+   "chapterId": "10-086.reflection-and-refraction-of-light",
+   "kind": "definition",
+   "front": "Power of a lens",
+   "back": "The reciprocal of its focal length in metres. Unit: dioptre (D)",
+   "reviewers": []
+  }
+ ],
+ "papers": [
+  {
+   "label": "Sample paper 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/Science-SQP.pdf"
+  },
+  {
+   "label": "Marking scheme 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/Science-MS.pdf"
+  }
+ ],
+ "reviewers": []
+}

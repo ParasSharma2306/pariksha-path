@@ -1,0 +1,223 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "9-086",
+ "class": 9,
+ "code": "086",
+ "name": "Science",
+ "short": "Science",
+ "theory": {
+  "marks": 80,
+  "minutes": 180,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+   "page": 4,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "internal",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 27,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 25,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 23,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 5,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-world-of-living",
+   "name": "World of Living",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "9-086.cell",
+     "name": "Cell",
+     "assessed": "full"
+    },
+    {
+     "id": "9-086.tissues",
+     "name": "Tissues",
+     "assessed": "full"
+    },
+    {
+     "id": "9-086.reproduction",
+     "name": "Reproduction",
+     "assessed": "full"
+    },
+    {
+     "id": "9-086.diversity",
+     "name": "Diversity",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-matter-its-nature-and-behaviour",
+   "name": "Matter: Its Nature and Behaviour",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "9-086.exploring-mixtures-and-their-separation",
+     "name": "Exploring Mixtures and their Separation",
+     "assessed": "full"
+    },
+    {
+     "id": "9-086.structure-of-an-atom",
+     "name": "Structure of an Atom",
+     "assessed": "full"
+    },
+    {
+     "id": "9-086.atoms-and-molecules",
+     "name": "Atoms and Molecules",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-motion-force-work-and-sound",
+   "name": "Motion, Force, Work and Sound",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "9-086.motion",
+     "name": "Motion",
+     "assessed": "full"
+    },
+    {
+     "id": "9-086.force-and-laws-of-motion",
+     "name": "Force and Laws of Motion",
+     "assessed": "full"
+    },
+    {
+     "id": "9-086.work-energy-and-simple-machines",
+     "name": "Work, Energy and Simple Machines",
+     "assessed": "full"
+    },
+    {
+     "id": "9-086.sound",
+     "name": "Sound",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-earth-as-a-system",
+   "name": "Earth as a System",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "9-086.earth-as-a-system-energy-matter-and-life",
+     "name": "Earth as a System: Energy, Matter and Life",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "internal-assessment-20-marks",
+   "kind": "internal",
+   "title": "Internal assessment (20 marks)",
+   "items": [
+    {
+     "id": "periodic-assessment-5-marks",
+     "text": "Periodic assessment (5 marks)"
+    },
+    {
+     "id": "multiple-assessment-5-marks",
+     "text": "Multiple assessment (5 marks)"
+    },
+    {
+     "id": "portfolio-5-marks",
+     "text": "Portfolio (5 marks)"
+    },
+    {
+     "id": "subject-enrichment-practical-work-5-marks",
+     "text": "Subject enrichment: practical work (5 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+    "page": 20,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [],
+ "reviewers": []
+}

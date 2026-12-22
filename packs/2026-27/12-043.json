@@ -1,0 +1,417 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "12-043",
+ "class": 12,
+ "code": "043",
+ "name": "Chemistry",
+ "short": "Chemistry",
+ "theory": {
+  "marks": 70,
+  "minutes": 180,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+   "page": 8,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "practical",
+   "marks": 30,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 7,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 9,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 7,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 7,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g5",
+   "marks": 7,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g6",
+   "marks": 6,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g7",
+   "marks": 6,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g8",
+   "marks": 8,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g9",
+   "marks": 6,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g10",
+   "marks": 7,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-solutions",
+   "name": "Solutions",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "12-043.solutions",
+     "name": "Solutions",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-electrochemistry",
+   "name": "Electrochemistry",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "12-043.electrochemistry",
+     "name": "Electrochemistry",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-chemical-kinetics",
+   "name": "Chemical Kinetics",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "12-043.chemical-kinetics",
+     "name": "Chemical Kinetics",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-d-and-f-block-elements",
+   "name": "d- and f-Block Elements",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "12-043.d-and-f-block-elements",
+     "name": "d- and f-Block Elements",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-coordination-compounds",
+   "name": "Coordination Compounds",
+   "weightGroup": "g5",
+   "chapters": [
+    {
+     "id": "12-043.coordination-compounds",
+     "name": "Coordination Compounds",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-haloalkanes-and-haloarenes",
+   "name": "Haloalkanes and Haloarenes",
+   "weightGroup": "g6",
+   "chapters": [
+    {
+     "id": "12-043.haloalkanes-and-haloarenes",
+     "name": "Haloalkanes and Haloarenes",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-alcohols-phenols-and-ethers",
+   "name": "Alcohols, Phenols and Ethers",
+   "weightGroup": "g7",
+   "chapters": [
+    {
+     "id": "12-043.alcohols-phenols-and-ethers",
+     "name": "Alcohols, Phenols and Ethers",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-aldehydes-ketones-and-carboxylic-acids",
+   "name": "Aldehydes, Ketones and Carboxylic Acids",
+   "weightGroup": "g8",
+   "chapters": [
+    {
+     "id": "12-043.aldehydes-ketones-and-carboxylic-acids",
+     "name": "Aldehydes, Ketones and Carboxylic Acids",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-amines",
+   "name": "Amines",
+   "weightGroup": "g9",
+   "chapters": [
+    {
+     "id": "12-043.amines",
+     "name": "Amines",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-biomolecules",
+   "name": "Biomolecules",
+   "weightGroup": "g10",
+   "chapters": [
+    {
+     "id": "12-043.biomolecules",
+     "name": "Biomolecules",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "practical-exam-30-marks",
+   "kind": "practical",
+   "title": "Practical exam (30 marks)",
+   "items": [
+    {
+     "id": "volumetric-analysis-8-marks",
+     "text": "Volumetric analysis (8 marks)"
+    },
+    {
+     "id": "salt-analysis-8-marks",
+     "text": "Salt analysis (8 marks)"
+    },
+    {
+     "id": "content-based-experiment-6-marks",
+     "text": "Content-based experiment (6 marks)"
+    },
+    {
+     "id": "project-work-4-marks",
+     "text": "Project work (4 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "record-and-viva",
+   "kind": "viva",
+   "title": "Record and viva",
+   "items": [
+    {
+     "id": "class-record-and-viva-4-marks",
+     "text": "Class record and viva (4 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [
+  {
+   "label": "Sample paper 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Chemistry-SQP.pdf"
+  },
+  {
+   "label": "Marking scheme 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Chemistry-MS.pdf"
+  }
+ ],
+ "blueprint": {
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Chemistry-SQP.pdf",
+   "page": 1,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  },
+  "sections": [
+   {
+    "name": "A",
+    "type": "mcq",
+    "count": 16,
+    "marks": 1
+   },
+   {
+    "name": "B",
+    "type": "very-short",
+    "count": 5,
+    "marks": 2
+   },
+   {
+    "name": "C",
+    "type": "short",
+    "count": 7,
+    "marks": 3
+   },
+   {
+    "name": "D",
+    "type": "case",
+    "count": 2,
+    "marks": 4
+   },
+   {
+    "name": "E",
+    "type": "long",
+    "count": 3,
+    "marks": 5
+   }
+  ]
+ },
+ "reviewers": []
+}

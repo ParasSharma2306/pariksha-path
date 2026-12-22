@@ -1,0 +1,378 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "12-048",
+ "class": 12,
+ "code": "048",
+ "name": "Physical Education",
+ "short": "Physical Education",
+ "note": "CBSE's table lists unit marks that add up to 80, but states a total of 70. Unit marks are left out until this is clarified.",
+ "theory": {
+  "marks": 70,
+  "minutes": 180,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PhysicalEducation_SecP2_2026-27.pdf",
+   "page": 13,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "practical",
+   "marks": 30,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PhysicalEducation_SecP2_2026-27.pdf",
+    "page": 13,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": null,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PhysicalEducation_SecP2_2026-27.pdf",
+    "page": 13,
+    "verifiedOn": null,
+    "status": "unverified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": null,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PhysicalEducation_SecP2_2026-27.pdf",
+    "page": 13,
+    "verifiedOn": null,
+    "status": "unverified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": null,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PhysicalEducation_SecP2_2026-27.pdf",
+    "page": 13,
+    "verifiedOn": null,
+    "status": "unverified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": null,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PhysicalEducation_SecP2_2026-27.pdf",
+    "page": 13,
+    "verifiedOn": null,
+    "status": "unverified"
+   }
+  },
+  {
+   "id": "g5",
+   "marks": null,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PhysicalEducation_SecP2_2026-27.pdf",
+    "page": 13,
+    "verifiedOn": null,
+    "status": "unverified"
+   }
+  },
+  {
+   "id": "g6",
+   "marks": null,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PhysicalEducation_SecP2_2026-27.pdf",
+    "page": 13,
+    "verifiedOn": null,
+    "status": "unverified"
+   }
+  },
+  {
+   "id": "g7",
+   "marks": null,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PhysicalEducation_SecP2_2026-27.pdf",
+    "page": 13,
+    "verifiedOn": null,
+    "status": "unverified"
+   }
+  },
+  {
+   "id": "g8",
+   "marks": null,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PhysicalEducation_SecP2_2026-27.pdf",
+    "page": 13,
+    "verifiedOn": null,
+    "status": "unverified"
+   }
+  },
+  {
+   "id": "g9",
+   "marks": null,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PhysicalEducation_SecP2_2026-27.pdf",
+    "page": 13,
+    "verifiedOn": null,
+    "status": "unverified"
+   }
+  },
+  {
+   "id": "g10",
+   "marks": null,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PhysicalEducation_SecP2_2026-27.pdf",
+    "page": 13,
+    "verifiedOn": null,
+    "status": "unverified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-management-of-sporting-events",
+   "name": "Management of Sporting Events",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "12-048.management-of-sporting-events",
+     "name": "Management of Sporting Events",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PhysicalEducation_SecP2_2026-27.pdf",
+    "page": 13,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-children-and-women-in-sports",
+   "name": "Children and Women in Sports",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "12-048.children-and-women-in-sports",
+     "name": "Children and Women in Sports",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PhysicalEducation_SecP2_2026-27.pdf",
+    "page": 13,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-yoga-as-preventive-measure-for-lifestyle-disease",
+   "name": "Yoga as Preventive Measure for Lifestyle Disease",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "12-048.yoga-as-preventive-measure-for-lifestyle-disease",
+     "name": "Yoga as Preventive Measure for Lifestyle Disease",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PhysicalEducation_SecP2_2026-27.pdf",
+    "page": 13,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-physical-education-and-sports-for-cwsn",
+   "name": "Physical Education and Sports for CWSN",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "12-048.physical-education-and-sports-for-cwsn",
+     "name": "Physical Education and Sports for CWSN",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PhysicalEducation_SecP2_2026-27.pdf",
+    "page": 13,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-sports-and-nutrition",
+   "name": "Sports and Nutrition",
+   "weightGroup": "g5",
+   "chapters": [
+    {
+     "id": "12-048.sports-and-nutrition",
+     "name": "Sports and Nutrition",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PhysicalEducation_SecP2_2026-27.pdf",
+    "page": 13,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-test-and-measurement-in-sports",
+   "name": "Test and Measurement in Sports",
+   "weightGroup": "g6",
+   "chapters": [
+    {
+     "id": "12-048.test-and-measurement-in-sports",
+     "name": "Test and Measurement in Sports",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PhysicalEducation_SecP2_2026-27.pdf",
+    "page": 13,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-physiology-and-injuries-in-sport",
+   "name": "Physiology and Injuries in Sport",
+   "weightGroup": "g7",
+   "chapters": [
+    {
+     "id": "12-048.physiology-and-injuries-in-sport",
+     "name": "Physiology and Injuries in Sport",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PhysicalEducation_SecP2_2026-27.pdf",
+    "page": 13,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-biomechanics-and-sports",
+   "name": "Biomechanics and Sports",
+   "weightGroup": "g8",
+   "chapters": [
+    {
+     "id": "12-048.biomechanics-and-sports",
+     "name": "Biomechanics and Sports",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PhysicalEducation_SecP2_2026-27.pdf",
+    "page": 13,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-psychology-and-sports",
+   "name": "Psychology and Sports",
+   "weightGroup": "g9",
+   "chapters": [
+    {
+     "id": "12-048.psychology-and-sports",
+     "name": "Psychology and Sports",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PhysicalEducation_SecP2_2026-27.pdf",
+    "page": 13,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-training-in-sports",
+   "name": "Training in Sports",
+   "weightGroup": "g10",
+   "chapters": [
+    {
+     "id": "12-048.training-in-sports",
+     "name": "Training in Sports",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PhysicalEducation_SecP2_2026-27.pdf",
+    "page": 13,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "practical-30-marks",
+   "kind": "practical",
+   "title": "Practical (30 marks)",
+   "items": [
+    {
+     "id": "physical-fitness-test-6-marks",
+     "text": "Physical fitness test (6 marks)"
+    },
+    {
+     "id": "proficiency-in-games-and-sports-7-marks",
+     "text": "Proficiency in games and sports (7 marks)"
+    },
+    {
+     "id": "yogic-practices-7-marks",
+     "text": "Yogic practices (7 marks)"
+    },
+    {
+     "id": "record-file-5-marks",
+     "text": "Record file (5 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PhysicalEducation_SecP2_2026-27.pdf",
+    "page": 26,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "viva",
+   "kind": "viva",
+   "title": "Viva",
+   "items": [
+    {
+     "id": "viva-voce-5-marks",
+     "text": "Viva voce (5 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PhysicalEducation_SecP2_2026-27.pdf",
+    "page": 26,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [
+  {
+   "label": "Sample paper 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/PhysicalEducation-SQP.pdf"
+  },
+  {
+   "label": "Marking scheme 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/PhysicalEducation-MS.pdf"
+  }
+ ],
+ "reviewers": []
+}

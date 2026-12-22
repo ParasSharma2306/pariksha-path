@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "9-science-advanced",
+ "class": 9,
+ "code": null,
+ "name": "Science Advanced",
+ "short": "Advanced Science",
+ "note": "Optional paper. Passing it is noted on the marksheet, but the marks are not added to the total.",
+ "theory": {
+  "marks": 25,
+  "minutes": 60,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Curriculum_SecP1_2026-27.pdf",
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [],
+ "countsInAggregate": false,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 25,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceAd_SecP1_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-science-advanced",
+   "name": "Science Advanced",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "9-science-advanced.measurement-foundation-of-science",
+     "name": "Measurement: Foundation of Science",
+     "assessed": "full"
+    },
+    {
+     "id": "9-science-advanced.understanding-motion-through-experience",
+     "name": "Understanding Motion through Experience",
+     "assessed": "full"
+    },
+    {
+     "id": "9-science-advanced.newtons-laws-of-motion",
+     "name": "Newton's Laws of Motion",
+     "assessed": "full"
+    },
+    {
+     "id": "9-science-advanced.the-geometry-of-power-advanced-simple-machines",
+     "name": "The Geometry of Power: Advanced Simple Machines",
+     "assessed": "full"
+    },
+    {
+     "id": "9-science-advanced.work-and-energy",
+     "name": "Work and Energy",
+     "assessed": "full"
+    },
+    {
+     "id": "9-science-advanced.structure-of-atom",
+     "name": "Structure of Atom",
+     "assessed": "full"
+    },
+    {
+     "id": "9-science-advanced.chemical-bonding",
+     "name": "Chemical Bonding",
+     "assessed": "full"
+    },
+    {
+     "id": "9-science-advanced.mixtures-and-separation-of-mixtures",
+     "name": "Mixtures and Separation of Mixtures",
+     "assessed": "full"
+    },
+    {
+     "id": "9-science-advanced.microscope-and-microscopy",
+     "name": "Microscope and Microscopy",
+     "assessed": "full"
+    },
+    {
+     "id": "9-science-advanced.engineering-life-miracles-in-biotechnology",
+     "name": "Engineering Life: Miracles in Biotechnology",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceAd_SecP1_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [],
+ "cards": [],
+ "papers": [],
+ "reviewers": []
+}

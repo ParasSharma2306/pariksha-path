@@ -1,0 +1,423 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "12-042",
+ "class": 12,
+ "code": "042",
+ "name": "Physics",
+ "short": "Physics",
+ "theory": {
+  "marks": 70,
+  "minutes": 180,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Physics_SecP2_2026-27.pdf",
+   "page": 12,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "practical",
+   "marks": 30,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Physics_SecP2_2026-27.pdf",
+    "page": 17,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 16,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Physics_SecP2_2026-27.pdf",
+    "page": 12,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 17,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Physics_SecP2_2026-27.pdf",
+    "page": 12,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 18,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Physics_SecP2_2026-27.pdf",
+    "page": 12,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 12,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Physics_SecP2_2026-27.pdf",
+    "page": 12,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g5",
+   "marks": 7,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Physics_SecP2_2026-27.pdf",
+    "page": 12,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-electrostatics",
+   "name": "Electrostatics",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "12-042.electric-charges-and-fields",
+     "name": "Electric Charges and Fields",
+     "assessed": "full"
+    },
+    {
+     "id": "12-042.electrostatic-potential-and-capacitance",
+     "name": "Electrostatic Potential and Capacitance",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Physics_SecP2_2026-27.pdf",
+    "page": 12,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-current-electricity",
+   "name": "Current Electricity",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "12-042.current-electricity",
+     "name": "Current Electricity",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Physics_SecP2_2026-27.pdf",
+    "page": 12,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-magnetic-effects-of-current-and-magnetism",
+   "name": "Magnetic Effects of Current and Magnetism",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "12-042.moving-charges-and-magnetism",
+     "name": "Moving Charges and Magnetism",
+     "assessed": "full"
+    },
+    {
+     "id": "12-042.magnetism-and-matter",
+     "name": "Magnetism and Matter",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Physics_SecP2_2026-27.pdf",
+    "page": 12,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-electromagnetic-induction-and-alternating-curren",
+   "name": "Electromagnetic Induction and Alternating Currents",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "12-042.electromagnetic-induction",
+     "name": "Electromagnetic Induction",
+     "assessed": "full"
+    },
+    {
+     "id": "12-042.alternating-current",
+     "name": "Alternating Current",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Physics_SecP2_2026-27.pdf",
+    "page": 12,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-electromagnetic-waves",
+   "name": "Electromagnetic Waves",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "12-042.electromagnetic-waves",
+     "name": "Electromagnetic Waves",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Physics_SecP2_2026-27.pdf",
+    "page": 12,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-optics",
+   "name": "Optics",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "12-042.ray-optics-and-optical-instruments",
+     "name": "Ray Optics and Optical Instruments",
+     "assessed": "full"
+    },
+    {
+     "id": "12-042.wave-optics",
+     "name": "Wave Optics",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Physics_SecP2_2026-27.pdf",
+    "page": 12,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-dual-nature-of-radiation-and-matter",
+   "name": "Dual Nature of Radiation and Matter",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "12-042.dual-nature-of-radiation-and-matter",
+     "name": "Dual Nature of Radiation and Matter",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Physics_SecP2_2026-27.pdf",
+    "page": 12,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-atoms-and-nuclei",
+   "name": "Atoms and Nuclei",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "12-042.atoms",
+     "name": "Atoms",
+     "assessed": "full"
+    },
+    {
+     "id": "12-042.nuclei",
+     "name": "Nuclei",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Physics_SecP2_2026-27.pdf",
+    "page": 12,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-electronic-devices",
+   "name": "Electronic Devices",
+   "weightGroup": "g5",
+   "chapters": [
+    {
+     "id": "12-042.semiconductor-electronics-materials-devices-and",
+     "name": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Physics_SecP2_2026-27.pdf",
+    "page": 12,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "practical-exam-30-marks",
+   "kind": "practical",
+   "title": "Practical exam (30 marks)",
+   "items": [
+    {
+     "id": "two-experiments-one-from-each-section-7-7-marks",
+     "text": "Two experiments, one from each section (7+7 marks)"
+    },
+    {
+     "id": "practical-record-experiments-and-activities-5-ma",
+     "text": "Practical record: experiments and activities (5 marks)"
+    },
+    {
+     "id": "one-activity-from-any-section-3-marks",
+     "text": "One activity from any section (3 marks)"
+    },
+    {
+     "id": "investigatory-project-3-marks",
+     "text": "Investigatory project (3 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Physics_SecP2_2026-27.pdf",
+    "page": 17,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "viva",
+   "kind": "viva",
+   "title": "Viva",
+   "items": [
+    {
+     "id": "viva-on-experiments-activities-and-project-5-mar",
+     "text": "Viva on experiments, activities and project (5 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Physics_SecP2_2026-27.pdf",
+    "page": 17,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [
+  {
+   "id": "12-042.card-1",
+   "chapterId": "12-042.electric-charges-and-fields",
+   "kind": "formula",
+   "front": "Coulomb's law",
+   "back": "F = (1/4πε₀) q₁q₂/r²",
+   "reviewers": []
+  },
+  {
+   "id": "12-042.card-2",
+   "chapterId": "12-042.current-electricity",
+   "kind": "formula",
+   "front": "Terminal voltage of a cell giving current I",
+   "back": "V = E − Ir",
+   "reviewers": []
+  },
+  {
+   "id": "12-042.card-3",
+   "chapterId": "12-042.moving-charges-and-magnetism",
+   "kind": "formula",
+   "front": "Field at distance r from a long straight wire",
+   "back": "B = μ₀I / 2πr",
+   "reviewers": []
+  },
+  {
+   "id": "12-042.card-4",
+   "chapterId": "12-042.alternating-current",
+   "kind": "formula",
+   "front": "Impedance of a series LCR circuit",
+   "back": "Z = √(R² + (X_L − X_C)²)",
+   "reviewers": []
+  },
+  {
+   "id": "12-042.card-5",
+   "chapterId": "12-042.ray-optics-and-optical-instruments",
+   "kind": "formula",
+   "front": "Thin lens formula",
+   "back": "1/v − 1/u = 1/f",
+   "reviewers": []
+  },
+  {
+   "id": "12-042.card-6",
+   "chapterId": "12-042.dual-nature-of-radiation-and-matter",
+   "kind": "formula",
+   "front": "Einstein's photoelectric equation",
+   "back": "K_max = hν − φ₀",
+   "reviewers": []
+  }
+ ],
+ "papers": [
+  {
+   "label": "Sample paper 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Physics-SQP.pdf"
+  },
+  {
+   "label": "Marking scheme 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Physics-MS.pdf"
+  }
+ ],
+ "blueprint": {
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Physics-SQP.pdf",
+   "page": 1,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  },
+  "sections": [
+   {
+    "name": "A",
+    "type": "mcq",
+    "count": 16,
+    "marks": 1
+   },
+   {
+    "name": "B",
+    "type": "very-short",
+    "count": 5,
+    "marks": 2
+   },
+   {
+    "name": "C",
+    "type": "short",
+    "count": 7,
+    "marks": 3
+   },
+   {
+    "name": "D",
+    "type": "case",
+    "count": 2,
+    "marks": 4
+   },
+   {
+    "name": "E",
+    "type": "long",
+    "count": 3,
+    "marks": 5
+   }
+  ]
+ },
+ "reviewers": []
+}

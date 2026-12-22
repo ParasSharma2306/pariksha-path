@@ -1,0 +1,425 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "10-041",
+ "class": 10,
+ "code": "041",
+ "name": "Mathematics (Standard)",
+ "short": "Maths Standard",
+ "theory": {
+  "marks": 80,
+  "minutes": 180,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+   "page": 3,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "internal",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 6,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 6,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 15,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g5",
+   "marks": 12,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g6",
+   "marks": 10,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g7",
+   "marks": 11,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-number-systems",
+   "name": "Number Systems",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "10-041.real-numbers",
+     "name": "Real Numbers",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-algebra",
+   "name": "Algebra",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "10-041.polynomials",
+     "name": "Polynomials",
+     "assessed": "full"
+    },
+    {
+     "id": "10-041.pair-of-linear-equations-in-two-variables",
+     "name": "Pair of Linear Equations in Two Variables",
+     "assessed": "full"
+    },
+    {
+     "id": "10-041.quadratic-equations",
+     "name": "Quadratic Equations",
+     "assessed": "full"
+    },
+    {
+     "id": "10-041.arithmetic-progressions",
+     "name": "Arithmetic Progressions",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-coordinate-geometry",
+   "name": "Coordinate Geometry",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "10-041.coordinate-geometry",
+     "name": "Coordinate Geometry",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-geometry",
+   "name": "Geometry",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "10-041.triangles",
+     "name": "Triangles",
+     "assessed": "full"
+    },
+    {
+     "id": "10-041.circles",
+     "name": "Circles",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-trigonometry",
+   "name": "Trigonometry",
+   "weightGroup": "g5",
+   "chapters": [
+    {
+     "id": "10-041.introduction-to-trigonometry",
+     "name": "Introduction to Trigonometry",
+     "assessed": "full"
+    },
+    {
+     "id": "10-041.trigonometric-identities",
+     "name": "Trigonometric Identities",
+     "assessed": "full"
+    },
+    {
+     "id": "10-041.heights-and-distances",
+     "name": "Heights and Distances",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-mensuration",
+   "name": "Mensuration",
+   "weightGroup": "g6",
+   "chapters": [
+    {
+     "id": "10-041.areas-related-to-circles",
+     "name": "Areas Related to Circles",
+     "assessed": "full"
+    },
+    {
+     "id": "10-041.surface-areas-and-volumes",
+     "name": "Surface Areas and Volumes",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-statistics-and-probability",
+   "name": "Statistics and Probability",
+   "weightGroup": "g7",
+   "chapters": [
+    {
+     "id": "10-041.statistics",
+     "name": "Statistics",
+     "assessed": "full"
+    },
+    {
+     "id": "10-041.probability",
+     "name": "Probability",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "internal-assessment-20-marks",
+   "kind": "internal",
+   "title": "Internal assessment (20 marks)",
+   "items": [
+    {
+     "id": "pen-paper-test-and-multiple-assessment-5-5-marks",
+     "text": "Pen-paper test and multiple assessment (5+5 marks)"
+    },
+    {
+     "id": "portfolio-5-marks",
+     "text": "Portfolio (5 marks)"
+    },
+    {
+     "id": "lab-practical-activities-from-the-prescribed-boo",
+     "text": "Lab practical: activities from the prescribed books (5 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [
+  {
+   "id": "10-041.card-1",
+   "chapterId": "10-041.real-numbers",
+   "kind": "formula",
+   "front": "HCF and LCM of two positive integers a and b",
+   "back": "HCF × LCM = a × b",
+   "reviewers": []
+  },
+  {
+   "id": "10-041.card-2",
+   "chapterId": "10-041.polynomials",
+   "kind": "formula",
+   "front": "Sum and product of zeroes of ax² + bx + c",
+   "back": "Sum = −b/a, product = c/a",
+   "reviewers": []
+  },
+  {
+   "id": "10-041.card-3",
+   "chapterId": "10-041.quadratic-equations",
+   "kind": "formula",
+   "front": "Roots of ax² + bx + c = 0",
+   "back": "x = (−b ± √(b² − 4ac)) / 2a",
+   "reviewers": []
+  },
+  {
+   "id": "10-041.card-4",
+   "chapterId": "10-041.quadratic-equations",
+   "kind": "formula",
+   "front": "What the discriminant D = b² − 4ac tells you",
+   "back": "D > 0: two different real roots. D = 0: two equal real roots. D < 0: no real roots",
+   "reviewers": []
+  },
+  {
+   "id": "10-041.card-5",
+   "chapterId": "10-041.arithmetic-progressions",
+   "kind": "formula",
+   "front": "nth term of an AP",
+   "back": "aₙ = a + (n − 1)d",
+   "reviewers": []
+  },
+  {
+   "id": "10-041.card-6",
+   "chapterId": "10-041.arithmetic-progressions",
+   "kind": "formula",
+   "front": "Sum of the first n terms of an AP",
+   "back": "Sₙ = (n/2)[2a + (n − 1)d]",
+   "reviewers": []
+  },
+  {
+   "id": "10-041.card-7",
+   "chapterId": "10-041.coordinate-geometry",
+   "kind": "formula",
+   "front": "Point dividing the join of (x₁, y₁) and (x₂, y₂) in ratio m : n",
+   "back": "((mx₂ + nx₁)/(m + n), (my₂ + ny₁)/(m + n))",
+   "reviewers": []
+  },
+  {
+   "id": "10-041.card-8",
+   "chapterId": "10-041.surface-areas-and-volumes",
+   "kind": "formula",
+   "front": "Volume of a cone",
+   "back": "(1/3)πr²h",
+   "reviewers": []
+  },
+  {
+   "id": "10-041.card-9",
+   "chapterId": "10-041.statistics",
+   "kind": "formula",
+   "front": "Median of grouped data",
+   "back": "l + ((n/2 − cf)/f) × h",
+   "reviewers": []
+  }
+ ],
+ "papers": [
+  {
+   "label": "Sample paper 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/MathsStandard-SQP.pdf"
+  },
+  {
+   "label": "Marking scheme 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/MathsStandard-MS.pdf"
+  }
+ ],
+ "blueprint": {
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/MathsStandard-SQP.pdf",
+   "page": 1,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  },
+  "sections": [
+   {
+    "name": "A",
+    "type": "mcq",
+    "count": 20,
+    "marks": 1
+   },
+   {
+    "name": "B",
+    "type": "very-short",
+    "count": 5,
+    "marks": 2
+   },
+   {
+    "name": "C",
+    "type": "short",
+    "count": 6,
+    "marks": 3
+   },
+   {
+    "name": "D",
+    "type": "long",
+    "count": 4,
+    "marks": 5
+   },
+   {
+    "name": "E",
+    "type": "case",
+    "count": 3,
+    "marks": 4
+   }
+  ]
+ },
+ "reviewers": []
+}

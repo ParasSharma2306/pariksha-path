@@ -1,0 +1,176 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "11-055",
+ "class": 11,
+ "code": "055",
+ "name": "Accountancy",
+ "short": "Accountancy",
+ "theory": {
+  "marks": 80,
+  "minutes": 180,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Accountancy_SecP2_2026-27.pdf",
+   "page": 2,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "project",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Accountancy_SecP2_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 12,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Accountancy_SecP2_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 44,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Accountancy_SecP2_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 24,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Accountancy_SecP2_2026-27.pdf",
+    "page": 5,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-theoretical-framework",
+   "name": "Theoretical Framework",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "11-055.introduction-to-accounting",
+     "name": "Introduction to Accounting",
+     "assessed": "full"
+    },
+    {
+     "id": "11-055.theory-base-of-accounting",
+     "name": "Theory Base of Accounting",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Accountancy_SecP2_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-accounting-process",
+   "name": "Accounting Process",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "11-055.recording-of-business-transactions",
+     "name": "Recording of Business Transactions",
+     "assessed": "full"
+    },
+    {
+     "id": "11-055.bank-reconciliation-statement",
+     "name": "Bank Reconciliation Statement",
+     "assessed": "full"
+    },
+    {
+     "id": "11-055.depreciation-provisions-and-reserves",
+     "name": "Depreciation, Provisions and Reserves",
+     "assessed": "full"
+    },
+    {
+     "id": "11-055.trial-balance-and-rectification-of-errors",
+     "name": "Trial Balance and Rectification of Errors",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Accountancy_SecP2_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-financial-statements-of-sole-proprietorship",
+   "name": "Financial Statements of Sole Proprietorship",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "11-055.financial-statements",
+     "name": "Financial Statements",
+     "assessed": "full"
+    },
+    {
+     "id": "11-055.incomplete-records",
+     "name": "Incomplete Records",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Accountancy_SecP2_2026-27.pdf",
+    "page": 5,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "project-work-20-marks",
+   "kind": "project",
+   "title": "Project work (20 marks)",
+   "items": [
+    {
+     "id": "choose-one-project",
+     "text": "Choose one project"
+    },
+    {
+     "id": "prepare-source-documents-and-vouchers",
+     "text": "Prepare source documents and vouchers"
+    },
+    {
+     "id": "finish-the-project-file",
+     "text": "Finish the project file"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Accountancy_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [],
+ "reviewers": []
+}

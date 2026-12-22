@@ -1,0 +1,233 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "12-055",
+ "class": 12,
+ "code": "055",
+ "name": "Accountancy",
+ "short": "Accountancy",
+ "note": "Shows the Analysis of Financial Statements option. If you take Computerised Accounting instead, it replaces the last two units (20 marks). Edit the chapters to match.",
+ "theory": {
+  "marks": 80,
+  "minutes": 180,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Accountancy_SecP2_2026-27.pdf",
+   "page": 9,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "project",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Accountancy_SecP2_2026-27.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 36,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Accountancy_SecP2_2026-27.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 24,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Accountancy_SecP2_2026-27.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 12,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Accountancy_SecP2_2026-27.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 8,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Accountancy_SecP2_2026-27.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-accounting-for-partnership-firms",
+   "name": "Accounting for Partnership Firms",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "12-055.partnership-fundamentals-and-goodwill",
+     "name": "Partnership Fundamentals and Goodwill",
+     "assessed": "full"
+    },
+    {
+     "id": "12-055.change-in-profit-sharing-ratio",
+     "name": "Change in Profit Sharing Ratio",
+     "assessed": "full"
+    },
+    {
+     "id": "12-055.admission-of-a-partner",
+     "name": "Admission of a Partner",
+     "assessed": "full"
+    },
+    {
+     "id": "12-055.retirement-and-death-of-a-partner",
+     "name": "Retirement and Death of a Partner",
+     "assessed": "full"
+    },
+    {
+     "id": "12-055.dissolution-of-a-partnership-firm",
+     "name": "Dissolution of a Partnership Firm",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Accountancy_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-accounting-for-companies",
+   "name": "Accounting for Companies",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "12-055.accounting-for-share-capital",
+     "name": "Accounting for Share Capital",
+     "assessed": "full"
+    },
+    {
+     "id": "12-055.accounting-for-debentures",
+     "name": "Accounting for Debentures",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Accountancy_SecP2_2026-27.pdf",
+    "page": 11,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-analysis-of-financial-statements",
+   "name": "Analysis of Financial Statements",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "12-055.financial-statements-of-a-company",
+     "name": "Financial Statements of a Company",
+     "assessed": "full"
+    },
+    {
+     "id": "12-055.financial-statement-analysis",
+     "name": "Financial Statement Analysis",
+     "assessed": "full"
+    },
+    {
+     "id": "12-055.accounting-ratios",
+     "name": "Accounting Ratios",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Accountancy_SecP2_2026-27.pdf",
+    "page": 12,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-cash-flow-statement",
+   "name": "Cash Flow Statement",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "12-055.cash-flow-statement",
+     "name": "Cash Flow Statement",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Accountancy_SecP2_2026-27.pdf",
+    "page": 13,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "project-work",
+   "kind": "project",
+   "title": "Project work",
+   "items": [
+    {
+     "id": "project-file-12-marks",
+     "text": "Project file (12 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Accountancy_SecP2_2026-27.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "viva",
+   "kind": "viva",
+   "title": "Viva",
+   "items": [
+    {
+     "id": "viva-voce-8-marks",
+     "text": "Viva voce (8 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Accountancy_SecP2_2026-27.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [
+  {
+   "label": "Sample paper 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Accountancy-SQP.pdf"
+  },
+  {
+   "label": "Marking scheme 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Accountancy-MS.pdf"
+  }
+ ],
+ "reviewers": []
+}

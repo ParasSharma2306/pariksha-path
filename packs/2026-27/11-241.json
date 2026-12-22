@@ -1,0 +1,312 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "11-241",
+ "class": 11,
+ "code": "241",
+ "name": "Applied Mathematics",
+ "short": "Applied Maths",
+ "theory": {
+  "marks": 80,
+  "minutes": 180,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+   "page": 2,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "internal",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 10,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 18,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 12,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 10,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g5",
+   "marks": 10,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g6",
+   "marks": 15,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g7",
+   "marks": 5,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-numbers-quantification-and-numerical-application",
+   "name": "Numbers, Quantification and Numerical Applications",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "11-241.binary-numbers",
+     "name": "Binary Numbers",
+     "assessed": "full"
+    },
+    {
+     "id": "11-241.indices-and-logarithms",
+     "name": "Indices and Logarithms",
+     "assessed": "full"
+    },
+    {
+     "id": "11-241.clocks-and-calendar",
+     "name": "Clocks and Calendar",
+     "assessed": "full"
+    },
+    {
+     "id": "11-241.time-work-and-distance",
+     "name": "Time, Work and Distance",
+     "assessed": "full"
+    },
+    {
+     "id": "11-241.seating-arrangement",
+     "name": "Seating Arrangement",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-algebra",
+   "name": "Algebra",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "11-241.sets",
+     "name": "Sets",
+     "assessed": "full"
+    },
+    {
+     "id": "11-241.relations",
+     "name": "Relations",
+     "assessed": "full"
+    },
+    {
+     "id": "11-241.mathematical-logic",
+     "name": "Mathematical Logic",
+     "assessed": "full"
+    },
+    {
+     "id": "11-241.sequences-and-series",
+     "name": "Sequences and Series",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-calculus",
+   "name": "Calculus",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "11-241.functions",
+     "name": "Functions",
+     "assessed": "full"
+    },
+    {
+     "id": "11-241.limits-continuity-and-derivatives",
+     "name": "Limits, Continuity and Derivatives",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-combinatorics-and-probability",
+   "name": "Combinatorics and Probability",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "11-241.combinatorics",
+     "name": "Combinatorics",
+     "assessed": "full"
+    },
+    {
+     "id": "11-241.probability",
+     "name": "Probability",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-descriptive-statistics",
+   "name": "Descriptive Statistics",
+   "weightGroup": "g5",
+   "chapters": [
+    {
+     "id": "11-241.measures-of-dispersion",
+     "name": "Measures of Dispersion",
+     "assessed": "full"
+    },
+    {
+     "id": "11-241.percentiles",
+     "name": "Percentiles",
+     "assessed": "full"
+    },
+    {
+     "id": "11-241.correlation",
+     "name": "Correlation",
+     "assessed": "full"
+    },
+    {
+     "id": "11-241.regression",
+     "name": "Regression",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-basics-of-financial-mathematics",
+   "name": "Basics of Financial Mathematics",
+   "weightGroup": "g6",
+   "chapters": [
+    {
+     "id": "11-241.interest-and-interest-rates",
+     "name": "Interest and Interest Rates",
+     "assessed": "full"
+    },
+    {
+     "id": "11-241.annuities",
+     "name": "Annuities",
+     "assessed": "full"
+    },
+    {
+     "id": "11-241.taxes-and-utility-bills",
+     "name": "Taxes and Utility Bills",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-coordinate-geometry",
+   "name": "Coordinate Geometry",
+   "weightGroup": "g7",
+   "chapters": [
+    {
+     "id": "11-241.straight-lines",
+     "name": "Straight Lines",
+     "assessed": "full"
+    },
+    {
+     "id": "11-241.circles-and-parabola",
+     "name": "Circles and Parabola",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [],
+ "cards": [],
+ "papers": [],
+ "reviewers": []
+}

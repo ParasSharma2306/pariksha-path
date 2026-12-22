@@ -1,0 +1,291 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "12-301",
+ "class": 12,
+ "code": "301",
+ "name": "English Core",
+ "short": "English",
+ "theory": {
+  "marks": 80,
+  "minutes": 180,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/English_core_SecP2_2026-27.pdf",
+   "page": 10,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "internal",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/English_core_SecP2_2026-27.pdf",
+    "page": 12,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 22,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/English_core_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 18,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/English_core_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 40,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/English_core_SecP2_2026-27.pdf",
+    "page": 11,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-reading-skills",
+   "name": "Reading Skills",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "12-301.unseen-passages",
+     "name": "Unseen Passages",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/English_core_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-creative-writing-skills",
+   "name": "Creative Writing Skills",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "12-301.notice",
+     "name": "Notice",
+     "assessed": "full"
+    },
+    {
+     "id": "12-301.invitation-and-reply",
+     "name": "Invitation and Reply",
+     "assessed": "full"
+    },
+    {
+     "id": "12-301.letter-or-application",
+     "name": "Letter or Application",
+     "assessed": "full"
+    },
+    {
+     "id": "12-301.article-or-report",
+     "name": "Article or Report",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/English_core_SecP2_2026-27.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-flamingo-prose",
+   "name": "Flamingo: Prose",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "12-301.the-last-lesson",
+     "name": "The Last Lesson",
+     "assessed": "full"
+    },
+    {
+     "id": "12-301.lost-spring",
+     "name": "Lost Spring",
+     "assessed": "full"
+    },
+    {
+     "id": "12-301.deep-water",
+     "name": "Deep Water",
+     "assessed": "full"
+    },
+    {
+     "id": "12-301.the-rattrap",
+     "name": "The Rattrap",
+     "assessed": "full"
+    },
+    {
+     "id": "12-301.indigo",
+     "name": "Indigo",
+     "assessed": "full"
+    },
+    {
+     "id": "12-301.poets-and-pancakes",
+     "name": "Poets and Pancakes",
+     "assessed": "full"
+    },
+    {
+     "id": "12-301.the-interview",
+     "name": "The Interview",
+     "assessed": "full"
+    },
+    {
+     "id": "12-301.going-places",
+     "name": "Going Places",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/English_core_SecP2_2026-27.pdf",
+    "page": 11,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-flamingo-poetry",
+   "name": "Flamingo: Poetry",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "12-301.my-mother-at-sixty-six",
+     "name": "My Mother at Sixty-Six",
+     "assessed": "full"
+    },
+    {
+     "id": "12-301.keeping-quiet",
+     "name": "Keeping Quiet",
+     "assessed": "full"
+    },
+    {
+     "id": "12-301.a-thing-of-beauty",
+     "name": "A Thing of Beauty",
+     "assessed": "full"
+    },
+    {
+     "id": "12-301.a-roadside-stand",
+     "name": "A Roadside Stand",
+     "assessed": "full"
+    },
+    {
+     "id": "12-301.aunt-jennifers-tigers",
+     "name": "Aunt Jennifer's Tigers",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/English_core_SecP2_2026-27.pdf",
+    "page": 11,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-vistas",
+   "name": "Vistas",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "12-301.the-third-level",
+     "name": "The Third Level",
+     "assessed": "full"
+    },
+    {
+     "id": "12-301.the-tiger-king",
+     "name": "The Tiger King",
+     "assessed": "full"
+    },
+    {
+     "id": "12-301.journey-to-the-end-of-the-earth",
+     "name": "Journey to the End of the Earth",
+     "assessed": "full"
+    },
+    {
+     "id": "12-301.the-enemy",
+     "name": "The Enemy",
+     "assessed": "full"
+    },
+    {
+     "id": "12-301.on-the-face-of-it",
+     "name": "On the Face of It",
+     "assessed": "full"
+    },
+    {
+     "id": "12-301.memories-of-childhood",
+     "name": "Memories of Childhood",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/English_core_SecP2_2026-27.pdf",
+    "page": 11,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "listening-speaking-and-project-20-marks",
+   "kind": "internal",
+   "title": "Listening, speaking and project (20 marks)",
+   "items": [
+    {
+     "id": "listening-skills-5-marks",
+     "text": "Listening skills (5 marks)"
+    },
+    {
+     "id": "speaking-skills-5-marks",
+     "text": "Speaking skills (5 marks)"
+    },
+    {
+     "id": "project-work-10-marks",
+     "text": "Project work (10 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/English_core_SecP2_2026-27.pdf",
+    "page": 12,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [
+  {
+   "label": "Sample paper 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/EnglishCore-SQP.pdf"
+  },
+  {
+   "label": "Marking scheme 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/EnglishCore-MS.pdf"
+  }
+ ],
+ "reviewers": []
+}

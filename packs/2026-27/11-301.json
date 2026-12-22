@@ -1,0 +1,259 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "11-301",
+ "class": 11,
+ "code": "301",
+ "name": "English Core",
+ "short": "English",
+ "theory": {
+  "marks": 80,
+  "minutes": 180,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/English_core_SecP2_2026-27.pdf",
+   "page": 6,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "internal",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/English_core_SecP2_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 26,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/English_core_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 23,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/English_core_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 31,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/English_core_SecP2_2026-27.pdf",
+    "page": 7,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-reading-skills",
+   "name": "Reading Skills",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "11-301.unseen-passages",
+     "name": "Unseen Passages",
+     "assessed": "full"
+    },
+    {
+     "id": "11-301.note-making-and-summary",
+     "name": "Note Making and Summary",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/English_core_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-grammar-and-creative-writing",
+   "name": "Grammar and Creative Writing",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "11-301.grammar",
+     "name": "Grammar",
+     "assessed": "full"
+    },
+    {
+     "id": "11-301.classified-advertisement",
+     "name": "Classified Advertisement",
+     "assessed": "full"
+    },
+    {
+     "id": "11-301.poster",
+     "name": "Poster",
+     "assessed": "full"
+    },
+    {
+     "id": "11-301.speech",
+     "name": "Speech",
+     "assessed": "full"
+    },
+    {
+     "id": "11-301.debate",
+     "name": "Debate",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/English_core_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-hornbill",
+   "name": "Hornbill",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "11-301.the-portrait-of-a-lady",
+     "name": "The Portrait of a Lady",
+     "assessed": "full"
+    },
+    {
+     "id": "11-301.a-photograph",
+     "name": "A Photograph",
+     "assessed": "full"
+    },
+    {
+     "id": "11-301.were-not-afraid-to-die-if-we-can-be-together",
+     "name": "We're Not Afraid to Die... if We Can Be Together",
+     "assessed": "full"
+    },
+    {
+     "id": "11-301.discovering-tut-the-saga-continues",
+     "name": "Discovering Tut: The Saga Continues",
+     "assessed": "full"
+    },
+    {
+     "id": "11-301.the-laburnum-top",
+     "name": "The Laburnum Top",
+     "assessed": "full"
+    },
+    {
+     "id": "11-301.the-voice-of-the-rain",
+     "name": "The Voice of the Rain",
+     "assessed": "full"
+    },
+    {
+     "id": "11-301.childhood",
+     "name": "Childhood",
+     "assessed": "full"
+    },
+    {
+     "id": "11-301.the-adventure",
+     "name": "The Adventure",
+     "assessed": "full"
+    },
+    {
+     "id": "11-301.silk-road",
+     "name": "Silk Road",
+     "assessed": "full"
+    },
+    {
+     "id": "11-301.father-to-son",
+     "name": "Father to Son",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/English_core_SecP2_2026-27.pdf",
+    "page": 7,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-snapshots",
+   "name": "Snapshots",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "11-301.the-summer-of-the-beautiful-white-horse",
+     "name": "The Summer of the Beautiful White Horse",
+     "assessed": "full"
+    },
+    {
+     "id": "11-301.the-address",
+     "name": "The Address",
+     "assessed": "full"
+    },
+    {
+     "id": "11-301.mothers-day",
+     "name": "Mother's Day",
+     "assessed": "full"
+    },
+    {
+     "id": "11-301.birth",
+     "name": "Birth",
+     "assessed": "full"
+    },
+    {
+     "id": "11-301.the-tale-of-melon-city",
+     "name": "The Tale of Melon City",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/English_core_SecP2_2026-27.pdf",
+    "page": 7,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "listening-speaking-and-project-20-marks",
+   "kind": "internal",
+   "title": "Listening, speaking and project (20 marks)",
+   "items": [
+    {
+     "id": "listening-skills-5-marks",
+     "text": "Listening skills (5 marks)"
+    },
+    {
+     "id": "speaking-skills-5-marks",
+     "text": "Speaking skills (5 marks)"
+    },
+    {
+     "id": "project-work-10-marks",
+     "text": "Project work (10 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/English_core_SecP2_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [],
+ "reviewers": []
+}
