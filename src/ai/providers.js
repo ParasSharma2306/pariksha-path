@@ -24,8 +24,8 @@ export const PROVIDERS = [
     // "We require all users to be at least 18 years old to create and use a Claude account."
     adultsOnly: true,
     age: '18 or older',
-    // Set to true only after scripts/compare-ai.mjs has been run and read. See TODO.md.
-    recommended: false,
+    // The owner's choice on 22 December 2026, made before scripts/compare-ai.mjs was run. See TODO.md.
+    recommended: true,
     checked: CHECKED,
     links: {
       keys: 'https://platform.claude.com/keys/api-keys',
@@ -48,7 +48,7 @@ export const PROVIDERS = [
     // Their Services Agreement forbids letting minors use the API "without consent from their parent or guardian".
     adultsOnly: false,
     age: '13 or older. Under 18, a parent or guardian must agree',
-    recommended: false,
+    recommended: true,
     checked: CHECKED,
     links: {
       keys: 'https://platform.openai.com/api-keys',

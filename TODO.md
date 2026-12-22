@@ -8,7 +8,7 @@
 
 ## AI help
 
-- [ ] **Run `node scripts/compare-ai.mjs` with your own keys and read `ai-comparison.md`.** Only then set `recommended: true` for a provider in `src/ai/providers.js`. All are `false` now.
+- [ ] **Run `node scripts/compare-ai.mjs` with your own keys and read `ai-comparison.md`.** Claude and ChatGPT already say "Recommended: good quality for the price". That was the owner's choice on 22 December 2026, before any comparison. If either is clearly worse, set `recommended: false` for it in `src/ai/providers.js`.
 - [ ] **Google's terms.** They say you will not use the API in a site "likely to be accessed by individuals under the age of 18". This site is for school students. Google is shown only to people who say they are 18 or older, which was the owner's decision on 22 December 2026, but the clause is about the site and not the user. If Google objects, remove its entry from `src/ai/providers.js`, then its tutorials and tests.
 - [ ] OpenAI's safety page advises against putting keys in browsers, because a site's own key could be stolen. Here each student uses their own key on their own device, but the risk is theirs. The app says so and suggests a spending limit.
 - [ ] Google's free limit for `gemini-3.1-flash-lite` is not on a public page. The app sends people to their own limits page.

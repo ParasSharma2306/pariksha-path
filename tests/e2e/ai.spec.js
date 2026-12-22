@@ -81,11 +81,14 @@ test('nothing is chosen for you, and under 18 only allowed providers are shown',
   await expect(box(page).locator('.providers')).toHaveCount(0)
   await box(page).getByRole('radio', { name: 'I’m under 18' }).check()
   await expect(box(page).locator('.providers button b')).toHaveText(['ChatGPT'])
-  await expect(box(page)).not.toContainText(/Google|Groq|by Anthropic|Recommended/)
+  await expect(box(page)).not.toContainText(/Claude|Google|Groq|Anthropic/)
   await clean(page, 'AI setup, under 18')
   await box(page).getByRole('radio', { name: 'I am 18 or older' }).check()
   await expect(box(page).locator('.providers button b')).toHaveText(['Claude', 'ChatGPT', 'Google AI Studio', 'Groq'])
   await expect(box(page).locator('.providers [aria-pressed="true"]')).toHaveCount(0)
+  await expect(
+    box(page).locator('.providers button', { hasText: 'Recommended: good quality for the price' }),
+  ).toHaveText([/^Claude/, /^ChatGPT/])
   await expect(box(page)).toContainText('Claude Pro and ChatGPT Plus do not include API use.')
   const [a, b] = await box(page)
     .locator('.providers button')

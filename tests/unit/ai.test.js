@@ -35,7 +35,8 @@ const answer = (status, json) => vi.fn(async () => new Response(JSON.stringify(j
 beforeEach(() => vi.stubGlobal('navigator', { onLine: true }))
 afterEach(() => vi.unstubAllGlobals())
 
-test('the provider file is complete, and nothing is recommended before the comparison is run', () => {
+test('the provider file is complete, and only the two paid companies are recommended', () => {
+  expect(PROVIDERS.filter((p) => p.recommended).map((p) => p.id)).toEqual(['anthropic', 'openai'])
   expect(PROVIDERS.map((p) => [p.company, p.model])).toEqual([
     ['Anthropic', 'claude-haiku-5-5'],
     ['OpenAI', 'gpt-6-luna'],

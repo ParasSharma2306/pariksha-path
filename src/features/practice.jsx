@@ -170,7 +170,7 @@ function NothingYet({ subjects }) {
     <>
       <div className="prose">
         <h2 className="title">Start with the official papers</h2>
-        <p>These open on the CBSE site. Time yourself, mark it with the scheme, then log what you missed.</p>
+        <p>These open as PDFs on the CBSE site. Time yourself, mark it with the scheme, then log what you missed.</p>
       </div>
       <Papers list={subjects} />
       <Stuck />
@@ -194,26 +194,30 @@ const Stuck = () => (
     <button onClick={() => openAI()}>Get AI help</button>
   </section>
 )
+const LAST = ' (last session)'
 function Papers({ list }) {
   const have = list.filter((s) => s.pack?.papers.length)
   if (!have.length) return <Empty>No official links are stored for this subject.</Empty>
   return (
     <section aria-label="Official papers" className="papers">
-      {have.map((s) => (
-        <div key={s.id}>
-          <h3>{list.length > 1 ? s.name : 'Official papers'}</h3>
-          <ul className="links">
+      {have.map((s) => {
+        // Said once under the name when it is true of every paper in the row
+        const old = s.pack.papers.every((p) => p.label.endsWith(LAST))
+        return (
+          <div key={s.id}>
+            <h3>
+              {list.length > 1 ? s.name : 'Official papers'}
+              {list.length === 1 && <small>PDFs on the CBSE site</small>}
+              {old && <small>From last session</small>}
+            </h3>
             {s.pack.papers.map((p) => (
-              <li key={p.url}>
-                <a href={p.url} target="_blank" rel="noreferrer">
-                  {p.label}
-                </a>
-                <small>PDF, CBSE site</small>
-              </li>
+              <a key={p.url} href={p.url} target="_blank" rel="noreferrer">
+                {old ? p.label.slice(0, -LAST.length) : p.label}
+              </a>
             ))}
-          </ul>
-        </div>
-      ))}
+          </div>
+        )
+      })}
     </section>
   )
 }
