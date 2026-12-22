@@ -1,0 +1,497 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "10-417",
+ "class": 10,
+ "code": "417",
+ "name": "Artificial Intelligence",
+ "short": "AI",
+ "theory": {
+  "marks": 50,
+  "minutes": 120,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+   "page": 3,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "practical",
+   "marks": 50,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 2,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 2,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 2,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 2,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g5",
+   "marks": 2,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g6",
+   "marks": 7,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g7",
+   "marks": 11,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g8",
+   "marks": 10,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g9",
+   "marks": 4,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g10",
+   "marks": 8,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-communication-skills-ii",
+   "name": "Communication Skills II",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "10-417.communication-skills-ii",
+     "name": "Communication Skills II",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-self-management-skills-ii",
+   "name": "Self-Management Skills II",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "10-417.self-management-skills-ii",
+     "name": "Self-Management Skills II",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-ict-skills-ii",
+   "name": "ICT Skills II",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "10-417.ict-skills-ii",
+     "name": "ICT Skills II",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-entrepreneurial-skills-ii",
+   "name": "Entrepreneurial Skills II",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "10-417.entrepreneurial-skills-ii",
+     "name": "Entrepreneurial Skills II",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-green-skills-ii",
+   "name": "Green Skills II",
+   "weightGroup": "g5",
+   "chapters": [
+    {
+     "id": "10-417.green-skills-ii",
+     "name": "Green Skills II",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-revisiting-ai-project-cycle-and-ethical-framewor",
+   "name": "Revisiting AI Project Cycle and Ethical Frameworks for AI",
+   "weightGroup": "g6",
+   "chapters": [
+    {
+     "id": "10-417.ai-project-cycle",
+     "name": "AI Project Cycle",
+     "assessed": "full"
+    },
+    {
+     "id": "10-417.domains-of-ai",
+     "name": "Domains of AI",
+     "assessed": "full"
+    },
+    {
+     "id": "10-417.ethical-frameworks-of-ai",
+     "name": "Ethical Frameworks of AI",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-advanced-concepts-of-modeling-in-ai",
+   "name": "Advanced Concepts of Modeling in AI",
+   "weightGroup": "g7",
+   "chapters": [
+    {
+     "id": "10-417.ai-machine-learning-and-deep-learning",
+     "name": "AI, Machine Learning and Deep Learning",
+     "assessed": "full"
+    },
+    {
+     "id": "10-417.types-of-ai-models",
+     "name": "Types of AI Models",
+     "assessed": "full"
+    },
+    {
+     "id": "10-417.artificial-neural-networks",
+     "name": "Artificial Neural Networks",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+    "page": 5,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-evaluating-models",
+   "name": "Evaluating Models",
+   "weightGroup": "g8",
+   "chapters": [
+    {
+     "id": "10-417.importance-of-model-evaluation",
+     "name": "Importance of Model Evaluation",
+     "assessed": "full"
+    },
+    {
+     "id": "10-417.train-test-split",
+     "name": "Train-test Split",
+     "assessed": "full"
+    },
+    {
+     "id": "10-417.accuracy-and-error",
+     "name": "Accuracy and Error",
+     "assessed": "full"
+    },
+    {
+     "id": "10-417.evaluation-metrics-for-classification",
+     "name": "Evaluation Metrics for Classification",
+     "assessed": "full"
+    },
+    {
+     "id": "10-417.ethical-concerns-around-model-evaluation",
+     "name": "Ethical Concerns around Model Evaluation",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+    "page": 5,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-statistical-data",
+   "name": "Statistical Data",
+   "weightGroup": null,
+   "chapters": [
+    {
+     "id": "10-417.statistical-data-and-no-code-ai-tools",
+     "name": "Statistical Data and No-code AI Tools",
+     "assessed": "none",
+     "note": "Tested only in the practical, not in the written paper."
+    },
+    {
+     "id": "10-417.statistical-data-orange-data-mining-walkthrough",
+     "name": "Statistical Data: Orange Data Mining Walkthrough",
+     "assessed": "none",
+     "note": "Tested only in the practical, not in the written paper."
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-computer-vision",
+   "name": "Computer Vision",
+   "weightGroup": "g9",
+   "chapters": [
+    {
+     "id": "10-417.introduction-to-computer-vision",
+     "name": "Introduction to Computer Vision",
+     "assessed": "full"
+    },
+    {
+     "id": "10-417.concepts-of-computer-vision",
+     "name": "Concepts of Computer Vision",
+     "assessed": "full"
+    },
+    {
+     "id": "10-417.no-code-ai-tools-for-computer-vision",
+     "name": "No-code AI Tools for Computer Vision",
+     "assessed": "none",
+     "note": "Tested only in the practical, not in the written paper."
+    },
+    {
+     "id": "10-417.image-features-and-convolution-operator",
+     "name": "Image Features and Convolution Operator",
+     "assessed": "none",
+     "note": "Tested only in the practical, not in the written paper."
+    },
+    {
+     "id": "10-417.convolution-neural-network",
+     "name": "Convolution Neural Network",
+     "assessed": "none",
+     "note": "Tested only in the practical, not in the written paper."
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+    "page": 7,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-natural-language-processing",
+   "name": "Natural Language Processing",
+   "weightGroup": "g10",
+   "chapters": [
+    {
+     "id": "10-417.introduction-to-natural-language-processing",
+     "name": "Introduction to Natural Language Processing",
+     "assessed": "full"
+    },
+    {
+     "id": "10-417.applications-of-natural-language-processing",
+     "name": "Applications of Natural Language Processing",
+     "assessed": "full"
+    },
+    {
+     "id": "10-417.stages-of-natural-language-processing",
+     "name": "Stages of Natural Language Processing",
+     "assessed": "full"
+    },
+    {
+     "id": "10-417.chatbots",
+     "name": "Chatbots",
+     "assessed": "full"
+    },
+    {
+     "id": "10-417.text-processing",
+     "name": "Text Processing",
+     "assessed": "full"
+    },
+    {
+     "id": "10-417.sentiment-analysis-walkthrough",
+     "name": "Sentiment Analysis Walkthrough",
+     "assessed": "none",
+     "note": "Tested only in the practical, not in the written paper."
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-advance-python",
+   "name": "Advance Python",
+   "weightGroup": null,
+   "chapters": [
+    {
+     "id": "10-417.advance-python",
+     "name": "Advance Python",
+     "assessed": "none",
+     "note": "Tested only in the practical, not in the written paper."
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "practical-and-project-work-50-marks",
+   "kind": "practical",
+   "title": "Practical and project work (50 marks)",
+   "items": [
+    {
+     "id": "practical-file-at-least-15-programs-15-marks",
+     "text": "Practical file: at least 15 programs (15 marks)"
+    },
+    {
+     "id": "practical-examination-statistical-data-computer",
+     "text": "Practical examination: statistical data, computer vision, natural language processing and Python (15 marks)"
+    },
+    {
+     "id": "viva-voce-5-marks",
+     "text": "Viva voce (5 marks)"
+    },
+    {
+     "id": "project-work-field-visit-or-student-portfolio-10",
+     "text": "Project work, field visit or student portfolio (10 marks)"
+    },
+    {
+     "id": "viva-voce-on-the-project-5-marks",
+     "text": "Viva voce on the project (5 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [
+  {
+   "label": "Sample paper 2025-26 (last session)",
+   "url": "https://cbseacademic.nic.in/web_material/Curriculum26/SQP_MS_X/417_AI_SQP.pdf"
+  },
+  {
+   "label": "Marking scheme 2025-26 (last session)",
+   "url": "https://cbseacademic.nic.in/web_material/Curriculum26/SQP_MS_X/417_AI_MS.pdf"
+  }
+ ],
+ "reviewers": []
+}

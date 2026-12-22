@@ -513,7 +513,7 @@ export function Syllabus() {
                                     : `${g.marks} marks`
                                 : u.custom
                                   ? 'Added by you'
-                                  : 'No marks given'}
+                                  : 'Not in the written paper'}
                               , {Math.round(v * 100)}% done
                             </small>
                           </span>

@@ -193,6 +193,21 @@ test('the public site shows no unreviewed questions', async ({ page }) => {
     /cbseacademic\.nic\.in/,
   )
 })
+test('subjects CBSE does not allow together replace each other, and say so', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Class 12', exact: true }).click()
+  await page.getByRole('button', { name: 'Choose subjects' }).click()
+  const pick = (name) => page.getByRole('checkbox', { name })
+  await pick('Computer Science').check()
+  await pick('Informatics Practices').check()
+  await expect(pick('Computer Science')).not.toBeChecked()
+  await expect(page.getByText('Computer Science was removed.')).toBeVisible()
+  await pick('Information Technology').check()
+  await expect(pick('Informatics Practices')).not.toBeChecked()
+  await pick('Artificial Intelligence').check()
+  await expect(pick('Information Technology')).toBeChecked()
+  await clean(page, 'subject picker')
+})
 test('command palette by keyboard', async ({ page }) => {
   await setup(page)
   await page.keyboard.press('Control+k')

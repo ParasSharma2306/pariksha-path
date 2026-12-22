@@ -1571,6 +1571,12 @@ textarea.grow:is(:hover, :focus) {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
   column-gap: 24px;
 }
+.picks > .notice {
+  grid-column: 1 / -1;
+  position: sticky;
+  top: 8px;
+  z-index: 1;
+}
 .picks label {
   display: flex;
   gap: 12px;

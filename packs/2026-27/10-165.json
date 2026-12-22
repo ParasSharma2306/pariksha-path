@@ -1,0 +1,274 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "10-165",
+ "class": 10,
+ "code": "165",
+ "name": "Computer Applications",
+ "short": "Computer Apps",
+ "theory": {
+  "marks": 50,
+  "minutes": 120,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1X_2026-27.pdf",
+   "page": 1,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "practical",
+   "marks": 50,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1X_2026-27.pdf",
+    "page": 1,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 15,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1X_2026-27.pdf",
+    "page": 1,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 25,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1X_2026-27.pdf",
+    "page": 1,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 10,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1X_2026-27.pdf",
+    "page": 1,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-networking",
+   "name": "Networking",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "10-165.internet-and-the-world-wide-web",
+     "name": "Internet and the World Wide Web",
+     "assessed": "full"
+    },
+    {
+     "id": "10-165.internet-protocols-and-remote-login",
+     "name": "Internet Protocols and Remote Login",
+     "assessed": "full"
+    },
+    {
+     "id": "10-165.services-on-the-internet",
+     "name": "Services on the Internet",
+     "assessed": "full"
+    },
+    {
+     "id": "10-165.web-services",
+     "name": "Web Services",
+     "assessed": "full"
+    },
+    {
+     "id": "10-165.mobile-technologies",
+     "name": "Mobile Technologies",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1X_2026-27.pdf",
+    "page": 1,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-html",
+   "name": "HTML",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "10-165.html-basics-and-text-tags",
+     "name": "HTML Basics and Text Tags",
+     "assessed": "full"
+    },
+    {
+     "id": "10-165.lists-and-fonts",
+     "name": "Lists and Fonts",
+     "assessed": "full"
+    },
+    {
+     "id": "10-165.images-audio-and-video",
+     "name": "Images, Audio and Video",
+     "assessed": "full"
+    },
+    {
+     "id": "10-165.html-forms",
+     "name": "HTML Forms",
+     "assessed": "full"
+    },
+    {
+     "id": "10-165.html-tables",
+     "name": "HTML Tables",
+     "assessed": "full"
+    },
+    {
+     "id": "10-165.links",
+     "name": "Links",
+     "assessed": "full"
+    },
+    {
+     "id": "10-165.cascading-style-sheets",
+     "name": "Cascading Style Sheets",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1X_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-cyber-ethics",
+   "name": "Cyber Ethics",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "10-165.netiquettes",
+     "name": "Netiquettes",
+     "assessed": "full"
+    },
+    {
+     "id": "10-165.software-licences-and-open-source",
+     "name": "Software Licences and Open Source",
+     "assessed": "full"
+    },
+    {
+     "id": "10-165.intellectual-property-rights-and-plagiarism",
+     "name": "Intellectual Property Rights and Plagiarism",
+     "assessed": "full"
+    },
+    {
+     "id": "10-165.freedom-of-information-and-the-digital-divide",
+     "name": "Freedom of Information and the Digital Divide",
+     "assessed": "full"
+    },
+    {
+     "id": "10-165.e-commerce-privacy-fraud-and-secure-transmission",
+     "name": "E-commerce: Privacy, Fraud and Secure Transmission",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1X_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "practical-50-marks",
+   "kind": "practical",
+   "title": "Practical (50 marks)",
+   "items": [
+    {
+     "id": "lab-test-design-one-web-page-in-html-based-on-a",
+     "text": "Lab test: design one web page in HTML based on a diagram (20 marks)"
+    },
+    {
+     "id": "report-file-at-least-10-html-pages-15-marks",
+     "text": "Report file: at least 10 HTML pages (15 marks)"
+    },
+    {
+     "id": "viva-voce-on-the-report-file-5-marks",
+     "text": "Viva voce on the report file (5 marks)"
+    },
+    {
+     "id": "project-that-uses-most-of-the-concepts-learnt-10",
+     "text": "Project that uses most of the concepts learnt (10 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1X_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [
+  {
+   "label": "Sample paper 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/ComputerApplication-SQP.pdf"
+  },
+  {
+   "label": "Marking scheme 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/ComputerApplication-MS.pdf"
+  }
+ ],
+ "blueprint": {
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/ComputerApplication-SQP.pdf",
+   "page": 1,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  },
+  "sections": [
+   {
+    "name": "A",
+    "type": "mcq",
+    "count": 12,
+    "marks": 1
+   },
+   {
+    "name": "B",
+    "type": "very-short",
+    "count": 7,
+    "marks": 2
+   },
+   {
+    "name": "C",
+    "type": "short",
+    "count": 4,
+    "marks": 3
+   },
+   {
+    "name": "D",
+    "type": "long",
+    "count": 1,
+    "marks": 4
+   },
+   {
+    "name": "E",
+    "type": "case",
+    "count": 2,
+    "marks": 4
+   }
+  ]
+ },
+ "reviewers": []
+}

@@ -1,0 +1,442 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "11-802",
+ "class": 11,
+ "code": "802",
+ "name": "Information Technology",
+ "short": "IT",
+ "theory": {
+  "marks": 60,
+  "minutes": null,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+   "page": 3,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "practical",
+   "marks": 30,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "kind": "project",
+   "marks": 10,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 2,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 3,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 1,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 3,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g5",
+   "marks": 1,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g6",
+   "marks": 5,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g7",
+   "marks": 10,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g8",
+   "marks": 10,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g9",
+   "marks": 10,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g10",
+   "marks": 15,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-communication-skills-iii",
+   "name": "Communication Skills III",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "11-802.communication-skills-iii",
+     "name": "Communication Skills III",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-self-management-skills-iii",
+   "name": "Self-Management Skills III",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "11-802.self-management-skills-iii",
+     "name": "Self-Management Skills III",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-ict-skills-iii",
+   "name": "ICT Skills III",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "11-802.ict-skills-iii",
+     "name": "ICT Skills III",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-entrepreneurial-skills-iii",
+   "name": "Entrepreneurial Skills III",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "11-802.entrepreneurial-skills-iii",
+     "name": "Entrepreneurial Skills III",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-green-skills-iii",
+   "name": "Green Skills III",
+   "weightGroup": "g5",
+   "chapters": [
+    {
+     "id": "11-802.green-skills-iii",
+     "name": "Green Skills III",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-computer-organization",
+   "name": "Computer Organization",
+   "weightGroup": "g6",
+   "chapters": [
+    {
+     "id": "11-802.fundamentals-of-computer",
+     "name": "Fundamentals of Computer",
+     "assessed": "full"
+    },
+    {
+     "id": "11-802.components-and-i-o-devices",
+     "name": "Components and I/O Devices",
+     "assessed": "full"
+    },
+    {
+     "id": "11-802.operating-system",
+     "name": "Operating System",
+     "assessed": "full"
+    },
+    {
+     "id": "11-802.troubleshooting",
+     "name": "Troubleshooting",
+     "assessed": "full"
+    },
+    {
+     "id": "11-802.utilities",
+     "name": "Utilities",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-networking-and-internet",
+   "name": "Networking and Internet",
+   "weightGroup": "g7",
+   "chapters": [
+    {
+     "id": "11-802.computer-networking",
+     "name": "Computer Networking",
+     "assessed": "full"
+    },
+    {
+     "id": "11-802.internet-and-its-terminology",
+     "name": "Internet and its Terminology",
+     "assessed": "full"
+    },
+    {
+     "id": "11-802.cyber-crime-and-cyber-security",
+     "name": "Cyber Crime and Cyber Security",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-office-automation-tools",
+   "name": "Office Automation Tools",
+   "weightGroup": "g8",
+   "chapters": [
+    {
+     "id": "11-802.word-processor",
+     "name": "Word Processor",
+     "assessed": "full"
+    },
+    {
+     "id": "11-802.spreadsheets",
+     "name": "Spreadsheets",
+     "assessed": "full"
+    },
+    {
+     "id": "11-802.presentation-software",
+     "name": "Presentation Software",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 7,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-rdbms",
+   "name": "RDBMS",
+   "weightGroup": "g9",
+   "chapters": [
+    {
+     "id": "11-802.relational-database-management-system",
+     "name": "Relational Database Management System",
+     "assessed": "full"
+    },
+    {
+     "id": "11-802.introduction-to-mysql",
+     "name": "Introduction to MySQL",
+     "assessed": "full"
+    },
+    {
+     "id": "11-802.dml-commands",
+     "name": "DML Commands",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-fundamentals-of-java",
+   "name": "Fundamentals of Java",
+   "weightGroup": "g10",
+   "chapters": [
+    {
+     "id": "11-802.netbeans-ide",
+     "name": "NetBeans IDE",
+     "assessed": "full"
+    },
+    {
+     "id": "11-802.java-programming",
+     "name": "Java Programming",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "practical-work-30-marks",
+   "kind": "practical",
+   "title": "Practical work (30 marks)",
+   "items": [
+    {
+     "id": "office-automation-tools-15-marks",
+     "text": "Office automation tools (15 marks)"
+    },
+    {
+     "id": "java-program-10-marks",
+     "text": "Java program (10 marks)"
+    },
+    {
+     "id": "mysql-commands-5-marks",
+     "text": "MySQL commands (5 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "project-work-10-marks",
+   "kind": "project",
+   "title": "Project work (10 marks)",
+   "items": [
+    {
+     "id": "practical-file-5-marks",
+     "text": "Practical file (5 marks)"
+    },
+    {
+     "id": "viva-voce-5-marks",
+     "text": "Viva voce (5 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [
+  {
+   "label": "Sample paper 2025-26 (last session)",
+   "url": "https://cbseacademic.nic.in/web_material/Curriculum26/SQP_MS_XI/802_INFORMATION_TECHNOLOGY_SQP.pdf"
+  },
+  {
+   "label": "Marking scheme 2025-26 (last session)",
+   "url": "https://cbseacademic.nic.in/web_material/Curriculum26/SQP_MS_XI/802_INFORMATION_TECHNOLOGY_MS.pdf"
+  }
+ ],
+ "reviewers": []
+}

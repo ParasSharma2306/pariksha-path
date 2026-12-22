@@ -1,0 +1,418 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "10-402",
+ "class": 10,
+ "code": "402",
+ "name": "Information Technology",
+ "short": "IT",
+ "theory": {
+  "marks": 50,
+  "minutes": 120,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+   "page": 3,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "practical",
+   "marks": 30,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "kind": "project",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 2,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 3,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 1,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 3,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g5",
+   "marks": 1,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g6",
+   "marks": 8,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g7",
+   "marks": 10,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g8",
+   "marks": 12,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g9",
+   "marks": 10,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-communication-skills-ii",
+   "name": "Communication Skills II",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "10-402.communication-skills-ii",
+     "name": "Communication Skills II",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-self-management-skills-ii",
+   "name": "Self-Management Skills II",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "10-402.self-management-skills-ii",
+     "name": "Self-Management Skills II",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-ict-skills-ii",
+   "name": "ICT Skills II",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "10-402.ict-skills-ii",
+     "name": "ICT Skills II",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-entrepreneurial-skills-ii",
+   "name": "Entrepreneurial Skills II",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "10-402.entrepreneurial-skills-ii",
+     "name": "Entrepreneurial Skills II",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-green-skills-ii",
+   "name": "Green Skills II",
+   "weightGroup": "g5",
+   "chapters": [
+    {
+     "id": "10-402.green-skills-ii",
+     "name": "Green Skills II",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-digital-documentation-advanced",
+   "name": "Digital Documentation (Advanced)",
+   "weightGroup": "g6",
+   "chapters": [
+    {
+     "id": "10-402.introduction-to-styles",
+     "name": "Introduction to Styles",
+     "assessed": "full"
+    },
+    {
+     "id": "10-402.working-with-images",
+     "name": "Working with Images",
+     "assessed": "full"
+    },
+    {
+     "id": "10-402.advanced-features-of-writer",
+     "name": "Advanced Features of Writer",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-electronic-spreadsheet-advanced",
+   "name": "Electronic Spreadsheet (Advanced)",
+   "weightGroup": "g7",
+   "chapters": [
+    {
+     "id": "10-402.analyse-data-using-scenarios-and-goal-seek",
+     "name": "Analyse Data Using Scenarios and Goal Seek",
+     "assessed": "full"
+    },
+    {
+     "id": "10-402.using-macros-in-a-spreadsheet",
+     "name": "Using Macros in a Spreadsheet",
+     "assessed": "full"
+    },
+    {
+     "id": "10-402.linking-spreadsheet-data",
+     "name": "Linking Spreadsheet Data",
+     "assessed": "full"
+    },
+    {
+     "id": "10-402.share-and-review-a-spreadsheet",
+     "name": "Share and Review a Spreadsheet",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-database-management-system",
+   "name": "Database Management System",
+   "weightGroup": "g8",
+   "chapters": [
+    {
+     "id": "10-402.introduction-to-database-management-system",
+     "name": "Introduction to Database Management System",
+     "assessed": "full"
+    },
+    {
+     "id": "10-402.starting-with-libreoffice-base",
+     "name": "Starting with LibreOffice Base",
+     "assessed": "full"
+    },
+    {
+     "id": "10-402.working-with-multiple-tables",
+     "name": "Working with Multiple Tables",
+     "assessed": "full"
+    },
+    {
+     "id": "10-402.queries-in-base",
+     "name": "Queries in Base",
+     "assessed": "full"
+    },
+    {
+     "id": "10-402.forms-and-reports",
+     "name": "Forms and Reports",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-maintain-healthy-safe-and-secure-working-environ",
+   "name": "Maintain Healthy, Safe and Secure Working Environment",
+   "weightGroup": "g9",
+   "chapters": [
+    {
+     "id": "10-402.health-safety-and-security-at-workplace",
+     "name": "Health, Safety and Security at Workplace",
+     "assessed": "full"
+    },
+    {
+     "id": "10-402.workplace-quality-measures",
+     "name": "Workplace Quality Measures",
+     "assessed": "full"
+    },
+    {
+     "id": "10-402.prevent-accidents-and-emergencies",
+     "name": "Prevent Accidents and Emergencies",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+    "page": 11,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "practical-examination-30-marks",
+   "kind": "practical",
+   "title": "Practical examination (30 marks)",
+   "items": [
+    {
+     "id": "digital-documentation-in-libreoffice-writer-5-ma",
+     "text": "Digital documentation in LibreOffice Writer (5 marks)"
+    },
+    {
+     "id": "electronic-spreadsheet-in-libreoffice-calc-5-mar",
+     "text": "Electronic spreadsheet in LibreOffice Calc (5 marks)"
+    },
+    {
+     "id": "database-management-in-libreoffice-base-10-marks",
+     "text": "Database management in LibreOffice Base (10 marks)"
+    },
+    {
+     "id": "viva-voce-10-marks",
+     "text": "Viva voce (10 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "project-and-portfolio-20-marks",
+   "kind": "project",
+   "title": "Project and portfolio (20 marks)",
+   "items": [
+    {
+     "id": "project-work-or-field-visit-a-real-world-case-st",
+     "text": "Project work or field visit: a real-world case study (10 marks)"
+    },
+    {
+     "id": "portfolio-or-practical-file-printouts-from-write",
+     "text": "Portfolio or practical file: printouts from Writer, Calc and Base, at least 5 problems of each (10 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [
+  {
+   "label": "Sample paper 2025-26 (last session)",
+   "url": "https://cbseacademic.nic.in/web_material/Curriculum26/SQP_MS_X/402_Information_Tech_SQP.pdf"
+  },
+  {
+   "label": "Marking scheme 2025-26 (last session)",
+   "url": "https://cbseacademic.nic.in/web_material/Curriculum26/SQP_MS_X/402_Information_Tech_MS.pdf"
+  }
+ ],
+ "reviewers": []
+}

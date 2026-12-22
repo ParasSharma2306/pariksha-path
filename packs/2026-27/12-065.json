@@ -1,0 +1,337 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "12-065",
+ "class": 12,
+ "code": "065",
+ "name": "Informatics Practices",
+ "short": "Informatics Practices",
+ "theory": {
+  "marks": 70,
+  "minutes": 180,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Informatics_Practices_SecP2_2026-27.pdf",
+   "page": 5,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "practical",
+   "marks": 30,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Informatics_Practices_SecP2_2026-27.pdf",
+    "page": 5,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 25,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Informatics_Practices_SecP2_2026-27.pdf",
+    "page": 5,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 25,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Informatics_Practices_SecP2_2026-27.pdf",
+    "page": 5,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 10,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Informatics_Practices_SecP2_2026-27.pdf",
+    "page": 5,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 10,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Informatics_Practices_SecP2_2026-27.pdf",
+    "page": 5,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-data-handling-using-pandas-and-data-visualizatio",
+   "name": "Data Handling Using Pandas and Data Visualization",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "12-065.introduction-to-pandas-and-matplotlib",
+     "name": "Introduction to Pandas and Matplotlib",
+     "assessed": "full"
+    },
+    {
+     "id": "12-065.series",
+     "name": "Series",
+     "assessed": "full"
+    },
+    {
+     "id": "12-065.data-frames",
+     "name": "Data Frames",
+     "assessed": "full"
+    },
+    {
+     "id": "12-065.csv-files-and-data-frames",
+     "name": "CSV Files and Data Frames",
+     "assessed": "full"
+    },
+    {
+     "id": "12-065.data-visualization",
+     "name": "Data Visualization",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Informatics_Practices_SecP2_2026-27.pdf",
+    "page": 5,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-database-query-using-sql",
+   "name": "Database Query Using SQL",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "12-065.revision-of-class-11-database-concepts-and-sql",
+     "name": "Revision of Class 11 Database Concepts and SQL",
+     "assessed": "full"
+    },
+    {
+     "id": "12-065.math-functions",
+     "name": "Math Functions",
+     "assessed": "full"
+    },
+    {
+     "id": "12-065.text-functions",
+     "name": "Text Functions",
+     "assessed": "full"
+    },
+    {
+     "id": "12-065.date-functions",
+     "name": "Date Functions",
+     "assessed": "full"
+    },
+    {
+     "id": "12-065.aggregate-functions",
+     "name": "Aggregate Functions",
+     "assessed": "full"
+    },
+    {
+     "id": "12-065.group-by-having-and-order-by",
+     "name": "Group By, Having and Order By",
+     "assessed": "full"
+    },
+    {
+     "id": "12-065.two-tables-and-equi-join",
+     "name": "Two Tables and Equi-join",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Informatics_Practices_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-introduction-to-computer-networks",
+   "name": "Introduction to Computer Networks",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "12-065.networks-devices-and-topologies",
+     "name": "Networks, Devices and Topologies",
+     "assessed": "full"
+    },
+    {
+     "id": "12-065.internet-and-its-applications",
+     "name": "Internet and its Applications",
+     "assessed": "full"
+    },
+    {
+     "id": "12-065.websites-and-web-browsers",
+     "name": "Websites and Web Browsers",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Informatics_Practices_SecP2_2026-27.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-societal-impacts",
+   "name": "Societal Impacts",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "12-065.digital-footprint-etiquette-and-data-protection",
+     "name": "Digital Footprint, Etiquette and Data Protection",
+     "assessed": "full"
+    },
+    {
+     "id": "12-065.intellectual-property-licensing-and-open-source",
+     "name": "Intellectual Property, Licensing and Open Source",
+     "assessed": "full"
+    },
+    {
+     "id": "12-065.cybercrime-and-cyber-laws",
+     "name": "Cybercrime and Cyber Laws",
+     "assessed": "full"
+    },
+    {
+     "id": "12-065.e-waste-and-health-concerns",
+     "name": "E-waste and Health Concerns",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Informatics_Practices_SecP2_2026-27.pdf",
+    "page": 7,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "practical-30-marks",
+   "kind": "practical",
+   "title": "Practical (30 marks)",
+   "items": [
+    {
+     "id": "programs-using-pandas-and-matplotlib-8-marks",
+     "text": "Programs using Pandas and Matplotlib (8 marks)"
+    },
+    {
+     "id": "sql-queries-7-marks",
+     "text": "SQL queries (7 marks)"
+    },
+    {
+     "id": "practical-file-at-least-15-pandas-programs-4-mat",
+     "text": "Practical file: at least 15 Pandas programs, 4 Matplotlib programs and 15 SQL queries (5 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Informatics_Practices_SecP2_2026-27.pdf",
+    "page": 7,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "project",
+   "kind": "project",
+   "title": "Project",
+   "items": [
+    {
+     "id": "project-work-using-concepts-learned-in-classes-1",
+     "text": "Project work using concepts learned in Classes 11 and 12 (5 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Informatics_Practices_SecP2_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "viva",
+   "kind": "viva",
+   "title": "Viva",
+   "items": [
+    {
+     "id": "viva-voce-5-marks",
+     "text": "Viva voce (5 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Informatics_Practices_SecP2_2026-27.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [
+  {
+   "label": "Sample paper 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/InformaticsPractices-SQP.pdf"
+  },
+  {
+   "label": "Marking scheme 2026-27",
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/InformaticsPractices-MS.pdf"
+  }
+ ],
+ "blueprint": {
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/InformaticsPractices-SQP.pdf",
+   "page": 1,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  },
+  "sections": [
+   {
+    "name": "A",
+    "type": "mcq",
+    "count": 21,
+    "marks": 1
+   },
+   {
+    "name": "B",
+    "type": "very-short",
+    "count": 7,
+    "marks": 2
+   },
+   {
+    "name": "C",
+    "type": "short",
+    "count": 4,
+    "marks": 3
+   },
+   {
+    "name": "D",
+    "type": "long",
+    "count": 2,
+    "marks": 4
+   },
+   {
+    "name": "E",
+    "type": "long",
+    "count": 3,
+    "marks": 5
+   }
+  ]
+ },
+ "reviewers": []
+}

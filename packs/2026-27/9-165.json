@@ -1,0 +1,203 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "9-165",
+ "class": 9,
+ "code": "165",
+ "name": "Computer Applications",
+ "short": "Computer Apps",
+ "theory": {
+  "marks": 50,
+  "minutes": 120,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1IX_2026-27.pdf",
+   "page": 1,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "practical",
+   "marks": 50,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1IX_2026-27.pdf",
+    "page": 1,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1IX_2026-27.pdf",
+    "page": 1,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 15,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1IX_2026-27.pdf",
+    "page": 1,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 15,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1IX_2026-27.pdf",
+    "page": 1,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-basics-of-information-technology",
+   "name": "Basics of Information Technology",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "9-165.computer-systems",
+     "name": "Computer Systems",
+     "assessed": "full"
+    },
+    {
+     "id": "9-165.memory-and-storage-devices",
+     "name": "Memory and Storage Devices",
+     "assessed": "full"
+    },
+    {
+     "id": "9-165.i-o-devices",
+     "name": "I/O Devices",
+     "assessed": "full"
+    },
+    {
+     "id": "9-165.types-of-software",
+     "name": "Types of Software",
+     "assessed": "full"
+    },
+    {
+     "id": "9-165.computer-networking",
+     "name": "Computer Networking",
+     "assessed": "full"
+    },
+    {
+     "id": "9-165.multimedia",
+     "name": "Multimedia",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1IX_2026-27.pdf",
+    "page": 1,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-cyber-safety",
+   "name": "Cyber-safety",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "9-165.browsing-safely-and-using-social-networks",
+     "name": "Browsing Safely and Using Social Networks",
+     "assessed": "full"
+    },
+    {
+     "id": "9-165.malware",
+     "name": "Malware",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1IX_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-office-tools",
+   "name": "Office Tools",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "9-165.word-processor",
+     "name": "Word Processor",
+     "assessed": "full"
+    },
+    {
+     "id": "9-165.presentation-tool",
+     "name": "Presentation Tool",
+     "assessed": "full"
+    },
+    {
+     "id": "9-165.spreadsheets",
+     "name": "Spreadsheets",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1IX_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "practical-50-marks",
+   "kind": "practical",
+   "title": "Practical (50 marks)",
+   "items": [
+    {
+     "id": "lab-test-word-processing-10-marks",
+     "text": "Lab test: word processing (10 marks)"
+    },
+    {
+     "id": "lab-test-handling-spreadsheets-10-marks",
+     "text": "Lab test: handling spreadsheets (10 marks)"
+    },
+    {
+     "id": "lab-test-creating-presentations-10-marks",
+     "text": "Lab test: creating presentations (10 marks)"
+    },
+    {
+     "id": "report-file-4-documents-each-with-a-word-process",
+     "text": "Report file: 4 documents each with a word processor, spreadsheet and presentation tool (8 marks)"
+    },
+    {
+     "id": "viva-voce-on-the-report-file-2-marks",
+     "text": "Viva voce on the report file (2 marks)"
+    },
+    {
+     "id": "project-that-uses-most-of-the-concepts-learnt-10",
+     "text": "Project that uses most of the concepts learnt (10 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1IX_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [],
+ "reviewers": []
+}

@@ -1,0 +1,421 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "9-417",
+ "class": 9,
+ "code": "417",
+ "name": "Artificial Intelligence",
+ "short": "AI",
+ "theory": {
+  "marks": 50,
+  "minutes": 120,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/Curriculum27/sec/417-AI-IX.pdf",
+   "page": 3,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "practical",
+   "marks": 35,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/sec/417-AI-IX.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "kind": "project",
+   "marks": 15,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/sec/417-AI-IX.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 2,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/sec/417-AI-IX.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 2,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/sec/417-AI-IX.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 2,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/sec/417-AI-IX.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 2,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/sec/417-AI-IX.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g5",
+   "marks": 2,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/sec/417-AI-IX.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g6",
+   "marks": 10,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/sec/417-AI-IX.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g7",
+   "marks": 10,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/sec/417-AI-IX.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g8",
+   "marks": 7,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/sec/417-AI-IX.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g9",
+   "marks": 5,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/sec/417-AI-IX.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g10",
+   "marks": 8,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/sec/417-AI-IX.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-communication-skills-i",
+   "name": "Communication Skills I",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "9-417.communication-skills-i",
+     "name": "Communication Skills I",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/sec/417-AI-IX.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-self-management-skills-i",
+   "name": "Self-Management Skills I",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "9-417.self-management-skills-i",
+     "name": "Self-Management Skills I",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/sec/417-AI-IX.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-ict-skills-i",
+   "name": "ICT Skills I",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "9-417.ict-skills-i",
+     "name": "ICT Skills I",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/sec/417-AI-IX.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-entrepreneurial-skills-i",
+   "name": "Entrepreneurial Skills I",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "9-417.entrepreneurial-skills-i",
+     "name": "Entrepreneurial Skills I",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/sec/417-AI-IX.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-green-skills-i",
+   "name": "Green Skills I",
+   "weightGroup": "g5",
+   "chapters": [
+    {
+     "id": "9-417.green-skills-i",
+     "name": "Green Skills I",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/sec/417-AI-IX.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-ai-reflection-project-cycle-and-ethics",
+   "name": "AI Reflection, Project Cycle and Ethics",
+   "weightGroup": "g6",
+   "chapters": [
+    {
+     "id": "9-417.introduction-to-ai-and-its-domains",
+     "name": "Introduction to AI and its Domains",
+     "assessed": "full"
+    },
+    {
+     "id": "9-417.ai-project-cycle",
+     "name": "AI Project Cycle",
+     "assessed": "full"
+    },
+    {
+     "id": "9-417.ai-ethics-bias-and-access",
+     "name": "AI Ethics, Bias and Access",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/sec/417-AI-IX.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-data-literacy",
+   "name": "Data Literacy",
+   "weightGroup": "g7",
+   "chapters": [
+    {
+     "id": "9-417.basics-of-data-literacy",
+     "name": "Basics of Data Literacy",
+     "assessed": "full"
+    },
+    {
+     "id": "9-417.acquiring-processing-and-interpreting-data",
+     "name": "Acquiring, Processing and Interpreting Data",
+     "assessed": "full"
+    },
+    {
+     "id": "9-417.interactive-data-dashboard-and-presentation",
+     "name": "Interactive Data Dashboard and Presentation",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/sec/417-AI-IX.pdf",
+    "page": 7,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-math-for-ai-statistics-and-probability",
+   "name": "Math for AI (Statistics and Probability)",
+   "weightGroup": "g8",
+   "chapters": [
+    {
+     "id": "9-417.importance-of-math-for-ai",
+     "name": "Importance of Math for AI",
+     "assessed": "full"
+    },
+    {
+     "id": "9-417.statistics",
+     "name": "Statistics",
+     "assessed": "full"
+    },
+    {
+     "id": "9-417.probability",
+     "name": "Probability",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/sec/417-AI-IX.pdf",
+    "page": 8,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-introduction-to-generative-ai",
+   "name": "Introduction to Generative AI",
+   "weightGroup": "g9",
+   "chapters": [
+    {
+     "id": "9-417.what-generative-ai-is-and-its-types",
+     "name": "What Generative AI Is and its Types",
+     "assessed": "full"
+    },
+    {
+     "id": "9-417.benefits-limitations-and-ethics-of-generative-ai",
+     "name": "Benefits, Limitations and Ethics of Generative AI",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/sec/417-AI-IX.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-introduction-to-python",
+   "name": "Introduction to Python",
+   "weightGroup": "g10",
+   "chapters": [
+    {
+     "id": "9-417.python-basics",
+     "name": "Python Basics",
+     "assessed": "full"
+    },
+    {
+     "id": "9-417.flow-of-control-and-conditions",
+     "name": "Flow of Control and Conditions",
+     "assessed": "none",
+     "note": "Tested only in the practical, not in the written paper."
+    },
+    {
+     "id": "9-417.python-lists",
+     "name": "Python Lists",
+     "assessed": "none",
+     "note": "Tested only in the practical, not in the written paper."
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/sec/417-AI-IX.pdf",
+    "page": 9,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "practical-work-35-marks",
+   "kind": "practical",
+   "title": "Practical work (35 marks)",
+   "items": [
+    {
+     "id": "practical-file-at-least-15-programs-15-marks",
+     "text": "Practical file: at least 15 programs (15 marks)"
+    },
+    {
+     "id": "practical-examination-any-3-programs-15-marks",
+     "text": "Practical examination: any 3 programs (15 marks)"
+    },
+    {
+     "id": "viva-voce-5-marks",
+     "text": "Viva voce (5 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/sec/417-AI-IX.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "project-work-15-marks",
+   "kind": "project",
+   "title": "Project work (15 marks)",
+   "items": [
+    {
+     "id": "project-work-field-visit-or-student-portfolio-re",
+     "text": "Project work, field visit or student portfolio, related to the Sustainable Development Goals (15 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/sec/417-AI-IX.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [],
+ "reviewers": []
+}

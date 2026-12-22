@@ -1,0 +1,459 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "12-802",
+ "class": 12,
+ "code": "802",
+ "name": "Information Technology",
+ "short": "IT",
+ "theory": {
+  "marks": 60,
+  "minutes": 180,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+   "page": 10,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "practical",
+   "marks": 35,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "kind": "project",
+   "marks": 5,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 2,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 3,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 1,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 3,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g5",
+   "marks": 1,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g6",
+   "marks": 15,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g7",
+   "marks": 10,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g8",
+   "marks": 20,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g9",
+   "marks": 5,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-communication-skills-iv",
+   "name": "Communication Skills IV",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "12-802.communication-skills-iv",
+     "name": "Communication Skills IV",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 11,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-self-management-skills-iv",
+   "name": "Self-Management Skills IV",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "12-802.self-management-skills-iv",
+     "name": "Self-Management Skills IV",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 11,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-ict-skills-iv",
+   "name": "ICT Skills IV",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "12-802.ict-skills-iv",
+     "name": "ICT Skills IV",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 11,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-entrepreneurial-skills-iv",
+   "name": "Entrepreneurial Skills IV",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "12-802.entrepreneurial-skills-iv",
+     "name": "Entrepreneurial Skills IV",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 11,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-green-skills-iv",
+   "name": "Green Skills IV",
+   "weightGroup": "g5",
+   "chapters": [
+    {
+     "id": "12-802.green-skills-iv",
+     "name": "Green Skills IV",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 11,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-database-concepts-rdbms-tool",
+   "name": "Database Concepts: RDBMS Tool",
+   "weightGroup": "g6",
+   "chapters": [
+    {
+     "id": "12-802.basics-of-rdbms",
+     "name": "Basics of RDBMS",
+     "assessed": "full"
+    },
+    {
+     "id": "12-802.creating-and-opening-a-database-in-sql",
+     "name": "Creating and Opening a Database in SQL",
+     "assessed": "full"
+    },
+    {
+     "id": "12-802.creating-and-populating-tables",
+     "name": "Creating and Populating Tables",
+     "assessed": "full"
+    },
+    {
+     "id": "12-802.modifying-the-content-and-structure-of-a-table",
+     "name": "Modifying the Content and Structure of a Table",
+     "assessed": "full"
+    },
+    {
+     "id": "12-802.ordering-and-grouping",
+     "name": "Ordering and Grouping",
+     "assessed": "full"
+    },
+    {
+     "id": "12-802.operating-with-multiple-tables",
+     "name": "Operating with Multiple Tables",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 11,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-operating-web-based-applications",
+   "name": "Operating Web Based Applications",
+   "weightGroup": "g7",
+   "chapters": [
+    {
+     "id": "12-802.online-reservation-systems",
+     "name": "Online Reservation Systems",
+     "assessed": "full"
+    },
+    {
+     "id": "12-802.e-governance",
+     "name": "E-Governance",
+     "assessed": "full"
+    },
+    {
+     "id": "12-802.online-shopping-and-bill-payments",
+     "name": "Online Shopping and Bill Payments",
+     "assessed": "full"
+    },
+    {
+     "id": "12-802.online-tutorials-and-tests",
+     "name": "Online Tutorials and Tests",
+     "assessed": "full"
+    },
+    {
+     "id": "12-802.web-based-application-development-and-project-es",
+     "name": "Web Based Application Development and Project Essentials",
+     "assessed": "full"
+    },
+    {
+     "id": "12-802.case-studies-online-game-quiz-and-bill-calculato",
+     "name": "Case Studies: Online Game, Quiz and Bill Calculator",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 12,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-java",
+   "name": "Java",
+   "weightGroup": "g8",
+   "chapters": [
+    {
+     "id": "12-802.introduction-to-java",
+     "name": "Introduction to Java",
+     "assessed": "full"
+    },
+    {
+     "id": "12-802.object-oriented-programming",
+     "name": "Object Oriented Programming",
+     "assessed": "full"
+    },
+    {
+     "id": "12-802.java-language-elements-and-operators",
+     "name": "Java Language Elements and Operators",
+     "assessed": "full"
+    },
+    {
+     "id": "12-802.control-flow",
+     "name": "Control Flow",
+     "assessed": "full"
+    },
+    {
+     "id": "12-802.array",
+     "name": "Array",
+     "assessed": "full"
+    },
+    {
+     "id": "12-802.class-design",
+     "name": "Class Design",
+     "assessed": "full"
+    },
+    {
+     "id": "12-802.exception-handling-and-assertions",
+     "name": "Exception Handling and Assertions",
+     "assessed": "full"
+    },
+    {
+     "id": "12-802.threads",
+     "name": "Threads",
+     "assessed": "full"
+    },
+    {
+     "id": "12-802.wrapper-classes",
+     "name": "Wrapper Classes",
+     "assessed": "full"
+    },
+    {
+     "id": "12-802.string-manipulation",
+     "name": "String Manipulation",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 12,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-work-integrated-learning-it-dma",
+   "name": "Work Integrated Learning IT-DMA",
+   "weightGroup": "g9",
+   "chapters": [
+    {
+     "id": "12-802.identification-of-work-areas",
+     "name": "Identification of Work Areas",
+     "assessed": "full"
+    },
+    {
+     "id": "12-802.work-experience",
+     "name": "Work Experience",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 12,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "practical-work-35-marks",
+   "kind": "practical",
+   "title": "Practical work (35 marks)",
+   "items": [
+    {
+     "id": "java-program-10-marks",
+     "text": "Java program (10 marks)"
+    },
+    {
+     "id": "sql-queries-table-creation-and-5-queries-10-mark",
+     "text": "SQL queries: table creation and 5 queries (10 marks)"
+    },
+    {
+     "id": "practical-file-at-least-15-java-programs-and-15",
+     "text": "Practical file: at least 15 Java programs and 15 MySQL queries (10 marks)"
+    },
+    {
+     "id": "viva-5-marks",
+     "text": "Viva (5 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "project-work-5-marks",
+   "kind": "project",
+   "title": "Project work (5 marks)",
+   "items": [
+    {
+     "id": "any-application-made-using-the-java-netbeans-ide",
+     "text": "Any application made using the Java NetBeans IDE (5 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/802-IT.pdf",
+    "page": 10,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [
+  {
+   "label": "Sample paper 2025-26 (last session)",
+   "url": "https://cbseacademic.nic.in/web_material/Curriculum26/SQP_MS_XII/802_INFORMATION_TECHNOLOGY_SQP.pdf"
+  },
+  {
+   "label": "Marking scheme 2025-26 (last session)",
+   "url": "https://cbseacademic.nic.in/web_material/Curriculum26/SQP_MS_XII/802_INFORMATION_TECHNOLOGY_MS.pdf"
+  }
+ ],
+ "reviewers": []
+}

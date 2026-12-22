@@ -17,6 +17,11 @@
 - [ ] Some Computer Science and Applied Maths chapters are groupings of CBSE topics.
 - [ ] Class 9 language marks follow the R1 scheme. R2 differs.
 - [ ] No checklist stored yet: `11-027`, `11-241`, `12-241`, `11-028`, `12-028`, `9-041`.
+- [ ] `11-065`, `11-802` and `11-843`: the length of the written paper is not in the 2026-27 syllabus, so it is empty.
+- [ ] `9-402`, `10-402`, `10-417`, `11-802`, `12-802` and `12-843`: CBSE has not posted 2026-27 sample papers for skill subjects. The links go to 2025-26 and say so.
+- [ ] `9-417` and `11-843`: no sample paper. CBSE lists one for Class 9 AI, but the file is missing on its site.
+- [ ] `10-417` and `12-843`: some units are tested only in the practical, so they have no written marks. The syllabus shows "–" for them.
+- [ ] Some IT, AI, Computer Applications and Informatics Practices chapters are groupings of CBSE topics.
 - [ ] Sample-paper sections are stored only for subjects with a `blueprint`. Others say "not available yet".
 
 ## Feature checklist

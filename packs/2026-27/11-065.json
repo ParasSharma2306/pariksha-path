@@ -1,0 +1,261 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "11-065",
+ "class": 11,
+ "code": "065",
+ "name": "Informatics Practices",
+ "short": "Informatics Practices",
+ "theory": {
+  "marks": 70,
+  "minutes": null,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Informatics_Practices_SecP2_2026-27.pdf",
+   "page": 1,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "practical",
+   "marks": 30,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Informatics_Practices_SecP2_2026-27.pdf",
+    "page": 1,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 10,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Informatics_Practices_SecP2_2026-27.pdf",
+    "page": 1,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 25,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Informatics_Practices_SecP2_2026-27.pdf",
+    "page": 1,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 30,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Informatics_Practices_SecP2_2026-27.pdf",
+    "page": 1,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 5,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Informatics_Practices_SecP2_2026-27.pdf",
+    "page": 1,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-introduction-to-computer-system",
+   "name": "Introduction to Computer System",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "11-065.computers-and-computing",
+     "name": "Computers and Computing",
+     "assessed": "full"
+    },
+    {
+     "id": "11-065.computer-memory",
+     "name": "Computer Memory",
+     "assessed": "full"
+    },
+    {
+     "id": "11-065.software",
+     "name": "Software",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Informatics_Practices_SecP2_2026-27.pdf",
+    "page": 1,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-introduction-to-python",
+   "name": "Introduction to Python",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "11-065.basics-of-python-programming",
+     "name": "Basics of Python Programming",
+     "assessed": "full"
+    },
+    {
+     "id": "11-065.control-statements",
+     "name": "Control Statements",
+     "assessed": "full"
+    },
+    {
+     "id": "11-065.lists",
+     "name": "Lists",
+     "assessed": "full"
+    },
+    {
+     "id": "11-065.dictionary",
+     "name": "Dictionary",
+     "assessed": "full"
+    },
+    {
+     "id": "11-065.introduction-to-numpy",
+     "name": "Introduction to NumPy",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Informatics_Practices_SecP2_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-database-concepts-and-the-structured-query-langu",
+   "name": "Database Concepts and the Structured Query Language",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "11-065.database-concepts",
+     "name": "Database Concepts",
+     "assessed": "full"
+    },
+    {
+     "id": "11-065.relational-data-model",
+     "name": "Relational Data Model",
+     "assessed": "full"
+    },
+    {
+     "id": "11-065.introduction-to-sql-and-mysql",
+     "name": "Introduction to SQL and MySQL",
+     "assessed": "full"
+    },
+    {
+     "id": "11-065.data-definition",
+     "name": "Data Definition",
+     "assessed": "full"
+    },
+    {
+     "id": "11-065.data-query",
+     "name": "Data Query",
+     "assessed": "full"
+    },
+    {
+     "id": "11-065.data-manipulation",
+     "name": "Data Manipulation",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Informatics_Practices_SecP2_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-introduction-to-emerging-trends",
+   "name": "Introduction to Emerging Trends",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "11-065.ai-machine-learning-and-immersive-experience",
+     "name": "AI, Machine Learning and Immersive Experience",
+     "assessed": "full"
+    },
+    {
+     "id": "11-065.big-data-internet-of-things-and-smart-cities",
+     "name": "Big Data, Internet of Things and Smart Cities",
+     "assessed": "full"
+    },
+    {
+     "id": "11-065.cloud-computing-grid-computing-and-blockchain",
+     "name": "Cloud Computing, Grid Computing and Blockchain",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Informatics_Practices_SecP2_2026-27.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "practical-30-marks",
+   "kind": "practical",
+   "title": "Practical (30 marks)",
+   "items": [
+    {
+     "id": "problem-solving-using-python-11-marks",
+     "text": "Problem solving using Python (11 marks)"
+    },
+    {
+     "id": "creating-a-database-using-mysql-and-performing-q",
+     "text": "Creating a database using MySQL and performing queries (7 marks)"
+    },
+    {
+     "id": "practical-file-at-least-14-python-programs-and-1",
+     "text": "Practical file: at least 14 Python programs and 14 SQL queries (7 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Informatics_Practices_SecP2_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "viva",
+   "kind": "viva",
+   "title": "Viva",
+   "items": [
+    {
+     "id": "viva-voce-5-marks",
+     "text": "Viva voce (5 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Informatics_Practices_SecP2_2026-27.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [],
+ "reviewers": []
+}

@@ -21,30 +21,50 @@ const CORE = {
   9: ['9-041', '9-086', '9-087', '9-english', '9-hindi'],
   10: ['10-041', '10-086', '10-087', '10-184', '10-002'],
 }
-/** Only one of each pair can be taken. */
-const EITHER = [
-  ['10-041', '10-241'],
-  ['10-002', '10-085'],
-  ['11-041', '11-241'],
-  ['12-041', '12-241'],
-]
+/**
+ * CBSE lets a student take only one subject of each group.
+ * Curriculum 2026-27, Secondary Part 1 page 23 (165, 402) and Secondary Part 2 page 9 (the rest).
+ */
+const EITHER = {
+  9: [['165', '402']],
+  10: [
+    ['041', '241'],
+    ['002', '085'],
+    ['165', '402'],
+  ],
+  11: [
+    ['041', '241'],
+    ['065', '083', '802'],
+  ],
+}
+EITHER[12] = EITHER[11]
+const rivals = (id) => {
+  const [cls, code] = id.split('-')
+  const group = EITHER[cls]?.find((g) => g.includes(code)) ?? []
+  return group.filter((c) => c !== code).map((c) => `${cls}-${c}`)
+}
 export const toggleSubject = (list, id) =>
-  list.includes(id)
-    ? list.filter((x) => x !== id)
-    : [...list.filter((x) => !EITHER.some((p) => p.includes(id) && p.includes(x))), id]
+  list.includes(id) ? list.filter((x) => x !== id) : [...list.filter((x) => !rivals(id).includes(x)), id]
 
 export function SubjectPicker({ cls, value, onChange }) {
+  const [swap, setSwap] = useState('')
+  const name = (id) => PACKS.find((p) => p.id === id).name
+  const pick = (id) => {
+    const next = toggleSubject(value, id),
+      out = value.filter((x) => x !== id && !next.includes(x))
+    setSwap(out.length ? `${name(out[0])} was removed. CBSE does not allow it together with ${name(id)}.` : '')
+    onChange(next)
+  }
   return (
     <div className="picks">
+      <p role="status" className={swap ? 'notice' : 'sr'}>
+        {swap}
+      </p>
       {PACKS.filter((p) => p.class === cls).map((p) => {
         const e = officialExam(p.class, p.code)
         return (
           <label key={p.id}>
-            <input
-              type="checkbox"
-              checked={value.includes(p.id)}
-              onChange={() => onChange(toggleSubject(value, p.id))}
-            />
+            <input type="checkbox" checked={value.includes(p.id)} onChange={() => pick(p.id)} />
             <span>
               <b>{p.name}</b>
               <small>{e ? nice(e.date) : p.code ? `Code ${p.code}` : 'School exam'}</small>

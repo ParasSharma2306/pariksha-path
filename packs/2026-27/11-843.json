@@ -1,0 +1,508 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "11-843",
+ "class": 11,
+ "code": "843",
+ "name": "Artificial Intelligence",
+ "short": "AI",
+ "theory": {
+  "marks": 50,
+  "minutes": null,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+   "page": 2,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "practical",
+   "marks": 50,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 2,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 2,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 2,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 2,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g5",
+   "marks": 2,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g6",
+   "marks": 4,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g7",
+   "marks": 5,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g8",
+   "marks": 5,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g9",
+   "marks": 5,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g10",
+   "marks": 6,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g11",
+   "marks": 6,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g12",
+   "marks": 5,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g13",
+   "marks": 4,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-communication-skills-iii",
+   "name": "Communication Skills III",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "11-843.communication-skills-iii",
+     "name": "Communication Skills III",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-self-management-skills-iii",
+   "name": "Self-Management Skills III",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "11-843.self-management-skills-iii",
+     "name": "Self-Management Skills III",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-ict-skills-iii",
+   "name": "ICT Skills III",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "11-843.ict-skills-iii",
+     "name": "ICT Skills III",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-entrepreneurial-skills-iii",
+   "name": "Entrepreneurial Skills III",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "11-843.entrepreneurial-skills-iii",
+     "name": "Entrepreneurial Skills III",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-green-skills-iii",
+   "name": "Green Skills III",
+   "weightGroup": "g5",
+   "chapters": [
+    {
+     "id": "11-843.green-skills-iii",
+     "name": "Green Skills III",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-introduction-artificial-intelligence-for-everyon",
+   "name": "Introduction: Artificial Intelligence for Everyone",
+   "weightGroup": "g6",
+   "chapters": [
+    {
+     "id": "11-843.what-ai-is-its-evolution-and-types",
+     "name": "What AI Is, its Evolution and Types",
+     "assessed": "full"
+    },
+    {
+     "id": "11-843.ai-terminologies-benefits-and-limitations",
+     "name": "AI Terminologies, Benefits and Limitations",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-unlocking-your-future-in-ai",
+   "name": "Unlocking your Future in AI",
+   "weightGroup": "g7",
+   "chapters": [
+    {
+     "id": "11-843.job-roles-and-skills-in-ai",
+     "name": "Job Roles and Skills in AI",
+     "assessed": "full"
+    },
+    {
+     "id": "11-843.opportunities-in-ai-across-industries",
+     "name": "Opportunities in AI across Industries",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-python-programming",
+   "name": "Python Programming",
+   "weightGroup": "g8",
+   "chapters": [
+    {
+     "id": "11-843.basics-of-python",
+     "name": "Basics of Python",
+     "assessed": "full"
+    },
+    {
+     "id": "11-843.numpy-pandas-and-scikit-learn",
+     "name": "NumPy, Pandas and Scikit-learn",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-introduction-to-capstone-project",
+   "name": "Introduction to Capstone Project",
+   "weightGroup": "g9",
+   "chapters": [
+    {
+     "id": "11-843.design-thinking-and-empathy-map",
+     "name": "Design Thinking and Empathy Map",
+     "assessed": "full"
+    },
+    {
+     "id": "11-843.sustainable-development-goals-and-capstone-proje",
+     "name": "Sustainable Development Goals and Capstone Project",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-data-literacy-data-collection-to-data-analysis",
+   "name": "Data Literacy: Data Collection to Data Analysis",
+   "weightGroup": "g10",
+   "chapters": [
+    {
+     "id": "11-843.data-literacy-and-data-collection",
+     "name": "Data Literacy and Data Collection",
+     "assessed": "full"
+    },
+    {
+     "id": "11-843.exploring-data-and-statistical-analysis",
+     "name": "Exploring Data and Statistical Analysis",
+     "assessed": "full"
+    },
+    {
+     "id": "11-843.representation-of-data-in-python",
+     "name": "Representation of Data in Python",
+     "assessed": "full"
+    },
+    {
+     "id": "11-843.matrices-and-data-pre-processing",
+     "name": "Matrices and Data Pre-processing",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 5,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-machine-learning-algorithms",
+   "name": "Machine Learning Algorithms",
+   "weightGroup": "g11",
+   "chapters": [
+    {
+     "id": "11-843.types-of-machine-learning",
+     "name": "Types of Machine Learning",
+     "assessed": "full"
+    },
+    {
+     "id": "11-843.correlation-and-linear-regression",
+     "name": "Correlation and Linear Regression",
+     "assessed": "full"
+    },
+    {
+     "id": "11-843.classification-and-k-nearest-neighbour",
+     "name": "Classification and k-Nearest Neighbour",
+     "assessed": "full"
+    },
+    {
+     "id": "11-843.clustering-and-k-means",
+     "name": "Clustering and k-means",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 5,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-leveraging-linguistics-and-computer-science",
+   "name": "Leveraging Linguistics and Computer Science",
+   "weightGroup": "g12",
+   "chapters": [
+    {
+     "id": "11-843.human-language-complexity",
+     "name": "Human Language Complexity",
+     "assessed": "full"
+    },
+    {
+     "id": "11-843.natural-language-processing-and-its-phases",
+     "name": "Natural Language Processing and its Phases",
+     "assessed": "full"
+    },
+    {
+     "id": "11-843.applications-of-nlp-and-chatbots",
+     "name": "Applications of NLP and Chatbots",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-ai-ethics-and-values",
+   "name": "AI Ethics and Values",
+   "weightGroup": "g13",
+   "chapters": [
+    {
+     "id": "11-843.ethics-in-ai-and-its-five-pillars",
+     "name": "Ethics in AI and its Five Pillars",
+     "assessed": "full"
+    },
+    {
+     "id": "11-843.bias-in-ai-and-ai-policies",
+     "name": "Bias in AI and AI Policies",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "practical-and-project-work-50-marks",
+   "kind": "practical",
+   "title": "Practical and project work (50 marks)",
+   "items": [
+    {
+     "id": "ibm-skillsbuild-or-any-other-industry-certificat",
+     "text": "IBM SkillsBuild or any other industry certification (5 marks)"
+    },
+    {
+     "id": "capstone-project-12-marks",
+     "text": "Capstone project (12 marks)"
+    },
+    {
+     "id": "bootcamp-internship-or-other-start-up-work-7-mar",
+     "text": "Bootcamp, internship or other start-up work (7 marks)"
+    },
+    {
+     "id": "practical-file-10-marks",
+     "text": "Practical file (10 marks)"
+    },
+    {
+     "id": "lab-test-or-written-exam-based-on-the-practical",
+     "text": "Lab test or written exam based on the practical file (10 marks)"
+    },
+    {
+     "id": "viva-voce-on-the-practical-file-and-project-6-ma",
+     "text": "Viva voce on the practical file and project (6 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [],
+ "reviewers": []
+}

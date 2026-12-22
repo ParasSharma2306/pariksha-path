@@ -1,0 +1,506 @@
+{
+ "schemaVersion": 1,
+ "packVersion": "1.0.0",
+ "session": "2026-27",
+ "id": "12-843",
+ "class": 12,
+ "code": "843",
+ "name": "Artificial Intelligence",
+ "short": "AI",
+ "theory": {
+  "marks": 50,
+  "minutes": 120,
+  "source": {
+   "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+   "page": 2,
+   "verifiedOn": "2026-12-22",
+   "status": "verified"
+  }
+ },
+ "other": [
+  {
+   "kind": "practical",
+   "marks": 50,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "countsInAggregate": true,
+ "weightGroups": [
+  {
+   "id": "g1",
+   "marks": 2,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g2",
+   "marks": 2,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g3",
+   "marks": 2,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g4",
+   "marks": 2,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g5",
+   "marks": 2,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g6",
+   "marks": 8,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g7",
+   "marks": 6,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g8",
+   "marks": 6,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g9",
+   "marks": 8,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g10",
+   "marks": 7,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "g11",
+   "marks": 5,
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-communication-skills-iv",
+   "name": "Communication Skills IV",
+   "weightGroup": "g1",
+   "chapters": [
+    {
+     "id": "12-843.communication-skills-iv",
+     "name": "Communication Skills IV",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-self-management-skills-iv",
+   "name": "Self-Management Skills IV",
+   "weightGroup": "g2",
+   "chapters": [
+    {
+     "id": "12-843.self-management-skills-iv",
+     "name": "Self-Management Skills IV",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-ict-skills-iv",
+   "name": "ICT Skills IV",
+   "weightGroup": "g3",
+   "chapters": [
+    {
+     "id": "12-843.ict-skills-iv",
+     "name": "ICT Skills IV",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-entrepreneurial-skills-iv",
+   "name": "Entrepreneurial Skills IV",
+   "weightGroup": "g4",
+   "chapters": [
+    {
+     "id": "12-843.entrepreneurial-skills-iv",
+     "name": "Entrepreneurial Skills IV",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-green-skills-iv",
+   "name": "Green Skills IV",
+   "weightGroup": "g5",
+   "chapters": [
+    {
+     "id": "12-843.green-skills-iv",
+     "name": "Green Skills IV",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-python-programming-ii",
+   "name": "Python Programming II",
+   "weightGroup": null,
+   "chapters": [
+    {
+     "id": "12-843.numpy-and-pandas-recap",
+     "name": "NumPy and Pandas Recap",
+     "assessed": "none",
+     "note": "Tested only in the practical, not in the written paper."
+    },
+    {
+     "id": "12-843.csv-files-dataframes-and-missing-values",
+     "name": "CSV Files, DataFrames and Missing Values",
+     "assessed": "none",
+     "note": "Tested only in the practical, not in the written paper."
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+    "page": 3,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-data-science-methodology-an-analytic-approach-to",
+   "name": "Data Science Methodology: An Analytic Approach to Capstone Project",
+   "weightGroup": "g6",
+   "chapters": [
+    {
+     "id": "12-843.steps-of-data-science-methodology",
+     "name": "Steps of Data Science Methodology",
+     "assessed": "full"
+    },
+    {
+     "id": "12-843.model-validation-techniques",
+     "name": "Model Validation Techniques",
+     "assessed": "full"
+    },
+    {
+     "id": "12-843.model-performance-evaluation-metrics",
+     "name": "Model Performance: Evaluation Metrics",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-making-machines-see",
+   "name": "Making Machines See",
+   "weightGroup": "g7",
+   "chapters": [
+    {
+     "id": "12-843.how-machines-see-and-the-computer-vision-process",
+     "name": "How Machines See and the Computer Vision Process",
+     "assessed": "full"
+    },
+    {
+     "id": "12-843.applications-challenges-and-future-of-computer-v",
+     "name": "Applications, Challenges and Future of Computer Vision",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+    "page": 4,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-ai-with-orange-data-mining-tool",
+   "name": "AI with Orange Data Mining Tool",
+   "weightGroup": null,
+   "chapters": [
+    {
+     "id": "12-843.getting-started-with-orange-data-mining",
+     "name": "Getting Started with Orange Data Mining",
+     "assessed": "none",
+     "note": "Tested only in the practical, not in the written paper."
+    },
+    {
+     "id": "12-843.key-domains-of-ai-with-orange",
+     "name": "Key Domains of AI with Orange",
+     "assessed": "none",
+     "note": "Tested only in the practical, not in the written paper."
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+    "page": 5,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-introduction-to-big-data-and-data-analytics",
+   "name": "Introduction to Big Data and Data Analytics",
+   "weightGroup": "g8",
+   "chapters": [
+    {
+     "id": "12-843.big-data-types-and-characteristics",
+     "name": "Big Data: Types and Characteristics",
+     "assessed": "full"
+    },
+    {
+     "id": "12-843.big-data-analytics",
+     "name": "Big Data Analytics",
+     "assessed": "full"
+    },
+    {
+     "id": "12-843.mining-data-streams",
+     "name": "Mining Data Streams",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+    "page": 5,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-understanding-neural-networks",
+   "name": "Understanding Neural Networks",
+   "weightGroup": "g9",
+   "chapters": [
+    {
+     "id": "12-843.parts-and-components-of-a-neural-network",
+     "name": "Parts and Components of a Neural Network",
+     "assessed": "full"
+    },
+    {
+     "id": "12-843.working-of-a-neural-network",
+     "name": "Working of a Neural Network",
+     "assessed": "full"
+    },
+    {
+     "id": "12-843.types-and-future-of-neural-networks",
+     "name": "Types and Future of Neural Networks",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-generative-ai",
+   "name": "Generative AI",
+   "weightGroup": "g10",
+   "chapters": [
+    {
+     "id": "12-843.working-of-generative-ai",
+     "name": "Working of Generative AI",
+     "assessed": "full"
+    },
+    {
+     "id": "12-843.generative-and-discriminative-models",
+     "name": "Generative and Discriminative Models",
+     "assessed": "full"
+    },
+    {
+     "id": "12-843.large-language-models-and-applications",
+     "name": "Large Language Models and Applications",
+     "assessed": "full"
+    },
+    {
+     "id": "12-843.ethical-and-social-implications-of-generative-ai",
+     "name": "Ethical and Social Implications of Generative AI",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+    "page": 6,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  },
+  {
+   "id": "u-data-storytelling",
+   "name": "Data Storytelling",
+   "weightGroup": "g11",
+   "chapters": [
+    {
+     "id": "12-843.elements-and-narrative-structure-of-a-data-story",
+     "name": "Elements and Narrative Structure of a Data Story",
+     "assessed": "full"
+    },
+    {
+     "id": "12-843.steps-to-create-a-story-through-data",
+     "name": "Steps to Create a Story Through Data",
+     "assessed": "full"
+    },
+    {
+     "id": "12-843.ethics-in-data-storytelling",
+     "name": "Ethics in Data Storytelling",
+     "assessed": "full"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+    "page": 7,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "checklists": [
+  {
+   "id": "practical-and-project-work-50-marks",
+   "kind": "practical",
+   "title": "Practical and project work (50 marks)",
+   "items": [
+    {
+     "id": "capstone-project-15-marks",
+     "text": "Capstone project (15 marks)"
+    },
+    {
+     "id": "project-documentation-6-marks",
+     "text": "Project documentation (6 marks)"
+    },
+    {
+     "id": "project-video-4-marks",
+     "text": "Project video (4 marks)"
+    },
+    {
+     "id": "practical-file-10-marks",
+     "text": "Practical file (10 marks)"
+    },
+    {
+     "id": "lab-test-python-and-orange-data-mining-10-marks",
+     "text": "Lab test: Python and Orange Data Mining (10 marks)"
+    },
+    {
+     "id": "viva-voce-on-the-capstone-project-and-practical",
+     "text": "Viva voce on the capstone project and practical file (5 marks)"
+    }
+   ],
+   "source": {
+    "url": "https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XII.pdf",
+    "page": 2,
+    "verifiedOn": "2026-12-22",
+    "status": "verified"
+   }
+  }
+ ],
+ "cards": [],
+ "papers": [
+  {
+   "label": "Sample paper 2025-26 (last session)",
+   "url": "https://cbseacademic.nic.in/web_material/Curriculum26/SQP_MS_XII/843_AI_SQP.pdf"
+  },
+  {
+   "label": "Marking scheme 2025-26 (last session)",
+   "url": "https://cbseacademic.nic.in/web_material/Curriculum26/SQP_MS_XII/843_AI_MS.pdf"
+  }
+ ],
+ "reviewers": []
+}
