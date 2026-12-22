@@ -21,7 +21,7 @@ export async function setup(page, cls = 'Class 10') {
   await page.getByRole('button', { name: cls, exact: true }).click()
   await page.getByRole('button', { name: 'Choose subjects' }).click()
   await page.getByRole('button', { name: 'Start', exact: true }).click()
-  await expect(page.getByText(/^Good (morning|afternoon|evening)$/)).toBeVisible()
+  await expect(page.getByRole('list', { name: 'Papers ahead' })).toBeAttached()
   await expect(page.getByText('Your next marks')).toBeVisible()
 }
 export const tab = (page, name) => page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name }).click()

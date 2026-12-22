@@ -55,3 +55,7 @@ Phase shows when each was planned. Ticked means built and tested.
 ### Everywhere
 - [x] (1) Command palette, theme studio, low-power mode, saved indicator, offline, installable
 - [ ] (3) Class 9 and 11 refresh for the next session, April 2027
+
+## Sharing
+
+- The link preview tags in `index.html` use `https://pariksha-path.parassharma.com`, the same address as `deploy/nginx.conf`. Change both if the site goes somewhere else, or the preview image will not show.

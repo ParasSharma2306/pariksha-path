@@ -151,7 +151,7 @@ test('timer: space starts and pauses, and a finished session is logged once', as
   await page.keyboard.press('Space')
   await page.clock.runFor(25 * 60_000 + 2000)
   await expect(page.getByRole('heading', { name: 'Break' })).toBeVisible()
-  await expect(page.locator('.hero .stats')).toContainText('25 min')
+  await expect(page.locator('#focus')).toContainText('25 min done today')
 })
 test('own subject with a pasted syllabus', async ({ page }) => {
   await setup(page)
@@ -169,6 +169,8 @@ test('own subject with a pasted syllabus', async ({ page }) => {
 test('mistakes, mocks and calculator', async ({ page }) => {
   await setup(page)
   await tab(page, 'Progress')
+  await expect(page.getByRole('heading', { name: 'Find where your marks leak' })).toBeVisible()
+  await page.getByRole('button', { name: 'Log a mistake' }).click()
   await page.getByLabel('Which question?').fill('Q5')
   await page.getByRole('button', { name: 'Log mistake' }).click()
   await expect(page.getByText('Most marks lost to')).toContainText('silly mistake')
@@ -184,7 +186,10 @@ test('the public site shows no unreviewed questions', async ({ page }) => {
   await setup(page)
   await tab(page, 'Practice')
   await expect(page.getByText('Not available yet').first()).toBeVisible()
-  await expect(page.getByRole('link', { name: /Sample paper/ })).toHaveAttribute('href', /cbseacademic\.nic\.in/)
+  await expect(page.getByRole('link', { name: /Sample paper/ }).first()).toHaveAttribute(
+    'href',
+    /cbseacademic\.nic\.in/,
+  )
 })
 test('command palette by keyboard', async ({ page }) => {
   await setup(page)
@@ -216,11 +221,12 @@ for (const theme of ['Trail', 'Night walk', 'Dusk', 'Monsoon', 'Marigold', 'High
     const views = {
       Today: ['Today', 'Week', 'Exams'],
       Syllabus: ['Marks Map', 'Chapters', 'Cards', 'Projects'],
-      Practice: ['Practice', 'Sections'],
+      Practice: [],
       Progress: ['Mistakes', 'Mocks', 'Marks', '2nd exam', 'Backup'],
     }
     for (const [t, list] of Object.entries(views)) {
       await tab(page, t)
+      if (!list.length) await clean(page, t)
       for (const v of list) {
         await page.locator('.seg').first().getByRole('button', { name: v, exact: true }).click()
         if (v === 'Chapters') {
@@ -235,7 +241,7 @@ for (const theme of ['Trail', 'Night walk', 'Dusk', 'Monsoon', 'Marigold', 'High
   })
 
 test('PC layout: sidebar, docked Marks Map panel, no sideways scroll', async ({ browser, baseURL }) => {
-  const context = await browser.newContext({ baseURL, viewport: { width: 1440, height: 900 } })
+  const context = await browser.newContext({ baseURL, viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })
   await context.route('https://umami.parassharma.in/**', (r) => r.abort())
   const page = await context.newPage()
   await setup(page)
@@ -257,4 +263,52 @@ test('PC layout: sidebar, docked Marks Map panel, no sideways scroll', async ({ 
   await page.getByRole('button', { name: 'Plan this week for me' }).click()
   await clean(page, 'PC week')
   await context.close()
+})
+
+test('all three next marks fit on a 360x740 phone, and no map tile hides its name', async ({ page }) => {
+  await setup(page)
+  const last = await page.locator('.ideas li').last().boundingBox(),
+    tabs = await page.getByRole('navigation', { name: 'Main' }).boundingBox()
+  expect(last.y + last.height).toBeLessThanOrEqual(tabs.y)
+  await tab(page, 'Syllabus')
+  await expect(page.locator('.tile').first()).toBeVisible()
+  const cut = await page
+    .locator('.tile')
+    .evaluateAll(
+      (all) =>
+        all.filter(
+          (t) =>
+            t.querySelector('em').getBoundingClientRect().bottom > t.getBoundingClientRect().bottom - 9 ||
+            t.querySelector('em').scrollWidth > t.clientWidth,
+        ).length,
+    )
+  expect(cut).toBe(0)
+})
+test('the first screen has a Marks Map to try', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: /^Algebra: 20 marks/ }).click()
+  await expect(page.getByText('20 of 80 marks covered')).toBeVisible()
+  await clean(page, 'first run')
+})
+test.describe('with movement allowed', () => {
+  test.use({ contextOptions: { reducedMotion: 'no-preference' } })
+  test('the 3D road takes over, can be stopped, and is never fetched in low-power mode', async ({ page }) => {
+    const fetched = []
+    page.on('request', (r) => r.url().includes('road3d') && fetched.push(r.url()))
+    await setup(page)
+    await expect(page.locator('.solid canvas')).toBeAttached({ timeout: 15_000 })
+    await page.getByRole('button', { name: 'Stop the moving road' }).click()
+    await expect(page.getByRole('button', { name: 'Start the moving road' })).toBeVisible()
+    await page.getByRole('button', { name: 'Theme and settings' }).click()
+    await page.getByLabel(/Low-power mode/).check()
+    await page.getByRole('button', { name: 'Close' }).click()
+    await expect(page.locator('.solid')).toHaveCount(0)
+    await saved(page)
+    await page.waitForTimeout(400)
+    fetched.length = 0
+    await page.reload()
+    await expect(page.getByText('Your next marks')).toBeVisible()
+    await page.waitForTimeout(1000)
+    expect(fetched).toEqual([])
+  })
 })

@@ -28,7 +28,7 @@ SHOW_UNREVIEWED=1 npm run dev    # also shows questions and cards waiting for re
 
 ## How it fits together
 
-- React and Vite, in plain JavaScript. React is the only runtime dependency.
+- React and Vite, in plain JavaScript. The road on Today is drawn in SVG, then upgraded to 3D with Three.js and GSAP, which load after the page is usable. Reduced motion, low-power mode and data saver keep the drawing.
 - `packs/` holds syllabus data and `exams/` the date sheet, each with its CBSE source and the date it was checked.
 - `src/engine/` is pure, tested logic. `src/generators/` makes questions. `src/storage/` saves to the browser's private file system using two alternating files, so a crash cannot lose the last save.
 
@@ -37,3 +37,5 @@ To help, read [CONTRIBUTING.md](CONTRIBUTING.md). To put it online, read [deploy
 ## Licence
 
 [MIT](LICENSE), Copyright (c) 2026 PARAS SHARMA. CBSE and NCERT names belong to their owners. This project links to their documents and does not copy them.
+
+The Overpass font is under the [SIL Open Font License](src/fonts/OFL.txt). Three.js is MIT. GSAP is free to use under its own [standard licence](https://gsap.com/standard-license), which is not an open source licence.

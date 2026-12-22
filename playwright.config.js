@@ -1,7 +1,13 @@
 import { defineConfig } from '@playwright/test'
 
 // "site" tests the real build. "preview" tests the build that shows unreviewed questions.
-const phone = { viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true }
+// Movement is off except in the test of the 3D road, which turns it back on.
+const phone = {
+  viewport: { width: 360, height: 740 },
+  isMobile: true,
+  hasTouch: true,
+  contextOptions: { reducedMotion: 'reduce' },
+}
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
