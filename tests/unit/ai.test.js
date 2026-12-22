@@ -58,7 +58,13 @@ test('saved AI settings keep only allowed keys', () => {
   const keys = Object.fromEntries(PROVIDERS.map((p) => [p.id, KEY]))
   expect(Object.keys(clean({ adult: true, using: 'groq', keys }).keys)).toHaveLength(4)
   expect(clean({ adult: false, using: 'groq', keys })).toMatchObject({ using: 'openai', keys: { openai: KEY } })
-  expect(clean({ using: 'openai', keys })).toEqual({ adult: null, using: null, keys: {}, used: { day: '', n: 0 } })
+  expect(clean({ using: 'openai', keys })).toEqual({
+    adult: null,
+    using: null,
+    keys: {},
+    used: { day: '', n: 0 },
+    seen: {},
+  })
   for (const bad of [null, 5, 'x', [], { adult: 'yes' }, { adult: true, keys: { nope: KEY, openai: 5 } }])
     expect(clean(bad).keys).toEqual({})
 })

@@ -11,7 +11,7 @@ export const PLACE = 'pariksha-ai'
 export const CONSENT =
   'I’m using my own API key, not someone else’s. My provider allows my age, and if I’m under 18 my parent or guardian has agreed. Use may cost money. AI answers can be wrong.'
 
-const blank = () => ({ adult: null, using: null, keys: {}, used: { day: '', n: 0 } })
+const blank = () => ({ adult: null, using: null, keys: {}, used: { day: '', n: 0 }, seen: {} })
 const isKey = (k) => typeof k === 'string' && k.length > 0
 /** Keeps only what we know, and only keys for providers this person may use. */
 export function clean(x) {
@@ -24,6 +24,7 @@ export function clean(x) {
   }
   out.using = x.using in out.keys ? x.using : (Object.keys(out.keys)[0] ?? null)
   if (typeof x.used?.day === 'string' && Number.isInteger(x.used?.n)) out.used = { day: x.used.day, n: x.used.n }
+  for (const [id, n] of Object.entries(x.seen ?? {})) if (Number.isInteger(n) && n > 0) out.seen[id] = n
   return out
 }
 
@@ -76,5 +77,7 @@ export const countOne = () => {
     { used } = get()
   put({ ...get(), used: { day, n: used.day === day ? used.n + 1 : 1 } })
 }
+/** How far a tutorial was followed. */
+export const seeStep = (id, n) => put({ ...get(), seen: { ...get().seen, [id]: n } })
 export const usedToday = (ai) => (ai.used.day === today() ? ai.used.n : 0)
 export const keyOf = (id) => get().keys[id]

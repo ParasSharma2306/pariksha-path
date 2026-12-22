@@ -15,6 +15,31 @@
 - [ ] Anthropic's smallest credit purchase is not on a public page. The app says the Billing page shows it.
 - [ ] Prices, limits, age rules and tutorial steps were checked on 22 December 2026. Check them again every few months.
 
+### Tutorial steps to check on the real sites
+
+We could not see these pages without an account, so the tutorials describe them in words. Open each one, then turn it into a practice screen or correct the text in `src/ai/tutorials/`.
+
+- [ ] Claude Console: the sign-up pages after “Continue with email”
+- [ ] Claude Console: the name of the last button in the “Create key” form, and how your workspace is written under Scope
+- [ ] Claude Console: the “Buy credits” form and its smallest amount
+- [ ] Claude Console: the form after “Set limit”
+- [ ] OpenAI Platform: the sign-in and sign-up pages. They block automated visits, so we could not see them
+- [ ] OpenAI Platform: the fields and the last button of the “Create new secret key” form
+- [ ] OpenAI Platform: the payment details form
+- [ ] OpenAI Platform: the page that confirms the purchase, and where auto-reload is turned off later
+- [ ] Google AI Studio: the terms page after signing in for the first time
+- [ ] Google AI Studio: the “Create API key” form
+- [ ] Google AI Studio: where a key is deleted on the API keys page
+- [ ] Google AI Studio: the billing set-up form
+- [ ] Google AI Studio: how auto-reload is turned off inside “Manage auto-reload”
+- [ ] Google AI Studio: the form after “Edit spend cap”
+- [ ] GroqCloud: the sign-up pages after “Continue with email”
+- [ ] GroqCloud: the “Create API Key” form
+- [ ] GroqCloud: how a key is deleted on the API Keys page
+- [ ] GroqCloud: the upgrade button and the payment form
+- [ ] All four: how the copy button next to a new key looks, and the title of each window. The practice screens say “Copy”, which only OpenAI's help page confirms, and draw no window titles.
+- [ ] OpenAI: a card must belong to an adult, and a student must use their own key. Decide what a student under 18 should do if a parent pays, and say it in `openai.js`.
+
 ## Not verified with an official source
 
 - [ ] `9-087` Social Science: CBSE says the course structure "will be provided shortly", so unit marks are empty.

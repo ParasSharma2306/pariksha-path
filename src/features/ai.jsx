@@ -7,6 +7,7 @@ import { nice } from '../engine/dates'
 import { setNav, still, useBack, useNav } from '../app/nav'
 import { Dialog, Field, NumberInput } from '../ui/kit'
 import { copyForAI } from './ai-buttons'
+import Tutorial, { TutorialList, useTutorials } from './tutorial'
 import { REPO } from './question'
 
 const Out = ({ href, children }) => (
@@ -21,26 +22,42 @@ const reportUrl = (p, action) =>
 export default function AI() {
   const start = useNav().ai ?? {},
     [view, setView] = useState(start.view ?? 'ask'),
-    [said, setSaid] = useState(null)
-  const inside = view === 'setup' && start.view !== 'setup'
-  useBack(inside, () => setView('ask'))
+    [lesson, setLesson] = useState(null),
+    [said, setSaid] = useState(null),
+    box = useRef(null)
+  const endLesson = () => {
+    setLesson(null)
+    requestAnimationFrame(() => box.current?.querySelector('.tuts')?.scrollIntoView({ block: 'center' }))
+  }
+  useBack(view === 'setup' && start.view !== 'setup', () => setView('ask'))
+  useBack(!!lesson, endLesson)
   useEffect(() => {
     if (!said) return
     const t = setTimeout(() => setSaid(null), 4500)
     return () => clearTimeout(t)
   }, [said])
-  const say = (text) => setSaid({ text })
+  const say = (text) => setSaid({ text }),
+    title = lesson
+      ? `${lesson.p.name}: ${lesson.list.find(([id]) => id === lesson.id)[1].title}`
+      : view === 'setup'
+        ? 'Set up AI help'
+        : 'AI help'
+  // What is not on top stays in place, so nothing typed is lost.
   return (
-    <Dialog
-      wide
-      title={view === 'setup' ? 'Set up AI help' : 'AI help'}
-      onClose={() => setNav({ dialog: null, ai: null })}
-    >
-      {/* The form stays in place under setup, so nothing typed is lost. */}
-      <div hidden={view !== 'ask'}>
-        <Ask start={start} say={say} onSetup={() => setView('setup')} />
+    <Dialog wide={lesson ? 'full' : true} title={title} onClose={() => setNav({ dialog: null, ai: null })}>
+      <div ref={box}>
+        <div hidden={view !== 'ask'}>
+          <Ask start={start} say={say} onSetup={() => setView('setup')} />
+        </div>
+        {view === 'setup' && (
+          <div hidden={!!lesson}>
+            <Setup say={say} onLesson={setLesson} onDone={() => setView('ask')} />
+          </div>
+        )}
+        {lesson && (
+          <Tutorial key={lesson.id} {...lesson} onOpen={(id) => setLesson({ ...lesson, id })} onBack={endLesson} />
+        )}
       </div>
-      {view === 'setup' && <Setup say={say} onDone={() => setView('ask')} />}
       <p className="say" role="status">
         {said?.text}
       </p>
@@ -69,8 +86,8 @@ function Ask({ start, say, onSetup }) {
     const c = new AbortController()
     busy.current = c
     setReply({ wait: true })
-    countOne()
     const got = await askAI(p, keyOf(p.id), action, ask, { signal: c.signal })
+    if (got.problem !== 'offline') countOne()
     if (busy.current !== c) return
     busy.current = null
     setReply(got.problem === 'stopped' ? null : { ...got, p, action })
@@ -217,7 +234,7 @@ function Ask({ start, say, onSetup }) {
   )
 }
 
-function Setup({ say, onDone }) {
+function Setup({ say, onLesson, onDone }) {
   const ai = useAI(),
     shown = PROVIDERS.filter((p) => allowed(p, ai.adult)),
     // Nothing is chosen for the student. A key they already use is shown again.
@@ -256,7 +273,7 @@ function Setup({ say, onDone }) {
             <h3>Choose a company</h3>
             <p>
               You need your own API key. You pay the company, never us.{' '}
-              <b>Claude Pro and ChatGPT Plus do not include API use.</b>
+              <b>{ai.adult ? 'Claude Pro and ChatGPT Plus do' : 'ChatGPT Plus does'} not include API use.</b>
               {ai.adult === false && ' Companies that only allow adults are not shown.'}
             </p>
             <Group title="Paid" list={shown.filter((x) => !x.free)} pick={p} onPick={choose} keys={ai.keys} />
@@ -267,7 +284,7 @@ function Setup({ say, onDone }) {
             )}
             <Prices list={shown} />
           </section>
-          {p && <KeyForm key={p.id} p={p} saved={ai.keys[p.id]} say={say} onDone={onDone} />}
+          {p && <KeyForm key={p.id} p={p} saved={ai.keys[p.id]} say={say} onLesson={onLesson} onDone={onDone} />}
           <button
             className="ghost"
             onClick={() => {
@@ -339,7 +356,8 @@ const Prices = ({ list }) => (
   </details>
 )
 
-function KeyForm({ p, saved, say, onDone }) {
+function KeyForm({ p, saved, say, onLesson, onDone }) {
+  const list = useTutorials(p)
   const [key, setKey] = useState(''),
     [agree, setAgree] = useState(false)
   const pays =
@@ -361,6 +379,7 @@ function KeyForm({ p, saved, say, onDone }) {
         </p>
       )}
       {p.warning && <p className="notice">{p.warning}</p>}
+      <TutorialList p={p} list={list} onOpen={(id) => onLesson({ id, p, list })} />
       {saved ? (
         <>
           <p>
@@ -428,9 +447,6 @@ function KeyForm({ p, saved, say, onDone }) {
           <button className="main" disabled={!agree || !key.trim()}>
             Save key
           </button>
-          <p>
-            Get a key from the <Out href={p.links.keys}>{p.company} keys page</Out>.
-          </p>
         </form>
       )}
     </section>

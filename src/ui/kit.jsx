@@ -93,7 +93,7 @@ export function Dialog({ title, onClose, children, wide }) {
   return (
     <dialog
       ref={ref}
-      className={wide ? 'wide' : ''}
+      className={wide === 'full' ? 'wide full' : wide ? 'wide' : ''}
       aria-label={title}
       onCancel={(e) => {
         e.preventDefault()

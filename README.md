@@ -42,6 +42,7 @@ It does three things: explain a question, mark an answer, explain a mistake. The
 - **Keys** are kept by `src/ai/keys.js` in their own `localStorage` entry, apart from the study data. Tests prove a key is never in a backup, an address, a log or a request to anyone else. Browser storage is not a safe: anyone who can use the browser, or an extension with access to the page, could read a key. So advise a spending limit.
 - **Requests** go from the browser straight to the provider with plain `fetch`, in `src/ai/call.js`. They hold the question, its marks, the marking scheme and the answer.
 - **Content-Security-Policy.** `scripts/vite-csp.js` writes it into the built page. It allows this site, Umami and the four API hosts. `npm run check:dist` fails if it does not match the page.
+- **Tutorials** are data in `src/ai/tutorials/`, one file per provider, with a source on every step and the date it was checked. If a page could not be seen, the step is text and is listed in [TODO.md](TODO.md). They load only when opened.
 - **Comparing models.** `node scripts/compare-ai.mjs` runs 20 questions through all four with your own keys and writes `ai-comparison.md`. It does not save keys. No provider is marked "Recommended" until someone has run it and read the answers. Then set `recommended: true` in the provider file.
 
 To help, read [CONTRIBUTING.md](CONTRIBUTING.md). To put it online, read [deploy/README.md](deploy/README.md). Open items are in [TODO.md](TODO.md).
