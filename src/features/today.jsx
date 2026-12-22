@@ -147,6 +147,8 @@ export function Today() {
   const over = !papers.length && subjects.some((s) => exam(s.id)),
     next = papers[0],
     left = next && examDays(next.s.id),
+    // Classes 9 and 11: the school sets the dates, so nothing is known yet.
+    undated = ready && !papers.length && !over && subjects.length > 0,
     short = (d) => nice(d, { day: 'numeric', month: 'short' })
   const more = Math.max(0, papers.length - stonesShown(innerWidth))
   const near = next
@@ -230,10 +232,14 @@ export function Today() {
               Syllabus covered,{' '}
               <b>
                 <Odo>{Math.round(progress * 100)}</Odo>%
-              </b>{' '}
-              overall
+              </b>
+              {!undated && ' overall'}
             </span>
-            {more > 0 ? (
+            {undated ? (
+              <button className="line" onClick={() => setSeg('exams')}>
+                Add exam dates
+              </button>
+            ) : more > 0 ? (
               <button className="ghost" onClick={() => setSeg('exams')}>
                 {more} more {more === 1 ? 'paper' : 'papers'}
               </button>
@@ -249,14 +255,6 @@ export function Today() {
               )
             )}
           </p>
-          {ready && !papers.length && !over && subjects.length > 0 && (
-            <div className="row ask">
-              <p>Your school sets these dates.</p>
-              <button className="main" onClick={() => setSeg('exams')}>
-                Add exam dates
-              </button>
-            </div>
-          )}
           <section className="block" aria-label="Suggested next">
             <h2>Your next marks</h2>
             {!ideas.length && ready && (

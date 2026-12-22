@@ -15,15 +15,19 @@ export function taskScore(i) {
   return marks * low * stale * mistakes * exam
 }
 
+/** 8, 11, 18 and 80 to 89 start with a vowel sound. */
+export const group = (n) => `${/^(8|11$|18$)/.test(String(n)) ? 'an' : 'a'} ${n}-mark group`
+
+/** Most telling part first, because a small phone shows only two lines of it. */
 export function reason(i) {
   const parts = []
-  if (i.marks !== null) parts.push(i.sharedBy > 1 ? `Part of a ${i.marks}-mark group` : `Worth ${i.marks} marks`)
+  if (i.marks !== null) parts.push(i.sharedBy > 1 ? `In ${group(i.marks)}` : `Worth ${i.marks} marks`)
   else parts.push('Marks not published by CBSE')
-  if (i.mastery <= 0.001) parts.push('not started yet')
-  else if (i.daysSinceRevision !== null)
-    parts.push(i.daysSinceRevision === 0 ? 'last touched today' : `last touched ${inDays(-i.daysSinceRevision)}`)
-  if (i.mistakes > 0) parts.push(`${i.mistakes} logged ${i.mistakes === 1 ? 'mistake' : 'mistakes'}`)
   if (i.daysToExam !== null && i.daysToExam >= 0) parts.push(`exam ${inDays(i.daysToExam)}`)
+  if (i.mistakes > 0) parts.push(`${i.mistakes} logged ${i.mistakes === 1 ? 'mistake' : 'mistakes'}`)
+  if (i.mastery <= 0.001) parts.push('not started')
+  else if (i.daysSinceRevision !== null)
+    parts.push(i.daysSinceRevision === 0 ? 'last done today' : `last done ${inDays(-i.daysSinceRevision)}`)
   return parts.join(', ') + '.'
 }
 
@@ -31,7 +35,7 @@ export const nextStep = (c) =>
   !c?.study
     ? { step: 'study', action: 'Study', minutes: 45 }
     : !c.pyq
-      ? { step: 'pyq', action: 'Do past questions on', minutes: 40 }
+      ? { step: 'pyq', action: 'PYQs on', minutes: 40 }
       : { step: 'rev', action: 'Revise', minutes: 25 }
 
 export function suggestions(subjects, state, examDays, day) {
@@ -40,14 +44,14 @@ export function suggestions(subjects, state, examDays, day) {
     const daysToExam = examDays(subject.id)
     for (const c of examined(subject.chapters)) {
       const st = state.chapters[c.id]
-      const group = subject.groups.find((g) => g.id === c.groupId)
+      const own = subject.groups.find((g) => g.id === c.groupId)
       const last = [st?.study, st?.pyq, st?.rev]
         .filter((x) => !!x)
         .sort()
         .at(-1)
       const input = {
-        marks: group?.marks ?? null,
-        sharedBy: group ? examined(group.chapters).length : 1,
+        marks: own?.marks ?? null,
+        sharedBy: own ? examined(own.chapters).length : 1,
         mastery: mastery(st),
         daysSinceRevision: last ? Math.max(0, daysBetween(last, day)) : null,
         mistakes: state.mistakes.filter((m) => m.chapterId === c.id).length,

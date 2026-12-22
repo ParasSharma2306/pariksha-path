@@ -38,7 +38,13 @@ const size = first.reduce((a, f) => a + zlib.gzipSync(fs.readFileSync(path.join(
 console.log(`First load: ${(size / 1024).toFixed(1)} KB gzipped (limit ${LIMIT / 1024} KB)`)
 if (!first.some((f) => f.endsWith('.woff2'))) problems.push('The heading font is not preloaded')
 if (!sw.includes('.woff2')) problems.push('The heading font is not kept for offline use')
+for (const tag of ['og:title', 'og:description', 'og:url', 'og:image', 'twitter:card', 'twitter:image'])
+  if (!html.includes(`="${tag}" content="`)) problems.push(`${tag} is missing`)
 if (!files.includes('share.png')) problems.push('share.png is missing')
+else {
+  const png = fs.readFileSync(path.join(dir, 'share.png'))
+  if (png.readUInt32BE(16) !== 1200 || png.readUInt32BE(20) !== 630) problems.push('share.png must be 1200x630')
+}
 if (size > LIMIT) problems.push('First load is over the limit')
 
 for (const p of problems) console.error(`✗ ${p}`)

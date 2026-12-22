@@ -33,11 +33,12 @@ describe('task score', () => {
   test('is zero after the exam', () => expect(more({ daysToExam: -1 })).toBe(0))
   test('explains itself, and never presents shared marks as one chapter’s', () => {
     expect(reason({ ...base, mistakes: 2 })).toBe(
-      'Worth 10 marks, last touched 5 days ago, 2 logged mistakes, exam in 40 days.',
+      'Worth 10 marks, exam in 40 days, 2 logged mistakes, last done 5 days ago.',
     )
     expect(reason({ ...base, marks: 23, sharedBy: 4, mastery: 0 })).toBe(
-      'Part of a 23-mark group, not started yet, exam in 40 days.',
+      'In a 23-mark group, exam in 40 days, not started.',
     )
+    expect(reason({ ...base, marks: 18, sharedBy: 4 })).toMatch(/^In an 18-mark group/)
     expect(reason({ ...base, marks: null })).toContain('Marks not published')
   })
   test('suggests three tasks from different subjects, skipping chapters not in the exam', () => {

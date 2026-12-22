@@ -11,6 +11,8 @@ export const PHONE = {
   near: 148,
   sun: 25,
 }
+/** The same picture with less empty road, so three suggestions still fit under it on a short phone. */
+const SHORT = { ...PHONE, H: 272, rows: [258, 174, 108, 95, 62] }
 export const WIDE = {
   H: 372,
   top: 74,
@@ -23,7 +25,7 @@ export const isWide = (w) => w >= 560
 /** On a tall PC screen the picture grows to use the room below it. */
 const grow = () => Math.min(1.5, Math.max(1, (innerHeight - 440) / WIDE.H))
 export function heroFrame(W) {
-  if (!isWide(W)) return PHONE
+  if (!isWide(W)) return innerHeight < 780 ? SHORT : PHONE
   const k = grow(),
     up = (n) => Math.round(n * k)
   return {

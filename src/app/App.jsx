@@ -112,6 +112,11 @@ export function App() {
   useEffect(() => {
     if (state.carriedOn !== day) update((s) => ({ ...s, tasks: carryOver(s.tasks, day), carriedOn: day }))
   }, [day, state.carriedOn])
+  // Setup is a long page. The app opens at the top, also after restoring a backup from it.
+  const started = state.profile.ready
+  useEffect(() => {
+    scrollTo(0, 0)
+  }, [started])
   const timer = state.timer
   useEffect(() => {
     if (!timer?.endsAt) return

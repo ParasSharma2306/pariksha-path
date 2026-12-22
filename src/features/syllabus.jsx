@@ -5,6 +5,7 @@ import { setNav, useNav, useSeg } from '../app/nav'
 import { nice } from '../engine/dates'
 import { uid } from '../engine/planner'
 import { averageMastery } from '../engine/subject'
+import { group } from '../engine/score'
 import { store, update, useAppState } from '../storage/store'
 import { Bar, Dialog, Empty, Field, Icon, Seg, SubjectSelect } from '../ui/kit'
 import { petals } from '../ui/petals'
@@ -508,7 +509,7 @@ export function Syllabus() {
                                 ? g.marks === null
                                   ? 'Marks not published'
                                   : shared
-                                    ? `Part of a ${g.marks}-mark group`
+                                    ? `Part of ${group(g.marks)}`
                                     : `${g.marks} marks`
                                 : u.custom
                                   ? 'Added by you'

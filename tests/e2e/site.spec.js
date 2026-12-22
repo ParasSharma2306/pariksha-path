@@ -64,6 +64,8 @@ test('backup export, wipe, then import restores progress', async ({ page, browse
   await expect(p.getByText('This is not a Pariksha Path file.')).toBeVisible()
   await p.getByLabel('Choose a backup file').setInputFiles(path)
   await p.getByRole('button', { name: 'Replace with this backup' }).click()
+  await expect(p.getByText('Your next marks')).toBeVisible()
+  expect(await p.evaluate(() => scrollY), 'opens at the top').toBe(0)
   await tab(p, 'Syllabus')
   await view(p, 'Chapters')
   await expect(study(p, 'Polynomials')).toHaveAttribute('aria-pressed', 'true')
@@ -265,11 +267,16 @@ test('PC layout: sidebar, docked Marks Map panel, no sideways scroll', async ({ 
   await context.close()
 })
 
-test('all three next marks fit on a 360x740 phone, and no map tile hides its name', async ({ page }) => {
+for (const cls of ['Class 9', 'Class 10', 'Class 11', 'Class 12'])
+  test(`${cls}: all three next marks fit on a 360x740 phone`, async ({ page }) => {
+    await setup(page, cls)
+    await expect(page.locator('.ideas li')).toHaveCount(3)
+    const last = await page.locator('.ideas li').last().boundingBox(),
+      tabs = await page.getByRole('navigation', { name: 'Main' }).boundingBox()
+    expect(last.y + last.height).toBeLessThanOrEqual(tabs.y)
+  })
+test('no map tile hides its name', async ({ page }) => {
   await setup(page)
-  const last = await page.locator('.ideas li').last().boundingBox(),
-    tabs = await page.getByRole('navigation', { name: 'Main' }).boundingBox()
-  expect(last.y + last.height).toBeLessThanOrEqual(tabs.y)
   await tab(page, 'Syllabus')
   await expect(page.locator('.tile').first()).toBeVisible()
   const cut = await page

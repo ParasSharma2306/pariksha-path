@@ -774,8 +774,10 @@ select.subject option {
 [data-solid='true'] .solid {
   opacity: 1;
 }
+/* The drawing stays until the 3D has faded in over it, so the road never goes blank */
 [data-solid='true'] > svg {
   visibility: hidden;
+  transition: visibility 0s 0.35s;
 }
 .road.open {
   position: absolute;
@@ -908,13 +910,18 @@ text.km {
   background: var(--cap);
   margin-right: 7px;
 }
-.ask {
-  justify-content: space-between;
-  flex-wrap: nowrap;
-  margin-bottom: -8px;
-}
-.ask button {
+.road-key .line {
+  position: relative;
   flex: none;
+  min-height: 34px;
+  padding: 4px 12px;
+  margin: -5px 0;
+}
+/* Small to look at, full size to tap */
+.road-key .line::after {
+  content: '';
+  position: absolute;
+  inset: -5px 0;
 }
 .block {
   gap: 0;
@@ -954,6 +961,14 @@ text.km {
 .ideas .line {
   min-width: 58px;
   padding: 8px 10px;
+}
+@media (max-width: 639px) and (max-height: 779px) {
+  .ideas li {
+    padding: 3px 0;
+  }
+  .ideas p {
+    line-height: 1.28;
+  }
 }
 /* On a phone the tick says it, and the words beside it keep their room */
 @media (max-width: 639px) {
