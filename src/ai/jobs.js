@@ -5,6 +5,8 @@ import { cost, provider } from './providers'
 import { MOST, toMake } from './estimate'
 import { fillTest, finished } from './make-test'
 import { markTest } from './mark-test'
+import { photoToSend } from './photos'
+import { readPages, toCheck } from './read-pages'
 import { steady } from './steady'
 import { shelf } from '../storage/tests'
 
@@ -57,7 +59,7 @@ export const letGo = (id) => {
   held.delete(id)
 }
 
-const WORK = { make: fillTest, mark: markTest }
+const WORK = { make: fillTest, mark: markTest, read: readPages }
 
 /** Resolves to true when the work is finished. What was done before a problem is already saved. */
 export async function start(id, kind, using) {
@@ -66,6 +68,11 @@ export async function start(id, kind, using) {
     key = p && keyOf(p.id),
     able = p && abilities(p)
   if (!key) return false
+  // Asked to copy a page it cannot see, a model could make up an answer. So nothing is sent.
+  if (kind === 'read' && !able.images) {
+    put(id, { kind, problem: 'sight' })
+    return false
+  }
   const c = new AbortController(),
     doc = () => shelf.get(id),
     change = (fn) => shelf.change(id, fn)
@@ -94,6 +101,11 @@ export async function start(id, kind, using) {
       doc,
       change,
       able,
+      picture: (page) =>
+        photoToSend(
+          id,
+          doc()?.pages.find((x) => x.id === page),
+        ),
       ask: async (job) => (doc() && doc().used.requests < most ? send(job) : { problem: doc() ? 'cap' : 'stopped' }),
     })
   } catch {
@@ -107,6 +119,8 @@ export async function start(id, kind, using) {
   // At the most, a test with some questions is finished, only shorter.
   if (problem === 'cap' && doc().questions.length) problem = null
   if (kind === 'make' && !problem) change(finished)
+  // With a failed page the student decides: try it again, take it again or go on without it.
+  if (kind === 'read' && !problem) change((d) => (d.pages.every((x) => x.state === 'done') ? toCheck(d) : d))
   if (kind === 'mark' && !problem) change((d) => ({ ...d, stage: 'done' }))
   await shelf.flush()
   put(id, problem ? { kind, problem } : null)

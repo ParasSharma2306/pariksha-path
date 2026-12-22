@@ -29,7 +29,9 @@ export function settle(q, answer, raw, drawn) {
       if (!r) return { got: 0, reason: 'The AI gave no reply for this point.', doubt: true }
       const got = Math.max(0, Math.min(p.marks, half(r.marks))),
         base = { reason: r.reason.trim(), quote: r.quote.trim() }
-      if (p.diagram) return { ...base, quote: '', got: drawn ? got : 0, rough: true }
+      if (p.diagram && !drawn)
+        return { got: 0, rough: true, reason: 'The AI saw no drawing. If you made one, give your own mark.' }
+      if (p.diagram) return { ...base, quote: '', got, rough: true }
       return got > 0 && !proves(r.quote, text) ? { ...base, got: 0, doubt: true } : { ...base, got }
     }),
   }

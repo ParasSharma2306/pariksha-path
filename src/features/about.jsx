@@ -43,6 +43,12 @@ export default function About() {
         marked on this device. Nobody reviews those questions. They are marked “AI generated, not reviewed” and are kept
         apart from the questions people have checked. The marks are an estimate.
       </p>
+      <p>
+        If you add photos of written answers, those photos are sent to the company you chose to be read. An answer with
+        a drawing is sent with its photo again to be marked. Hidden details, such as the place and the phone, are
+        removed first. Crop out your name, roll number and school yourself. Photos stay on this device, are never in a
+        backup, and are deleted when you get your marks. The company may keep what it was sent, under its own rules.
+      </p>
       <p>AI answers can be wrong. Check them against your textbook or ask your teacher.</p>
       <h2>Where the facts come from</h2>
       <p>

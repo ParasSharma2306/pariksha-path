@@ -158,8 +158,9 @@ export function Run({ doc }) {
           <p>
             {done === doc.questions.length
               ? 'You answered every question.'
-              : `${plural(doc.questions.length - done, 'question')} not answered.`}
-            {toReview > 0 && ` ${toReview} marked for review.`} You cannot change answers after this.
+              : `${plural(doc.questions.length - done, 'question')} not answered here.`}
+            {toReview > 0 && ` ${toReview} marked for review.`} You cannot change answers here after this.
+            {doc.questions.some((x) => x.points) && ' If you wrote on paper, you add your photos next.'}
           </p>
           <div className="row">
             <button className="main" onClick={() => submit(doc.id, false)}>

@@ -55,7 +55,7 @@ export class Shelf {
   seqs = new Map()
   dirty = new Set()
   listeners = new Set()
-  view = { status: 'loading', tests: [] }
+  view = { status: 'loading', tests: [], unsaved: 0 }
   ask = null
   started = null
 
@@ -81,9 +81,10 @@ export class Shelf {
         this.all.set(doc.id, doc)
         this.seqs.set(doc.id, got.seq)
       }
-      // Photos whose test is gone, for example after a crash while deleting.
+      // Photos whose test is gone or marked, for example after a crash while deleting.
       for (const f of folders)
-        if (!stores.includes(PREFIX + f)) await this.ask({ op: 'dropPhoto', folder: f }).catch(() => {})
+        if (!stores.includes(PREFIX + f) || this.all.get(f)?.stage === 'done')
+          await this.ask({ op: 'dropPhoto', folder: f }).catch(() => {})
       this.status = 'saved'
     } catch {
       this.ask = null
@@ -107,16 +108,29 @@ export class Shelf {
     }
   }
   emit() {
-    this.view = { status: this.status, tests: [...this.all.values()].sort((a, b) => b.at - a.at) }
+    this.view = {
+      status: this.status,
+      tests: [...this.all.values()].sort((a, b) => b.at - a.at),
+      unsaved: this.spare.size,
+    }
     for (const l of this.listeners) l()
   }
   get = (id) => this.all.get(id)
   put(doc) {
+    // Photos are needed only until there are marks.
+    if (doc.stage === 'done' && doc.pages?.length) {
+      doc = { ...doc, pages: [], sheet: undefined }
+      void this.dropPhotos(doc.id)
+    }
+    const old = this.all.get(doc.id),
+      // Typing is saved in small groups. A step, such as submitting, and a change of photos are saved at once.
+      step = old?.stage !== doc.stage || old?.pages !== doc.pages
     this.all.set(doc.id, doc)
     this.dirty.add(doc.id)
     if (this.ask) {
       clearTimeout(this.timer)
-      this.timer = setTimeout(() => void this.flush(), 300)
+      if (step) void this.flush()
+      else this.timer = setTimeout(() => void this.flush(), 300)
     }
     this.emit()
   }
@@ -189,6 +203,11 @@ export class Shelf {
   /** Resolves to false if the photo is only in memory. */
   async putPhoto(id, name, blob) {
     this.spare.set(`${id}/${name}`, blob)
+    const saved = await this.writePhoto(id, name, blob)
+    this.emit()
+    return saved
+  }
+  async writePhoto(id, name, blob) {
     if (!this.ask) return false
     try {
       await this.ask({ op: 'putPhoto', folder: id, name, bytes: new Uint8Array(await blob.arrayBuffer()) })
@@ -204,12 +223,17 @@ export class Shelf {
     const bytes = await this.ask({ op: 'getPhoto', folder: id, name }).catch(() => null)
     return bytes?.length ? new Blob([bytes], { type: 'image/jpeg' }) : null
   }
+  /** The test is saved first. If the app closes in between, no page points to a photo that is gone. */
   async dropPhoto(id, name) {
     this.spare.delete(`${id}/${name}`)
+    this.emit()
+    await this.flush()
     await this.ask?.({ op: 'dropPhoto', folder: id, name }).catch(() => {})
   }
   async dropPhotos(id) {
     for (const k of [...this.spare.keys()]) if (k.startsWith(`${id}/`)) this.spare.delete(k)
+    this.emit()
+    await this.flush()
     await this.ask?.({ op: 'dropPhoto', folder: id }).catch(() => {})
   }
   subscribe = (l) => {

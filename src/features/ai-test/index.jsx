@@ -10,6 +10,8 @@ import { toast } from '../../ui/toast'
 import { Label, plural, setUpKey, Stopped, titleOf, totalOf, Used, using, Waiting } from './kit'
 import { Make } from './make'
 import { HandIn, Marking } from './marking'
+import { Reading } from './photos'
+import { Check } from './check'
 import { Results } from './results'
 import { Run } from './run'
 import { gotIn } from '../../ai/mark-test'
@@ -19,7 +21,7 @@ import './ai-test.css'
 const desk = { at: null }
 
 export default function AITests({ onExit }) {
-  const { status, tests } = useShelf(),
+  const { status, tests, unsaved } = useShelf(),
     [at, setAt] = useState(desk.at)
   const open = (to) => {
     if (desk.at && desk.at !== 'new') letGo(desk.at)
@@ -32,7 +34,10 @@ export default function AITests({ onExit }) {
   useBack(!!at, () => open(null))
   const doc = tests.find((d) => d.id === at),
     // Closing now would lose answers, so the browser asks first.
-    risky = ['off', 'error'].includes(status) && tests.some((d) => ['running', 'hand-in', 'marking'].includes(d.stage))
+    risky =
+      unsaved > 0 ||
+      (['off', 'error'].includes(status) &&
+        tests.some((d) => ['running', 'hand-in', 'photos', 'check', 'marking'].includes(d.stage)))
   useEffect(() => {
     if (!risky) return
     const ask = (e) => e.preventDefault()
@@ -46,7 +51,7 @@ export default function AITests({ onExit }) {
           <Icon name="left" size={18} /> {at ? 'All AI tests' : 'Practice'}
         </button>
       </div>
-      <Trouble status={status} />
+      <Trouble status={status} unsaved={unsaved} />
       {status === 'loading' ? (
         <p className="empty">Loading</p>
       ) : at === 'new' ? (
@@ -64,7 +69,7 @@ export default function AITests({ onExit }) {
   )
 }
 
-function Trouble({ status }) {
+function Trouble({ status, unsaved }) {
   if (status === 'off')
     return (
       <p className="notice bad" role="alert">
@@ -77,6 +82,13 @@ function Trouble({ status }) {
         <b>The last change could not be saved.</b> Your device may be full. Submit your test before you close this page.
       </p>
     )
+  if (unsaved > 0)
+    return (
+      <p className="notice bad" role="alert">
+        <b>{plural(unsaved, 'photo')} could not be saved on this device.</b> Submit your answers and get your marks
+        before you close this page, or the photos are lost.
+      </p>
+    )
   return null
 }
 
@@ -85,6 +97,9 @@ const STATE = {
   ready: (d) => `Ready, ${plural(d.questions.length, 'question')}`,
   running: (d) => `Started, on question ${d.on ?? 1} of ${d.questions.length}`,
   'hand-in': () => 'Waiting to be marked',
+  photos: (d) =>
+    `Reading photos, ${d.pages.filter((p) => p.state === 'done').length} of ${plural(d.pages.length, 'page')}`,
+  check: () => 'Waiting for you to check what was read',
   marking: () => 'Marking is not finished',
   done: (d) => `${d.questions.reduce((a, q) => a + gotIn(d.marks[q.n]), 0)} of ${totalOf(d)} marks`,
 }
@@ -125,7 +140,16 @@ function List({ tests, onOpen }) {
   )
 }
 
-const VIEW = { making: Making, ready: Ready, running: Run, 'hand-in': HandIn, marking: Marking, done: Results }
+const VIEW = {
+  making: Making,
+  ready: Ready,
+  running: Run,
+  'hand-in': HandIn,
+  photos: Reading,
+  check: Check,
+  marking: Marking,
+  done: Results,
+}
 function Open({ doc }) {
   const [mine, setMine] = useState(null)
   useEffect(() => {

@@ -248,7 +248,11 @@ test('a drawing is judged with its photo and called rough, and gets nothing with
   // It goes alone with its own pages. The other answer goes without any.
   expect(sees.calls.map((c) => c.images.map((x) => x.data))).toEqual([['jpeg-p1', 'jpeg-p2'], []])
   const lost = await run(d, sees)
-  expect(lost.doc.marks[1].points[0]).toMatchObject({ got: 0, rough: true })
+  expect(lost.doc.marks[1].points[0]).toMatchObject({
+    got: 0,
+    rough: true,
+    reason: expect.stringContaining('saw no drawing'),
+  })
 })
 test('the student has the last word, and a share becomes shaky, okay or sure', () => {
   expect(gotIn({ points: [{ got: 1, yours: 0 }, { got: 0, yours: 1.5 }, { got: 2 }] })).toBe(3.5)

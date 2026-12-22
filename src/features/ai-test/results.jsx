@@ -163,7 +163,11 @@ function Marked({ doc, q, m }) {
             {a?.text?.trim() ? (
               <p className="said">{a.text}</p>
             ) : (
-              <p>{a?.drawn?.length ? 'A drawing, in your photo.' : 'You did not answer this.'}</p>
+              <p>
+                {a?.drawn?.length
+                  ? 'A drawing, which was in your photo. Photos are deleted after marking.'
+                  : 'You did not answer this.'}
+              </p>
             )}
           </div>
           {m.talks && (

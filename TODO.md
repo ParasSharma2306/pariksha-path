@@ -40,6 +40,15 @@ We could not see these pages without an account, so the tutorials describe them 
 - [ ] All four: how the copy button next to a new key looks, and the title of each window. The practice screens say “Copy”, which only OpenAI's help page confirms, and draw no window titles.
 - [ ] OpenAI: a card must belong to an adult, and a student must use their own key. Decide what a student under 18 should do if a parent pays, and say it in `openai.js`.
 
+## AI tests
+
+The automatic tests use a stand-in for the models. No real key was used, so these need a person with keys.
+
+- [ ] Make, answer and mark one test with each provider. Google's JSON setting is `responseFormat`, as its guide shows, but we could not check a real reply.
+- [ ] Mark 10 handwritten answers, and compare the marks with a teacher's.
+- [ ] OpenAI's image guide does not list `gpt-6-luna` yet, so the cost shown for photos uses the number for the model before it (`guess` in `abilities.js`).
+- [ ] Our data has chapter names, not their contents, so a question can fall outside the CBSE syllabus. Decide if chapters need a list of topics.
+
 ## Not verified with an official source
 
 - [ ] `9-087` Social Science: CBSE says the course structure "will be provided shortly", so unit marks are empty.

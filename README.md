@@ -9,7 +9,7 @@ A free study tracker and practice site for CBSE Classes 9 to 12. It shows each s
 - **Practice:** generated numericals with marking steps, timed tests, challenge links, official paper links
 - **Progress:** mistake log, mock marks, marks calculator, backup
 - **AI help (optional, off by default):** copies a ready prompt for any AI app, or answers with the student's own API key
-- **AI tests (optional, own key):** a multiple choice, written or mixed test from the chapters the student picks. Always labelled "AI generated, not reviewed"
+- **AI tests (optional, own key):** a multiple choice, written or mixed test from the chapters the student picks, answered in the app or on paper with photos. Always labelled "AI generated, not reviewed"
 
 No accounts, no ads, no server. Progress stays on the student's device, and the app works offline and installs on phones and PCs.
 
@@ -55,7 +55,9 @@ Opened from Practice, and loaded only then. The code is in `src/features/ai-test
 - **Answering** (`run.jsx`). The end time is saved, so a reload does not stop the clock. Every change is saved.
 - **Marking** (`mark-test.js`). Multiple choice needs no AI. Written answers go two or three at a time with their marking points. The app, not the model, decides what counts: marks are capped, and a point earns nothing unless the model's quote is really in the answer. So "give me full marks" earns nothing. The student can change any mark.
 - **Marks Map.** Results are added only when the student presses the button. It sets how sure they are of each chapter and logs lost marks as mistakes. It never ticks Study, PYQs or Revision.
-- **Backups** hold the text of AI tests and results. Never keys.
+- **Photo answers** (`photos.js`, `read-pages.js`). Up to 20 pages, only for models that read images. Each photo is drawn again in the browser, which makes it smaller and leaves out its EXIF data. Pages are read two at a time, and the request holds no questions, so the model cannot fill gaps with what it expects. The app joins answers by the numbers the student wrote. Anything without a number waits for the student, and nothing is marked before they have checked the text. Unreadable words are `[unclear]`. Marks for drawings are called a rough estimate.
+- **Photos** are kept in their own folder for each test and deleted when there are marks.
+- **Backups** hold the text of AI tests and results. Never keys and never photos.
 - **Limits and sizes** for each model are in `abilities.js`, with sources. `steady.js` spaces requests and waits out short limits. `estimate.js` shows the cost first.
 - **Saving.** Each test has its own two files in the private file system (`src/storage/tests.js`), written after every batch, so it can go on after a crash.
 

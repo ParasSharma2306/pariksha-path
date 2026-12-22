@@ -1,3 +1,4 @@
+import { abilities } from '../../ai/abilities'
 import { start, stop, useJob } from '../../ai/jobs'
 import { toMark } from '../../ai/estimate'
 import { useAI } from '../../ai/keys'
@@ -5,19 +6,22 @@ import { giveUp, needsAI } from '../../ai/mark-test'
 import { shelf } from '../../storage/tests'
 import { Trip } from '../../ui/kit'
 import { Cost, plural, setUpKey, Stopped, Used, using, Waiting } from './kit'
+import { Photos } from './photos'
 
 const written = (doc) => doc.questions.filter((q) => q.points)
 const has = (a) => !!a?.text?.trim() || !!a?.drawn?.length
-export const startMarking = (doc, p) => {
-  shelf.change(doc.id, (d) => ({ ...d, stage: 'marking' }))
+export const startMarking = (doc, p, before = (d) => d) => {
+  shelf.change(doc.id, (d) => ({ ...before(d), stage: 'marking' }))
   void start(doc.id, 'mark', p.id)
 }
 
 /** After answering, and before anything is sent. */
-export function HandIn({ doc, children }) {
+export function HandIn({ doc }) {
   const p = using(useAI()),
     all = written(doc),
-    here = all.filter((q) => has(doc.answers[q.n])).length
+    here = all.filter((q) => has(doc.answers[q.n])).length,
+    photos = p && abilities(p).images,
+    n = doc.pages.length
   return (
     <section className="card stack">
       {doc.late && (
@@ -28,18 +32,47 @@ export function HandIn({ doc, children }) {
       <p>
         <b>Your answers are saved.</b> {here} of {plural(all.length, 'written answer')} typed.
       </p>
-      {children}
-      {needsAI(doc) ? (
-        <GetMarks doc={doc} p={p} />
-      ) : (
-        <div className="row">
-          <button onClick={() => shelf.change(doc.id, giveUp)}>Finish with no written answers</button>
-        </div>
+      {photos && <Photos doc={doc} p={p} />}
+      {p && !photos && (
+        <p>
+          <small>
+            {p.name} reads only text. To send photos of written answers, choose another provider.
+            {n > 0 && ` ${plural(n, 'photo')} ${n === 1 ? 'is' : 'are'} kept here until then.`}
+          </small>{' '}
+          <button className="ghost" onClick={setUpKey}>
+            Change
+          </button>
+          {n > 0 && (
+            <button
+              className="ghost"
+              onClick={() => {
+                shelf.change(doc.id, (d) => ({ ...d, pages: [] }))
+                void shelf.dropPhotos(doc.id)
+              }}
+            >
+              Delete the photos
+            </button>
+          )}
+        </p>
       )}
+      {!n &&
+        (needsAI(doc) ? (
+          <>
+            {photos && <h3>No photos?</h3>}
+            <GetMarks doc={doc} p={p} est={p && toMark(p, doc.questions, doc.answers)} />
+          </>
+        ) : (
+          <>
+            {!p && <GetMarks doc={doc} p={p} />}
+            <div className="row">
+              <button onClick={() => shelf.change(doc.id, giveUp)}>Finish with no written answers</button>
+            </div>
+          </>
+        ))}
     </section>
   )
 }
-export function GetMarks({ doc, p, disabled, children }) {
+export function GetMarks({ doc, p, est, disabled, before, children }) {
   if (!p)
     return (
       <div className="notice">
@@ -51,14 +84,14 @@ export function GetMarks({ doc, p, disabled, children }) {
     )
   return (
     <>
-      <Cost p={p} est={toMark(p, doc.questions, doc.answers)}>
+      <Cost p={p} est={est}>
         <small>
           Only the written questions, their marking points and your answers are sent. Multiple choice is marked on this
           device.
         </small>
       </Cost>
       <div className="row">
-        <button className="main" disabled={disabled} onClick={() => startMarking(doc, p)}>
+        <button className="main" disabled={disabled} onClick={() => startMarking(doc, p, before)}>
           Mark my answers
         </button>
         {children}
