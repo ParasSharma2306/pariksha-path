@@ -3,14 +3,13 @@ import { addDays, daysBetween, isDate, timeRange, weekOf } from '../../src/engin
 import { bestOf, theoryNeeded } from '../../src/engine/marks'
 import { carryOver, generatePlan, streak, weekStats } from '../../src/engine/planner'
 import { answerReview, interval } from '../../src/engine/revision'
-import { reason, suggestions, taskScore, topThree, type ScoreInput } from '../../src/engine/score'
+import { reason, suggestions, taskScore, topThree } from '../../src/engine/score'
 import { buildSubject, mastery, subjectProgress } from '../../src/engine/subject'
 import { treemap } from '../../src/engine/treemap'
 import { emptyState } from '../../src/storage/migrate'
-import type { Pack, Task } from '../../src/engine/types'
-import { buildPack } from '../../scripts/vite-packs.ts'
+import { buildPack } from '../../scripts/vite-packs.js'
 
-const load = (id: string) => buildPack(`${id}.json`, true) as Pack
+const load = (id) => buildPack(`${id}.json`, true)
 const day = '2027-01-10'
 
 test('dates', () => {
@@ -22,8 +21,8 @@ test('dates', () => {
 })
 
 describe('task score', () => {
-  const base: ScoreInput = { marks: 10, sharedBy: 1, mastery: 0.5, daysSinceRevision: 5, mistakes: 0, daysToExam: 40 }
-  const more = (x: Partial<ScoreInput>) => taskScore({ ...base, ...x })
+  const base = { marks: 10, sharedBy: 1, mastery: 0.5, daysSinceRevision: 5, mistakes: 0, daysToExam: 40 }
+  const more = (x) => taskScore({ ...base, ...x })
   test('rises with marks, low mastery, time, mistakes and a nearer exam', () => {
     expect(more({ marks: 20 })).toBeGreaterThan(taskScore(base))
     expect(more({ mastery: 0.1 })).toBeGreaterThan(taskScore(base))
@@ -33,12 +32,17 @@ describe('task score', () => {
   })
   test('is zero after the exam', () => expect(more({ daysToExam: -1 })).toBe(0))
   test('explains itself, and never presents shared marks as one chapter’s', () => {
-    expect(reason({ ...base, mistakes: 2 })).toBe('Worth 10 marks, last touched 5 days ago, 2 logged mistakes, exam in 40 days.')
-    expect(reason({ ...base, marks: 23, sharedBy: 4, mastery: 0 })).toBe('Part of a 23-mark group, not started yet, exam in 40 days.')
+    expect(reason({ ...base, mistakes: 2 })).toBe(
+      'Worth 10 marks, last touched 5 days ago, 2 logged mistakes, exam in 40 days.',
+    )
+    expect(reason({ ...base, marks: 23, sharedBy: 4, mastery: 0 })).toBe(
+      'Part of a 23-mark group, not started yet, exam in 40 days.',
+    )
     expect(reason({ ...base, marks: null })).toContain('Marks not published')
   })
   test('suggests three tasks from different subjects, skipping chapters not in the exam', () => {
-    const s = emptyState(), subs = ['10-041', '10-086', '10-087', '10-184'].map((id) => buildSubject(id, load(id), s))
+    const s = emptyState(),
+      subs = ['10-041', '10-086', '10-087', '10-184'].map((id) => buildSubject(id, load(id), s))
     const all = suggestions(subs, s, () => 40, day)
     expect(all.some((x) => x.name === 'Evolution')).toBe(false)
     expect(new Set(topThree(all).map((x) => x.subject.id)).size).toBe(3)
@@ -48,23 +52,32 @@ describe('task score', () => {
 describe('subjects', () => {
   test('edits sit on top of the pack', () => {
     const s = emptyState()
-    s.edits['10-041'] = { names: { 'u-algebra': 'My algebra' }, removed: ['10-041.polynomials'], units: [{ id: 'x', name: 'Extra' }], chapters: [{ id: 'c', name: 'Added', unitId: 'x' }] }
+    s.edits['10-041'] = {
+      names: { 'u-algebra': 'My algebra' },
+      removed: ['10-041.polynomials'],
+      units: [{ id: 'x', name: 'Extra' }],
+      chapters: [{ id: 'c', name: 'Added', unitId: 'x' }],
+    }
     const v = buildSubject('10-041', load('10-041'), s)
     expect(v.units.find((u) => u.id === 'u-algebra')?.name).toBe('My algebra')
     expect(v.chapters.some((c) => c.id === '10-041.polynomials')).toBe(false)
     expect(v.chapters.some((c) => c.id === 'c')).toBe(true)
   })
   test('progress is weighted by published marks', () => {
-    const s = emptyState(), full = { study: day, pyq: day, rev: day, conf: 3 as const }
+    const s = emptyState(),
+      full = { study: day, pyq: day, rev: day, conf: 3 }
     s.chapters['10-041.real-numbers'] = full
     expect(mastery(full)).toBeCloseTo(1)
+    expect(mastery({ ...full, conf: undefined })).toBeCloseTo(1)
+    expect(mastery({ ...full, conf: 1 })).toBeLessThan(mastery({ ...full, conf: 2 }))
     expect(subjectProgress(buildSubject('10-041', load('10-041'), s), s)).toBeCloseTo(6 / 80)
   })
 })
 
 describe('revision', () => {
   const item = { id: 'a', subjectId: 's', chapterId: 'c', label: 'x', stage: 0, due: day, missedOn: day }
-  test('uses 1, 3, 7 and 21 days when the exam is far', () => expect([0, 1, 2, 3].map((n) => interval(n, 200))).toEqual([1, 3, 7, 21]))
+  test('uses 1, 3, 7 and 21 days when the exam is far', () =>
+    expect([0, 1, 2, 3].map((n) => interval(n, 200))).toEqual([1, 3, 7, 21]))
   test('gaps shorten near the exam and never pass it', () => {
     expect(interval(3, 30)).toBeLessThan(21)
     for (let d = 2; d < 80; d++) for (let n = 0; n < 4; n++) expect(interval(n, d)).toBeLessThan(d)
@@ -77,27 +90,57 @@ describe('revision', () => {
 })
 
 describe('planner', () => {
-  const task = (x: Partial<Task>): Task => ({ id: 't', date: day, title: 'T', minutes: 30, done: false, ...x })
+  const task = (x) => ({ id: 't', date: day, title: 'T', minutes: 30, done: false, ...x })
   test('carry over moves only unfinished past tasks, once', () => {
-    const once = carryOver([task({ id: 'a', date: '2027-01-08' }), task({ id: 'b', date: '2027-01-08', done: true }), task({ id: 'c', date: '2027-01-12' })], day)
+    const once = carryOver(
+      [
+        task({ id: 'a', date: '2027-01-08' }),
+        task({ id: 'b', date: '2027-01-08', done: true }),
+        task({ id: 'c', date: '2027-01-12' }),
+      ],
+      day,
+    )
     expect(once.map((t) => t.date)).toEqual([day, '2027-01-08', '2027-01-12'])
-    expect(once[0]!.carriedFrom).toBe('2027-01-08')
+    expect(once[0].carriedFrom).toBe('2027-01-08')
     expect(carryOver(once, day)).toEqual(once)
   })
-  const s = emptyState(), subs = ['10-041', '10-086'].map((id) => buildSubject(id, load(id), s)), ideas = suggestions(subs, s, () => 40, day)
-  const plan = (averages: Record<string, number | null>) => generatePlan({ days: weekOf(day), dailyMinutes: 120, existing: [task({ minutes: 60 })], ideas, averages, examDates: {} })
+  const s = emptyState(),
+    subs = ['10-041', '10-086'].map((id) => buildSubject(id, load(id), s)),
+    ideas = suggestions(subs, s, () => 40, day)
+  const plan = (averages) =>
+    generatePlan({
+      days: weekOf(day),
+      dailyMinutes: 120,
+      existing: [task({ minutes: 60 })],
+      ideas,
+      averages,
+      examDates: {},
+    })
   test('fills each day to the target and counts time already planned', () => {
     const p = plan({})
-    for (const d of weekOf(day)) expect(p.filter((t) => t.date === d).reduce((a, t) => a + t.minutes, 0)).toBeLessThanOrEqual(d === day ? 60 : 120)
+    for (const d of weekOf(day))
+      expect(p.filter((t) => t.date === d).reduce((a, t) => a + t.minutes, 0)).toBeLessThanOrEqual(d === day ? 60 : 120)
     expect(new Set(p.map((t) => t.chapterId)).size).toBe(p.length)
   })
   test('a weak subject gets more time', () => {
-    const time = (p: Task[]) => p.filter((t) => t.subjectId === '10-086').reduce((a, t) => a + t.minutes, 0)
+    const time = (p) => p.filter((t) => t.subjectId === '10-086').reduce((a, t) => a + t.minutes, 0)
     expect(time(plan({ '10-041': 0.95, '10-086': 0.2 }))).toBeGreaterThan(time(plan({ '10-041': 0.2, '10-086': 0.95 })))
   })
   test('week stats', () => {
-    const w = weekStats([task({ done: true }), task({ id: 'u' })], [{ id: 'f', date: day, minutes: 25, subjectId: 'm' }], day)
-    expect(w).toMatchObject({ assigned: 2, completed: 1, remaining: 1, estimated: 60, focus: 25, best: 'm', activeDays: 1 })
+    const w = weekStats(
+      [task({ done: true }), task({ id: 'u' })],
+      [{ id: 'f', date: day, minutes: 25, subjectId: 'm' }],
+      day,
+    )
+    expect(w).toMatchObject({
+      assigned: 2,
+      completed: 1,
+      remaining: 1,
+      estimated: 60,
+      focus: 25,
+      best: 'm',
+      activeDays: 1,
+    })
   })
   test('streak survives until the day is over', () => {
     expect(streak({ '2027-01-08': 1, '2027-01-09': 2 }, day)).toBe(2)
@@ -106,7 +149,7 @@ describe('planner', () => {
 })
 
 describe('marks', () => {
-  const row = (id: string, theory: number | null) => ({ id, theory, internal: 20, theoryMax: 80, internalMax: 20 })
+  const row = (id, theory) => ({ id, theory, internal: 20, theoryMax: 80, internalMax: 20 })
   test('best of five drops the lowest, but keeps the required subject', () => {
     const rows = [row('a', 80), row('b', 70), row('c', 60), row('d', 50), row('e', 40), row('f', 10)]
     expect(bestOf(rows, 5, null).ids).not.toContain('f')
@@ -122,7 +165,15 @@ describe('marks', () => {
 
 test('treemap areas match the marks exactly and stay inside the box', () => {
   for (const id of ['10-041', '12-042', '12-028', '11-029']) {
-    const v = load(id).weightGroups.map((x) => x.marks!).sort((a, b) => b - a), total = v.reduce((a, b) => a + b), r = treemap(v, 100, 130)
-    r.forEach((b, i) => { expect(b.w * b.h).toBeCloseTo((v[i]! / total) * 13000, 4); expect(b.x + b.w).toBeLessThan(100.001); expect(b.y + b.h).toBeLessThan(130.001) })
+    const v = load(id)
+        .weightGroups.map((x) => x.marks)
+        .sort((a, b) => b - a),
+      total = v.reduce((a, b) => a + b),
+      r = treemap(v, 100, 130)
+    r.forEach((b, i) => {
+      expect(b.w * b.h).toBeCloseTo((v[i] / total) * 13000, 4)
+      expect(b.x + b.w).toBeLessThan(100.001)
+      expect(b.y + b.h).toBeLessThan(130.001)
+    })
   }
 })

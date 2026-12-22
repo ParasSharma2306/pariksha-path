@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
-import { packsPlugin } from './scripts/vite-packs.ts'
+import { packsPlugin } from './scripts/vite-packs.js'
 
 const showUnreviewed = process.env.SHOW_UNREVIEWED === '1'
 
@@ -22,7 +22,19 @@ export default defineConfig({
         short_name: 'Pariksha Path',
         description: 'A free, unofficial study tracker for CBSE Classes 9 to 12.',
         lang: 'en-IN',
+        id: '/',
         start_url: '/',
+        orientation: 'any',
+        categories: ['education', 'productivity'],
+        shortcuts: [
+          { name: 'Today', url: '/today' },
+          { name: 'Marks Map', url: '/syllabus' },
+          { name: 'Practice', url: '/practice' },
+        ],
+        screenshots: [
+          { src: '/screen-phone.png', sizes: '720x1480', type: 'image/png', form_factor: 'narrow' },
+          { src: '/screen-wide.png', sizes: '1440x900', type: 'image/png', form_factor: 'wide' },
+        ],
         display: 'standalone',
         background_color: '#f3f6f1',
         theme_color: '#1c5b4c',
@@ -36,6 +48,7 @@ export default defineConfig({
         // Packs are cached by the app itself, only for the subjects a student picks.
         // No runtimeCaching: requests to other origins, such as the analytics script, are never touched.
         globPatterns: ['**/*.{js,css,html,svg,png}'],
+        globIgnores: ['screen-*.png'],
         navigateFallback: '/index.html',
         cleanupOutdatedCaches: true,
         clientsClaim: true,
@@ -43,5 +56,5 @@ export default defineConfig({
       },
     }),
   ],
-  test: { include: ['tests/unit/**/*.test.ts'], environment: 'node' },
+  test: { include: ['tests/unit/**/*.test.js'], environment: 'node' },
 })

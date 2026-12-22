@@ -1,0 +1,43 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "env": {
+    "browser": true,
+    "node": true,
+    "es2024": true,
+    "worker": true
+  },
+  "globals": {
+    "__SHOW_UNREVIEWED__": "readonly"
+  },
+  "rules": {
+    "no-undef": "error",
+    "no-unused-vars": [
+      "error",
+      {
+        "varsIgnorePattern": "^_",
+        "argsIgnorePattern": "^_"
+      }
+    ],
+    "react/rules-of-hooks": "error",
+    "react/jsx-no-undef": "error",
+    "import/named": "error",
+    "import/default": "error"
+  },
+  "ignorePatterns": [
+    "dist*"
+  ],
+  "overrides": [
+    {
+      "files": [
+        "tests/**"
+      ],
+      "rules": {
+        "react/rules-of-hooks": "off",
+        "import/named": "off"
+      }
+    }
+  ]
+}

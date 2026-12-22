@@ -7,15 +7,16 @@
   "author": "PARAS SHARMA",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "build:preview": "tsc --noEmit && SHOW_UNREVIEWED=1 vite build --outDir dist-preview",
+    "build": "vite build",
+    "build:preview": "SHOW_UNREVIEWED=1 vite build --outDir dist-preview",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit",
     "validate": "node scripts/validate-packs.mjs",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "check:dist": "node scripts/check-dist.mjs",
-    "check": "npm run validate && npm run typecheck && npm test"
+    "check": "npm run lint && npm run validate && npm test",
+    "lint": "oxlint src tests scripts vite.config.js playwright.config.js",
+    "format": "prettier --write src tests scripts vite.config.js"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -24,12 +25,10 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
-    "@types/node": "^26.6.12",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
     "ajv": "^8.20.0",
-    "typescript": "^7.1.2",
+    "oxlint": "^1.99.0",
+    "prettier": "^3.10.3",
     "vite": "^8.4.5",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2"
