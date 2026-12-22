@@ -4,7 +4,7 @@ A free study tracker and practice site for CBSE Classes 9 to 12. It shows each s
 
 **Unofficial. Not affiliated with CBSE or NCERT.**
 
-- **Today:** exam countdown, three suggested tasks with reasons, focus timer and week planner
+- **Today:** exam countdown, three suggested tasks with reasons, focus timer with a full-screen drive, and week planner
 - **Syllabus:** a Marks Map sized by real exam marks, chapter ticks, cards, project and practical checklists
 - **Practice:** generated numericals with marking steps, timed tests, challenge links, official paper links
 - **Progress:** mistake log, mock marks, marks calculator, backup
@@ -28,7 +28,7 @@ SHOW_UNREVIEWED=1 npm run dev    # also shows questions and cards waiting for re
 
 ## How it fits together
 
-- React and Vite, in plain JavaScript. The road on Today is drawn in SVG, then upgraded to 3D with Three.js and GSAP, which load after the page is usable. Reduced motion, low-power mode and data saver keep the drawing.
+- React and Vite, in plain JavaScript. The road on Today, on the first screen and in the full-screen focus drive is drawn in SVG, then upgraded to 3D with Three.js and GSAP, which load after the page is usable. Reduced motion, low-power mode and data saver keep the drawing. All other movement is CSS in `src/motion.css`.
 - `packs/` holds syllabus data and `exams/` the date sheet, each with its CBSE source and the date it was checked.
 - `src/engine/` is pure, tested logic. `src/generators/` makes questions. `src/storage/` saves to the browser's private file system using two alternating files, so a crash cannot lose the last save.
 

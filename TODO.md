@@ -54,6 +54,7 @@ Phase shows when each was planned. Ticked means built and tested.
 
 ### Everywhere
 - [x] (1) Command palette, theme studio, low-power mode, saved indicator, offline, installable
+- [ ] (1) Try the 3D road and full-screen drive on real, cheaper Android phones: smoothness and battery
 - [ ] (3) Class 9 and 11 refresh for the next session, April 2027
 
 ## Sharing
