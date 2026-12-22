@@ -118,7 +118,7 @@ function Mistakes() {
                     <li key={l.id}>
                       <span>{l.label}</span>
                       <span>
-                        {l.lost} {l.lost === 1 ? 'mark' : 'marks'}, {l.n} times
+                        {l.lost} {l.lost === 1 ? 'mark' : 'marks'}, {l.n} {l.n === 1 ? 'time' : 'times'}
                       </span>
                       <Bar value={l.lost / top} label={l.label} />
                     </li>

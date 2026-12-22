@@ -95,6 +95,9 @@ test('nothing is chosen for you, and under 18 only allowed providers are shown',
     .getByRole('button', { name: /^Google/ })
     .click()
   await expect(box(page)).toContainText('Google may use what you send to improve its products')
+  // Axe skips what is scrolled out of view, so look at the chosen company while it is on the screen.
+  await box(page).locator('.providers [aria-pressed="true"]').scrollIntoViewIfNeeded()
+  await clean(page, 'AI setup, company chosen')
   // A key cannot be saved before the box is ticked.
   await box(page)
     .getByLabel(/^Google API key/)
