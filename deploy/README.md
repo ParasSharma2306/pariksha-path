@@ -72,3 +72,5 @@ curl -sI https://pariksha-path.parassharma.com/assets/nope.js | head -1    # 404
 - `deploy/deploy.sh rollback` returns to the previous release. Running it again goes forward.
 - The previous release's hashed files stay available for pages that were open during a deploy.
 - The last 5 releases are kept. Change that with `DEPLOY_KEEP`.
+
+Nothing deploys by itself. There is no CI, so `deploy/deploy.sh` runs all the checks on your computer and stops if any fail.

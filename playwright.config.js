@@ -7,8 +7,6 @@ export default defineConfig({
   fullyParallel: true,
   workers: 4,
   timeout: 30_000,
-  forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 1 : 0,
   reporter: 'list',
   use: { browserName: 'chromium', trace: 'retain-on-failure' },
   projects: [
