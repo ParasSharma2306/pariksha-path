@@ -43,7 +43,9 @@ npm run test:e2e
 
 RELEASE="$(date -u +%Y%m%d-%H%M%S)-$(git rev-parse --short HEAD 2>/dev/null || echo local)"
 ssh "$TARGET" "mkdir -p '$DEPLOY_PATH/releases/$RELEASE'"
-rsync -az --delete --chmod=D755,F644 dist/ "$TARGET:$DEPLOY_PATH/releases/$RELEASE/"
+# Readable by nginx. Set here because the rsync that comes with macOS has no --chmod.
+chmod -R u=rwX,go=rX dist
+rsync -az --delete dist/ "$TARGET:$DEPLOY_PATH/releases/$RELEASE/"
 ssh "$TARGET" sh -s -- "$DEPLOY_PATH" "$RELEASE" <<<"$SWITCH"
 
 # Remove old releases, but never the current or previous one.
