@@ -1,0 +1,40 @@
+// Checks a finished build before it may be deployed. Usage: node scripts/check-dist.mjs [dir]
+import fs from 'node:fs'
+import path from 'node:path'
+import zlib from 'node:zlib'
+
+const dir = process.argv[2] ?? 'dist'
+const TAG =
+  '<script defer src="https://umami.parassharma.in/script.js" data-website-id="2318b9ac-d23c-4b38-bc15-fcf47b4745c4"></script>'
+const LIMIT = 150 * 1024
+const files = fs.readdirSync(dir, { recursive: true }).map(String)
+const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8')
+const problems = []
+
+const pages = files.filter((f) => f.endsWith('.html'))
+if (!pages.length) problems.push('No HTML pages found')
+for (const f of pages)
+  if (!read(f).split('</head>')[0].includes(TAG)) problems.push(`${f}: analytics tag missing from head`)
+
+const sw = read('sw.js')
+if (sw.includes('umami')) problems.push('Service worker mentions the analytics host')
+
+for (const f of files.filter((f) => /assets\/pack-.*\.json$/.test(f))) {
+  const p = JSON.parse(read(f))
+  for (const x of [...p.cards, ...p.questions])
+    if (x.reviewers.length < 2) problems.push(`${f}: ${x.id} is not reviewed`)
+}
+const code = files.filter((f) => f.endsWith('.js'))
+if (code.some((f) => read(f).includes('Preview build. These questions may be unreviewed')))
+  problems.push('This is a preview build with unreviewed questions. Run "npm run build" instead.')
+
+// First load: the page, plus every script and style it names directly.
+const html = read('index.html')
+const first = ['index.html', ...[...html.matchAll(/(?:src|href)="\/(assets\/[^"]+\.(?:js|css))"/g)].map((m) => m[1])]
+const size = first.reduce((a, f) => a + zlib.gzipSync(fs.readFileSync(path.join(dir, f))).length, 0)
+console.log(`First load: ${(size / 1024).toFixed(1)} KB gzipped (limit ${LIMIT / 1024} KB)`)
+if (size > LIMIT) problems.push('First load is over the limit')
+
+for (const p of problems) console.error(`✗ ${p}`)
+if (problems.length) process.exit(1)
+console.log(`${dir}: ${pages.length} page(s), all checks passed`)
