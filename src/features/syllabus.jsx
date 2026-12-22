@@ -4,9 +4,9 @@ import { useData } from '../app/data'
 import { setNav, useNav, useSeg } from '../app/nav'
 import { nice } from '../engine/dates'
 import { uid } from '../engine/planner'
-import { averageMastery, subjectProgress } from '../engine/subject'
+import { averageMastery } from '../engine/subject'
 import { store, update, useAppState } from '../storage/store'
-import { Bar, Dialog, Empty, Field, Icon, Seg } from '../ui/kit'
+import { Bar, Dialog, Empty, Field, Icon, Seg, SubjectSelect } from '../ui/kit'
 import { checksOf, setChecks } from './checks'
 import { MarksMap } from './marksmap'
 import { SubjectPicker } from './setup'
@@ -214,42 +214,43 @@ function Cards({ s }) {
     [f, setF] = useState({ chapterId: s.chapters[0]?.id ?? '', front: '', back: '' })
   const list = s.cards.filter((c) => !q || c.chapterId === q)
   return (
-    <section className="stack">
-      <Field label="Show cards from">
-        <select value={q} onChange={(e) => setQ(e.target.value)}>
-          <option value="">All chapters</option>
-          {s.chapters.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.name}
-            </option>
-          ))}
-        </select>
-      </Field>
-      {!list.length && (
-        <Empty>
-          Ready-made cards are not available yet. They appear once two people have checked them. You can add your own
-          below.
-        </Empty>
-      )}
-      <ul className="cards">
-        {list.map((c) => {
-          const mine = own.some((o) => o.id === c.id)
-          return (
-            <li key={c.id} className="card">
-              <details>
-                <summary>{c.front}</summary>
-                <p>{c.back}</p>
-                {!mine && c.reviewers.length < 2 && <small className="tag">Unreviewed</small>}
-                {mine && (
-                  <button onClick={() => update((x) => ({ ...x, cards: x.cards.filter((o) => o.id !== c.id) }))}>
-                    Delete card
-                  </button>
-                )}
-              </details>
-            </li>
-          )
-        })}
-      </ul>
+    <section className="stack split">
+      <div className="stack">
+        <Field label="Show cards from">
+          <select value={q} onChange={(e) => setQ(e.target.value)}>
+            <option value="">All chapters</option>
+            {s.chapters.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+        </Field>
+        {!list.length && (
+          <Empty>
+            Ready-made cards are not available yet. They appear once two people have checked them. You can add your own.
+          </Empty>
+        )}
+        <ul className="cards">
+          {list.map((c) => {
+            const mine = own.some((o) => o.id === c.id)
+            return (
+              <li key={c.id} className="box">
+                <details>
+                  <summary>{c.front}</summary>
+                  <p>{c.back}</p>
+                  {!mine && c.reviewers.length < 2 && <small className="tag">Unreviewed</small>}
+                  {mine && (
+                    <button onClick={() => update((x) => ({ ...x, cards: x.cards.filter((o) => o.id !== c.id) }))}>
+                      Delete card
+                    </button>
+                  )}
+                </details>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
       {s.chapters.length > 0 && (
         <form
           className="card stack"
@@ -291,48 +292,50 @@ function Checklists({ s }) {
     [kind, setKind] = useState('project')
   const set = (id, x) => setChecks(s, (l) => l.map((c) => (c.id === id ? { ...c, ...x } : c)))
   return (
-    <section className="stack">
-      {!list.length && <Empty>No checklist from CBSE is stored for this subject. Add your own items below.</Empty>}
-      {Object.keys(KINDS)
-        .filter((k) => list.some((c) => c.kind === k))
-        .map((k) => (
-          <div key={k} className="card">
-            <h3>{KINDS[k]}</h3>
-            <ul className="plain">
-              {list
-                .filter((c) => c.kind === k)
-                .map((c) => (
-                  <li key={c.id} className="check">
-                    <label className="tick">
-                      <input
-                        type="checkbox"
-                        checked={c.done}
-                        aria-label={`Done: ${c.text}`}
-                        onChange={() => set(c.id, { done: !c.done })}
-                      />
-                    </label>
-                    <div>
-                      <textarea
-                        className="grow"
-                        rows={Math.max(1, Math.ceil(c.text.length / 34))}
-                        aria-label="Checklist item"
-                        value={c.text}
-                        onChange={(e) => set(c.id, { text: e.target.value })}
-                      />
-                      <DueDate value={c.due} onChange={(due) => set(c.id, { due })} />
-                    </div>
-                    <button
-                      className="icon"
-                      aria-label={`Remove ${c.text}`}
-                      onClick={() => setChecks(s, (l) => l.filter((x) => x.id !== c.id))}
-                    >
-                      <Icon name="close" />
-                    </button>
-                  </li>
-                ))}
-            </ul>
-          </div>
-        ))}
+    <section className="stack split">
+      <div className="stack">
+        {!list.length && <Empty>No checklist from CBSE is stored for this subject. Add your own items here.</Empty>}
+        {Object.keys(KINDS)
+          .filter((k) => list.some((c) => c.kind === k))
+          .map((k) => (
+            <div key={k} className="card">
+              <h3>{KINDS[k]}</h3>
+              <ul className="plain">
+                {list
+                  .filter((c) => c.kind === k)
+                  .map((c) => (
+                    <li key={c.id} className="check">
+                      <label className="tick">
+                        <input
+                          type="checkbox"
+                          checked={c.done}
+                          aria-label={`Done: ${c.text}`}
+                          onChange={() => set(c.id, { done: !c.done })}
+                        />
+                      </label>
+                      <div>
+                        <textarea
+                          className="grow"
+                          rows={Math.max(1, Math.ceil(c.text.length / 34))}
+                          aria-label="Checklist item"
+                          value={c.text}
+                          onChange={(e) => set(c.id, { text: e.target.value })}
+                        />
+                        <DueDate value={c.due} onChange={(due) => set(c.id, { due })} />
+                      </div>
+                      <button
+                        className="icon"
+                        aria-label={`Remove ${c.text}`}
+                        onClick={() => setChecks(s, (l) => l.filter((x) => x.id !== c.id))}
+                      >
+                        <Icon name="close" />
+                      </button>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))}
+      </div>
       <form
         className="card stack"
         onSubmit={(e) => {
@@ -441,21 +444,15 @@ export function Syllabus() {
         )
       ) : (
         <>
-          <div className="picker" data-name={s.name}>
-            <div className="chips" role="group" aria-label="Subject">
-              {subjects.map((x) => (
-                <button key={x.id} aria-pressed={x.id === s.id} onClick={() => setNav({ subject: x.id })}>
-                  {x.name}
-                  <small>{Math.round(subjectProgress(x, state) * 100)}%</small>
-                </button>
-              ))}
-            </div>
-            <button className="soft manage" aria-label="Subjects" onClick={() => setManage(true)}>
+          <div className="picker">
+            <SubjectSelect subjects={subjects} value={s.id} onChange={(subject) => setNav({ subject })} />
+            <button className="manage" aria-label="Subjects" onClick={() => setManage(true)}>
               <Icon name="plus" size={18} />
               <span>Subjects</span>
             </button>
           </div>
           <Seg
+            views
             label="Syllabus views"
             value={seg}
             onChange={setSeg}
@@ -488,7 +485,7 @@ export function Syllabus() {
                     v = averageMastery(u.chapters, state),
                     open = !closed.includes(u.id)
                   return (
-                    <section key={u.id} className="card unit">
+                    <section key={u.id} className="box unit">
                       <div className="row between">
                         <button
                           className="unit-head"

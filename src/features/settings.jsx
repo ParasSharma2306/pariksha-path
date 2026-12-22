@@ -24,8 +24,8 @@ export default function Settings() {
               onClick={() => set({ theme: t.id, accent: null })}
               style={{ background: t.card, color: t.ink, borderColor: t.accent }}
             >
-              <i style={{ background: t.accent }} />
-              <i style={{ background: t.warm }} />
+              <i style={{ background: t.ground }} />
+              <i style={{ background: t.cap }} />
               {t.name}
             </button>
           ))}
@@ -40,12 +40,12 @@ export default function Settings() {
           <small>We adjust it a little if text would be hard to read.</small>
         </label>
         <Switch
-          label="Moving background"
+          label="Moving road"
           on={p.motion}
           set={(motion) => set({ motion })}
-          hint="Off when your device asks for less motion."
+          hint="The road on Today rolls towards you. Off when your device asks for less motion."
         />
-        <Switch label="Card effects on hover" on={p.hover} set={(hover) => set({ hover })} />
+        <Switch label="Highlight on hover" on={p.hover} set={(hover) => set({ hover })} />
         <Switch
           label="Low-power mode"
           on={p.lowPower}

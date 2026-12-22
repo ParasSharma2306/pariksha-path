@@ -9,7 +9,9 @@ import { answerReview } from '../engine/revision'
 import { suggestions, topThree } from '../engine/score'
 import { subjectProgress } from '../engine/subject'
 import { store, update, useAppState } from '../storage/store'
-import { Empty, Icon, Route, Seg, useWide } from '../ui/kit'
+import { Empty, Icon, Seg, useWide } from '../ui/kit'
+import { Milestone, Road } from '../ui/road'
+import { stonesShown } from '../ui/road-plan'
 import { downloadBackup } from './backup'
 import { checksOf } from './checks'
 import { Planner, TaskDialog, TaskRow, usePlan } from './planner'
@@ -110,8 +112,7 @@ export function Today() {
     .filter((x) => x.e && x.e.date >= day)
     .sort((a, b) => (a.e.date < b.e.date ? -1 : 1))
   const progress = subjects.length ? subjects.reduce((a, s) => a + subjectProgress(s, state), 0) / subjects.length : 0
-  const focus = state.sessions.filter((x) => x.date === day).reduce((a, x) => a + x.minutes, 0),
-    run = streak(state.activity, day)
+  const run = streak(state.activity, day)
   const tasks = state.tasks.filter((t) => t.date === day)
   const due = subjects
     .flatMap((s) =>
@@ -120,15 +121,14 @@ export function Today() {
         .map((c) => ({ ...c, s })),
     )
     .sort((a, b) => (a.due < b.due ? -1 : 1))[0]
-  const hour = new Date().getHours(),
-    wide = useWide()
+  const wide = useWide()
   useEffect(() => {
     if (nav.seg.today === 'focus') {
       document.getElementById('focus')?.scrollIntoView({ block: 'center' })
       setSeg('day')
     }
   }, [nav.seg.today])
-  const tabs = <Seg label="Today views" value={seg === 'focus' ? 'day' : seg} onChange={setSeg} options={VIEWS} />
+  const tabs = <Seg views label="Today views" value={seg === 'focus' ? 'day' : seg} onChange={setSeg} options={VIEWS} />
   if (seg === 'week')
     return (
       <>
@@ -143,77 +143,160 @@ export function Today() {
         <Timetable />
       </>
     )
-  const next = papers[0],
-    left = next && examDays(next.s.id)
+  const over = !papers.length && subjects.some((s) => exam(s.id)),
+    next = papers[0],
+    left = next && examDays(next.s.id),
+    short = (d) => nice(d, { day: 'numeric', month: 'short' })
+  const more = Math.max(0, papers.length - stonesShown(innerWidth))
+  const near = next
+    ? {
+        big: left ? String(left) : 'Now',
+        lead: left ? `${left === 1 ? 'day' : 'days'} to` : 'exam day for',
+        name: next.s.name,
+        note: `${short(next.e.date)}, ${timeRange(next.e.start, next.e.minutes).split(' to ')[0]}`,
+      }
+    : over
+      ? { big: '0', lead: 'papers left', name: 'All done', note: 'Well travelled' }
+      : { big: '?', lead: 'days to your', name: 'First exam', note: 'No date yet' }
+  const stops = papers.length
+    ? papers.map(({ s, e }) => {
+        const value = subjectProgress(s, state),
+          days = examDays(s.id),
+          pct = Math.round(value * 100)
+        return {
+          id: s.id,
+          name: s.name,
+          days,
+          value,
+          date: short(e.date),
+          note: wide ? `${short(e.date)}, ${pct}% covered` : short(e.date),
+          text: `${s.name}: ${inDays(days)}, ${nice(e.date)}, ${timeRange(e.start, e.minutes)}. ${pct}% of the syllabus covered.`,
+        }
+      })
+    : [
+        {
+          id: 'none',
+          value: progress,
+          text: over ? 'All your papers are over.' : 'No exam dates yet. Add your school’s dates under Exams.',
+        },
+      ]
+  const todo = (
+    <section className="card" aria-label="Today's tasks">
+      <div className="row between">
+        <h2>Today’s plan</h2>
+        <button className="soft" onClick={() => setEdit({})}>
+          <Icon name="plus" size={18} />
+          Add
+        </button>
+      </div>
+      {tasks.length ? (
+        <ul className="tasks">
+          {tasks.map((t) => (
+            <TaskRow key={t.id} task={t} onEdit={(x) => setEdit({ task: x })} />
+          ))}
+        </ul>
+      ) : (
+        <Empty>No tasks yet. Add one, or use “Plan my day”.</Empty>
+      )}
+    </section>
+  )
   return (
     <>
       {tabs}
       <div className="cols">
         <div className="col">
-          <section className="hero" aria-label="Your path">
-            <p className="hello">{hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'}</p>
-            {next ? (
-              <p className="count">
-                <b>{left}</b>
-                <span>
-                  {left === 1 ? 'day' : 'days'} to {next.s.name}
-                  <small>
-                    {nice(next.e.date)}, {timeRange(next.e.start, next.e.minutes)}
-                  </small>
-                </span>
-              </p>
+          <Road
+            stops={stops}
+            near={near}
+            rich={!state.prefs.lowPower}
+            moving={state.prefs.motion && !state.prefs.lowPower}
+            onToggle={
+              state.prefs.lowPower
+                ? undefined
+                : () => patch({ prefs: { ...store.state.prefs, motion: !store.state.prefs.motion } })
+            }
+          />
+          <p className="road-key">
+            <span>
+              <i className="swatch" aria-hidden="true" />
+              Syllabus covered, <b>{Math.round(progress * 100)}%</b> overall
+            </span>
+            {more > 0 ? (
+              <button className="ghost" onClick={() => setSeg('exams')}>
+                {more} more {more === 1 ? 'paper' : 'papers'}
+              </button>
             ) : (
-              <p className="count">
+              run > 0 && (
                 <span>
-                  No exam dates yet<small>Add your school’s dates under Exams.</small>
+                  <b>{run}</b> day streak
                 </span>
-              </p>
+              )
             )}
-            {papers.length > 0 && (
-              <Route
-                label="Papers ahead"
-                stops={papers.slice(0, wide ? 7 : 5).map(({ s, e }) => {
-                  const v = subjectProgress(s, state)
-                  return {
-                    id: s.id,
-                    name: s.name,
-                    value: v,
-                    note: `${nice(e.date, { day: 'numeric', month: 'short' })}${wide ? `, ${Math.round(v * 100)}% ready` : ''}`,
-                  }
-                })}
-              />
+          </p>
+          {ready && !papers.length && !over && subjects.length > 0 && (
+            <div className="row ask">
+              <p>Your school sets these dates.</p>
+              <button className="main" onClick={() => setSeg('exams')}>
+                Add exam dates
+              </button>
+            </div>
+          )}
+          <section className="block" aria-label="Suggested next">
+            <h2>Your next marks</h2>
+            {!ideas.length && ready && (
+              <Empty>Nothing to suggest. Add a subject in Syllabus, or enjoy the break.</Empty>
             )}
-            <dl className="stats">
-              <div>
-                <dt>Syllabus</dt>
-                <dd>{Math.round(progress * 100)}%</dd>
-              </div>
-              <div>
-                <dt>Focus</dt>
-                <dd>{mins(focus)}</dd>
-              </div>
-              <div>
-                <dt>Day streak</dt>
-                <dd>{run}</dd>
-              </div>
-              <div>
-                <dt>Papers left</dt>
-                <dd>{papers.length}</dd>
-              </div>
-            </dl>
+            <ol className="ideas">
+              {ideas.map((i) => {
+                const has = tasks.some((t) => t.chapterId === i.chapterId)
+                return (
+                  <li key={i.chapterId}>
+                    <Milestone n={i.marks} />
+                    <div>
+                      <button className="idea" onClick={() => go('syllabus', 'chapters', { subject: i.subject.id })}>
+                        {i.action} {i.name}
+                      </button>
+                      <p>
+                        {i.subject.name}. {i.why}
+                      </p>
+                    </div>
+                    <button
+                      className="line"
+                      disabled={has}
+                      aria-label={
+                        has ? `${i.name} is in today’s plan` : `Add ${i.name} to today’s plan, ${i.minutes} min`
+                      }
+                      onClick={() =>
+                        addTask({
+                          date: day,
+                          title: `${i.action} ${i.name}`,
+                          subjectId: i.subject.id,
+                          chapterId: i.chapterId,
+                          minutes: i.minutes,
+                        })
+                      }
+                    >
+                      {has ? 'Added' : 'Add'}
+                    </button>
+                  </li>
+                )
+              })}
+            </ol>
           </section>
           <div className="quick">
-            <button
-              className="main"
-              onClick={() => {
-                wakeSound()
-                startTimer(newTimer(25, 5))
-                go('today', 'focus')
-              }}
-            >
-              <Icon name="play" size={18} />
-              25 min focus
-            </button>
+            {!wide && (
+              <button
+                className="main"
+                onClick={() => {
+                  wakeSound()
+                  startTimer(newTimer(25, 5))
+                  go('today', 'focus')
+                }}
+              >
+                <Icon name="play" size={18} />
+                25 min focus
+              </button>
+            )}
             <button
               onClick={() => {
                 const n = plan([day])
@@ -225,71 +308,11 @@ export function Today() {
             <button onClick={() => go('practice')}>Practice test</button>
           </div>
           {msg && <p role="status">{msg}</p>}
-          <section className="block" aria-label="Suggested next">
-            <h2>Your next marks</h2>
-            {!ideas.length && ready && (
-              <Empty>Nothing to suggest. Add a subject in Syllabus, or enjoy the break.</Empty>
-            )}
-            <ol className="ideas">
-              {ideas.map((i) => {
-                const has = tasks.some((t) => t.chapterId === i.chapterId)
-                return (
-                  <li key={i.chapterId} className="card">
-                    <small>{i.subject.name}</small>
-                    <h3>
-                      {i.action} {i.name}
-                    </h3>
-                    <p>{i.why}</p>
-                    <div className="row">
-                      <button
-                        className="soft"
-                        disabled={has}
-                        onClick={() =>
-                          addTask({
-                            date: day,
-                            title: `${i.action} ${i.name}`,
-                            subjectId: i.subject.id,
-                            chapterId: i.chapterId,
-                            minutes: i.minutes,
-                          })
-                        }
-                      >
-                        {has ? 'In today’s plan' : `Add, ${i.minutes} min`}
-                      </button>
-                      <button
-                        className="ghost"
-                        aria-label={`Open ${i.name}`}
-                        onClick={() => go('syllabus', 'chapters', { subject: i.subject.id })}
-                      >
-                        Open
-                      </button>
-                    </div>
-                  </li>
-                )
-              })}
-            </ol>
-          </section>
-          <section className="card" aria-label="Today's tasks">
-            <div className="row between">
-              <h2>Today’s plan</h2>
-              <button className="soft" onClick={() => setEdit({})}>
-                <Icon name="plus" size={18} />
-                Add
-              </button>
-            </div>
-            {tasks.length ? (
-              <ul className="tasks">
-                {tasks.map((t) => (
-                  <TaskRow key={t.id} task={t} onEdit={(x) => setEdit({ task: x })} />
-                ))}
-              </ul>
-            ) : (
-              <Empty>No tasks yet. Add one, or use “Plan my day”.</Empty>
-            )}
-          </section>
+          {!wide && todo}
         </div>
         <div className="col rail">
           <FocusTimer />
+          {wide && todo}
           <Reviews />
           {due && (
             <section className="card">
@@ -330,80 +353,83 @@ function Timetable() {
   }
   return (
     <>
-      <p>
+      <p className="prose">
         Class 10 and 12 dates come from the official CBSE date sheet for 2027. Class 9 and 11 dates are set by your
         school, so add them here.
       </p>
-      <ul className="plain tiles">
+      <ul className="plain exams">
         {rows.map((s) => {
           const e = exam(s.id),
             d = examDays(s.id)
           return (
-            <li key={s.id} className="card">
-              <div className="row between">
-                <h3>
-                  {s.name}
-                  {s.code && <small> ({s.code})</small>}
-                </h3>
-                <b>
-                  {d === null
-                    ? 'No date'
-                    : d < 0
-                      ? 'Done'
-                      : d === 0
-                        ? 'Today'
-                        : `${d} ${d === 1 ? 'day' : 'days'} left`}
-                </b>
-              </div>
-              {e && (
-                <p>
-                  {nice(e.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })},{' '}
-                  {timeRange(e.start, e.minutes)} ({mins(e.minutes)})
-                </p>
-              )}
-              <details>
-                <summary>Change date</summary>
-                <div className="grid2">
-                  <label className="field">
-                    <span>Date</span>
-                    <input type="date" value={e?.date ?? ''} onChange={(x) => set(s.id, { date: x.target.value })} />
-                  </label>
-                  <label className="field">
-                    <span>Start</span>
-                    <input
-                      type="time"
-                      value={e?.start ?? '10:30'}
-                      disabled={!e}
-                      onChange={(x) => x.target.value && set(s.id, { start: x.target.value })}
-                    />
-                  </label>
-                  <label className="field">
-                    <span>Minutes</span>
-                    <input
-                      type="number"
-                      inputMode="numeric"
-                      min={15}
-                      max={300}
-                      disabled={!e}
-                      value={e?.minutes ?? 180}
-                      onChange={(x) => {
-                        const v = Number(x.target.value)
-                        if (v > 0) set(s.id, { minutes: Math.min(300, v) })
-                      }}
-                    />
-                  </label>
+            <li key={s.id}>
+              <Milestone n={d !== null && d >= 0 ? d : null} />
+              <div>
+                <div className="row between">
+                  <h3>
+                    {s.name}
+                    {s.code && <small> ({s.code})</small>}
+                  </h3>
+                  <b>
+                    {d === null
+                      ? 'No date'
+                      : d < 0
+                        ? 'Done'
+                        : d === 0
+                          ? 'Today'
+                          : `${d} ${d === 1 ? 'day' : 'days'} left`}
+                  </b>
                 </div>
-                {state.exams[s.id] !== undefined && (
-                  <button
-                    onClick={() => {
-                      const { [s.id]: _, ...rest } = store.state.exams
-                      patch({ exams: rest })
-                    }}
-                  >
-                    Use the official date
-                  </button>
+                {e && (
+                  <p>
+                    {nice(e.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })},{' '}
+                    {timeRange(e.start, e.minutes)} ({mins(e.minutes)})
+                  </p>
                 )}
-              </details>
+                <details>
+                  <summary>Change date</summary>
+                  <div className="grid2">
+                    <label className="field">
+                      <span>Date</span>
+                      <input type="date" value={e?.date ?? ''} onChange={(x) => set(s.id, { date: x.target.value })} />
+                    </label>
+                    <label className="field">
+                      <span>Start</span>
+                      <input
+                        type="time"
+                        value={e?.start ?? '10:30'}
+                        disabled={!e}
+                        onChange={(x) => x.target.value && set(s.id, { start: x.target.value })}
+                      />
+                    </label>
+                    <label className="field">
+                      <span>Minutes</span>
+                      <input
+                        type="number"
+                        inputMode="numeric"
+                        min={15}
+                        max={300}
+                        disabled={!e}
+                        value={e?.minutes ?? 180}
+                        onChange={(x) => {
+                          const v = Number(x.target.value)
+                          if (v > 0) set(s.id, { minutes: Math.min(300, v) })
+                        }}
+                      />
+                    </label>
+                  </div>
+                  {state.exams[s.id] !== undefined && (
+                    <button
+                      onClick={() => {
+                        const { [s.id]: _, ...rest } = store.state.exams
+                        patch({ exams: rest })
+                      }}
+                    >
+                      Use the official date
+                    </button>
+                  )}
+                </details>
+              </div>
             </li>
           )
         })}

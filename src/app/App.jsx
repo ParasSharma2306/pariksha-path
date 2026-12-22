@@ -136,10 +136,6 @@ export function App() {
     )
   const wait = <p className="empty">Loading</p>
   const title = nav.page === 'about' ? 'About' : TAB_NAME[nav.page]
-  const openSubject = (id) => {
-    if (nav.page === 'practice') setNav({ subject: id })
-    else go('syllabus', undefined, { subject: id })
-  }
   return (
     <div className="shell">
       <a
@@ -153,7 +149,6 @@ export function App() {
         Skip to content
       </a>
       <header className="top">
-        <img className="logo" src="/icon.svg" alt="" width="32" height="32" />
         <h1>{title}</h1>
         <SaveBadge />
         {timer?.endsAt && (
@@ -186,22 +181,26 @@ export function App() {
             </button>
           ))}
         </nav>
-        <nav className="side-subjects" aria-label="Subjects">
-          <h2>Subjects</h2>
-          {subjects.map((s) => {
-            const v = subjectProgress(s, state),
-              on =
-                (nav.page === 'syllabus' || nav.page === 'practice') &&
-                s.id === (subjects.find((x) => x.id === nav.subject) ?? subjects[0]).id
-            return (
-              <button key={s.id} aria-current={on ? 'true' : undefined} onClick={() => openSubject(s.id)}>
-                <span>{s.name}</span>
-                <small>{Math.round(v * 100)}%</small>
-                <Bar value={v} label={s.name} />
-              </button>
-            )
-          })}
-        </nav>
+        {nav.page !== 'practice' && (
+          <nav className="side-subjects" aria-label="Subjects">
+            <h2>Subjects</h2>
+            {subjects.map((s) => {
+              const v = subjectProgress(s, state),
+                on = nav.page === 'syllabus' && s.id === (subjects.find((x) => x.id === nav.subject) ?? subjects[0]).id
+              return (
+                <button
+                  key={s.id}
+                  aria-current={on ? 'true' : undefined}
+                  onClick={() => go('syllabus', undefined, { subject: s.id })}
+                >
+                  <span>{s.name}</span>
+                  <small>{Math.round(v * 100)}%</small>
+                  <Bar value={v} label={s.name} />
+                </button>
+              )
+            })}
+          </nav>
+        )}
       </div>
       <main id="main" tabIndex={-1}>
         <StorageNotice />

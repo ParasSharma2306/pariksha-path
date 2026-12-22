@@ -7,7 +7,7 @@ import { bestOf, percent, theoryNeeded } from '../engine/marks'
 import { mockAverage, uid } from '../engine/planner'
 import { REASONS } from '../engine/constants'
 import { store, update, useAppState } from '../storage/store'
-import { Bar, Empty, Field, Icon, NumberInput, Seg } from '../ui/kit'
+import { Bar, Empty, Field, Icon, NumberInput, Seg, useWide } from '../ui/kit'
 import { downloadBackup, ImportBackup } from './backup'
 import { SecondExam } from './second'
 
@@ -23,7 +23,7 @@ export default function Progress() {
   ]
   return (
     <>
-      <Seg label="Progress views" value={seg} onChange={setSeg} options={views} />
+      <Seg views label="Progress views" value={seg} onChange={setSeg} options={views} />
       <div className={`grid-page ${seg}`}>
         {seg === 'mistakes' && <Mistakes />}
         {seg === 'mocks' && <Mocks />}
@@ -38,7 +38,10 @@ function Mistakes() {
   const state = useAppState(),
     { subjects, subject, chapterName, exam } = useData()
   const [f, setF] = useState({ subjectId: subjects[0]?.id ?? '', chapterId: '', reason: 'silly', marks: 1, note: '' }),
-    [filter, setFilter] = useState('')
+    [filter, setFilter] = useState(''),
+    [open, setOpen] = useState(false),
+    wide = useWide(),
+    none = !state.mistakes.length
   const list = state.mistakes.filter((m) => !filter || m.subjectId === filter),
     s = subject(f.subjectId)
   const leaks = REASONS.map((r) => ({
@@ -51,63 +54,31 @@ function Mistakes() {
     top = Math.max(1, ...leaks.map((l) => l.lost))
   return (
     <>
-      <Field label="Show">
-        <select value={filter} onChange={(e) => setFilter(e.target.value)}>
-          <option value="">All subjects</option>
-          {subjects.map((x) => (
-            <option key={x.id} value={x.id}>
-              {x.name}
-            </option>
-          ))}
-        </select>
-      </Field>
-      <section className="card">
-        <h2>Where marks leak</h2>
-        {leaks.length ? (
-          <>
-            <p>
-              Most marks lost to: <b>{leaks[0].label.toLowerCase()}</b>.
-            </p>
-            <ul className="bars">
-              {leaks.map((l) => (
-                <li key={l.id}>
-                  <span>{l.label}</span>
-                  <span>
-                    {l.lost} {l.lost === 1 ? 'mark' : 'marks'}, {l.n} times
-                  </span>
-                  <Bar value={l.lost / top} label={l.label} />
-                </li>
-              ))}
-            </ul>
-          </>
-        ) : (
-          <Empty>Log mistakes from tests and this will show what costs you the most.</Empty>
-        )}
-      </section>
-      <form
-        className="card stack"
-        onSubmit={(e) => {
-          e.preventDefault()
-          if (!f.subjectId) return
-          logMistakes(
-            [
-              {
-                subjectId: f.subjectId,
-                chapterId: f.chapterId || undefined,
-                reason: f.reason,
-                marks: f.marks ?? 0,
-                note: f.note.trim(),
-              },
-            ],
-            (id) => exam(id)?.date ?? null,
-          )
-          setF({ ...f, note: '' })
-        }}
-      >
-        <h2>Log a mistake</h2>
-        <div className="grid2">
-          <Field label="Subject">
-            <select value={f.subjectId} onChange={(e) => setF({ ...f, subjectId: e.target.value, chapterId: '' })}>
+      {none ? (
+        <section className="lead-in">
+          <h2 className="title">Find where your marks leak</h2>
+          <ol className="steps">
+            <li>
+              <b>Log a mistake after a test.</b> It takes ten seconds.
+            </li>
+            <li>
+              <b>See what costs you most.</b> Silly mistakes, time, or a chapter that needs work.
+            </li>
+            <li>
+              <b>Get it right next time.</b> The question returns on Today after 1, 3, 7 and 21 days.
+            </li>
+          </ol>
+          {!wide && !open && (
+            <button className="main" onClick={() => setOpen(true)}>
+              Log a mistake
+            </button>
+          )}
+        </section>
+      ) : (
+        <div className="stack">
+          <Field label="Show">
+            <select value={filter} onChange={(e) => setFilter(e.target.value)}>
+              <option value="">All subjects</option>
               {subjects.map((x) => (
                 <option key={x.id} value={x.id}>
                   {x.name}
@@ -115,48 +86,106 @@ function Mistakes() {
               ))}
             </select>
           </Field>
-          <Field label="Chapter">
-            <select value={f.chapterId} onChange={(e) => setF({ ...f, chapterId: e.target.value })}>
-              <option value="">Not sure</option>
-              {s?.chapters.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
-          </Field>
-          <Field label="Reason">
-            <select value={f.reason} onChange={(e) => setF({ ...f, reason: e.target.value })}>
-              {REASONS.map((r) => (
-                <option key={r.id} value={r.id}>
-                  {r.label}
-                </option>
-              ))}
-            </select>
-          </Field>
-          <Field label="Marks lost">
-            <NumberInput
-              label="Marks lost"
-              min={0}
-              max={20}
-              step={0.5}
-              value={f.marks}
-              onChange={(marks) => setF({ ...f, marks })}
+          <section className="card">
+            <h2>Where marks leak</h2>
+            {leaks.length ? (
+              <>
+                <p>
+                  Most marks lost to: <b>{leaks[0].label.toLowerCase()}</b>.
+                </p>
+                <ul className="bars">
+                  {leaks.map((l) => (
+                    <li key={l.id}>
+                      <span>{l.label}</span>
+                      <span>
+                        {l.lost} {l.lost === 1 ? 'mark' : 'marks'}, {l.n} times
+                      </span>
+                      <Bar value={l.lost / top} label={l.label} />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <Empty>No mistakes logged for this subject.</Empty>
+            )}
+          </section>
+        </div>
+      )}
+      {(!none || wide || open) && (
+        <form
+          className="panel stack"
+          onSubmit={(e) => {
+            e.preventDefault()
+            if (!f.subjectId) return
+            logMistakes(
+              [
+                {
+                  subjectId: f.subjectId,
+                  chapterId: f.chapterId || undefined,
+                  reason: f.reason,
+                  marks: f.marks ?? 0,
+                  note: f.note.trim(),
+                },
+              ],
+              (id) => exam(id)?.date ?? null,
+            )
+            setF({ ...f, note: '' })
+          }}
+        >
+          <h2>Log a mistake</h2>
+          <div className="grid2">
+            <Field label="Subject">
+              <select value={f.subjectId} onChange={(e) => setF({ ...f, subjectId: e.target.value, chapterId: '' })}>
+                {subjects.map((x) => (
+                  <option key={x.id} value={x.id}>
+                    {x.name}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field label="Chapter">
+              <select value={f.chapterId} onChange={(e) => setF({ ...f, chapterId: e.target.value })}>
+                <option value="">Not sure</option>
+                {s?.chapters.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field label="Reason">
+              <select value={f.reason} onChange={(e) => setF({ ...f, reason: e.target.value })}>
+                {REASONS.map((r) => (
+                  <option key={r.id} value={r.id}>
+                    {r.label}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field label="Marks lost">
+              <NumberInput
+                label="Marks lost"
+                min={0}
+                max={20}
+                step={0.5}
+                value={f.marks}
+                onChange={(marks) => setF({ ...f, marks })}
+              />
+            </Field>
+          </div>
+          <Field
+            label="Which question?"
+            hint="With a chapter chosen, it comes back on Today after 1, 3, 7 and 21 days, sooner when the exam is near."
+          >
+            <input
+              value={f.note}
+              onChange={(e) => setF({ ...f, note: e.target.value })}
+              placeholder="Sample paper, Q23"
             />
           </Field>
-        </div>
-        <Field
-          label="Which question?"
-          hint="With a chapter chosen, it comes back on Today after 1, 3, 7 and 21 days, sooner when the exam is near."
-        >
-          <input
-            value={f.note}
-            onChange={(e) => setF({ ...f, note: e.target.value })}
-            placeholder="Sample paper, Q23"
-          />
-        </Field>
-        <button className="main">Log mistake</button>
-      </form>
+          <button className="main">Log mistake</button>
+        </form>
+      )}
       {list.length > 0 && (
         <section className="card">
           <h2>Log</h2>
@@ -234,7 +263,7 @@ function Mocks() {
         )}
       </section>
       <form
-        className="card stack"
+        className="panel stack"
         onSubmit={(e) => {
           e.preventDefault()
           if (!filled.length) return

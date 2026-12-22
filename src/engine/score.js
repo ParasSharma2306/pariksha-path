@@ -54,7 +54,16 @@ export function suggestions(subjects, state, examDays, day) {
         daysToExam,
       }
       const score = taskScore(input)
-      if (score > 0) out.push({ subject, chapterId: c.id, name: c.name, ...nextStep(st), why: reason(input), score })
+      if (score > 0)
+        out.push({
+          subject,
+          chapterId: c.id,
+          name: c.name,
+          marks: input.marks,
+          ...nextStep(st),
+          why: reason(input),
+          score,
+        })
     }
   }
   return out.sort((a, b) => b.score - a.score)

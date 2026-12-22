@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react'
 import { endPhase, newTimer, pauseTimer, setTimer, startTimer } from '../app/actions'
 import { useData } from '../app/data'
 import { useAppState } from '../storage/store'
+import { mins } from '../engine/dates'
 import { Icon, NumberInput, Seg } from '../ui/kit'
+import { Auto } from '../ui/road'
 
 const PRESETS = [
   [15, 3],
@@ -57,8 +59,27 @@ function Dial({ timer: t }) {
     return () => clearInterval(i)
   }, [t.endsAt])
   const whole = (t.phase === 'focus' ? t.focus : t.rest) * 60_000
+  const p = Math.min(1, 1 - leftOf(t) / whole),
+    a = p * 2 * Math.PI
+  // A ring road: one lap is one session.
   return (
-    <div className="timer" style={{ '--p': 1 - leftOf(t) / whole }}>
+    <div className="timer">
+      <svg viewBox="0 0 220 220" aria-hidden="true">
+        <circle cx="110" cy="110" r="90" className="ring" />
+        <circle cx="110" cy="110" r="90" className="ring-dash" pathLength="60" />
+        <circle
+          cx="110"
+          cy="110"
+          r="90"
+          className="ring-done"
+          pathLength="1"
+          strokeDasharray={`${p} 2`}
+          transform="rotate(-90 110 110)"
+        />
+        <g transform={`translate(${110 + 90 * Math.sin(a) - 15} ${110 - 90 * Math.cos(a) - 20}) scale(0.75)`}>
+          <Auto />
+        </g>
+      </svg>
       <Clock timer={t} />
     </div>
   )
@@ -66,8 +87,9 @@ function Dial({ timer: t }) {
 
 export function FocusTimer() {
   const state = useAppState(),
-    { subjects, chapterName } = useData()
+    { subjects, chapterName, day } = useData()
   const t = state.timer ?? newTimer(25, 5)
+  const today = state.sessions.filter((x) => x.date === day).reduce((a, x) => a + x.minutes, 0)
   const preset = PRESETS.find(([f, r]) => f === t.focus && r === t.rest)
   const [custom, setCustom] = useState(!preset)
   const subject = subjects.find((s) => s.id === t.subjectId)
@@ -79,7 +101,7 @@ export function FocusTimer() {
     <section className="card" id="focus" aria-label="Focus timer">
       <div className="row between">
         <h2>{t.phase === 'focus' ? 'Focus' : 'Break'}</h2>
-        <kbd className="wide-only">Space starts and pauses</kbd>
+        <small>{today ? `${mins(today)} done today` : 'Nothing timed today'}</small>
       </div>
       <Dial timer={t} />
       <div className="row center">
@@ -114,6 +136,7 @@ export function FocusTimer() {
           Skip
         </button>
       </div>
+      <kbd>Space bar starts and pauses</kbd>
       {fresh && t.phase === 'focus' && (
         <>
           <Seg

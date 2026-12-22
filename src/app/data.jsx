@@ -12,7 +12,7 @@ const CACHE = 'packs-v1'
 const loaded = new Map()
 
 /** Fetches a pack and keeps a copy for offline use. An older cached copy is used if the network fails. */
-async function loadPack(id) {
+export async function loadPack(id) {
   const info = PACKS.find((p) => p.id === id)
   if (!info) return null
   if (loaded.has(id)) return loaded.get(id)

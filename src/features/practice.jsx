@@ -9,8 +9,8 @@ import { examined } from '../engine/subject'
 import { DIFFICULTIES, DIFFICULTY_LABEL, REASONS } from '../engine/constants'
 import { waitingFor } from '../generators'
 import { update, useAppState } from '../storage/store'
-import { Empty, Field, NumberInput, Seg } from '../ui/kit'
-import { Steps } from './question'
+import { Empty, Field, NumberInput, Seg, SubjectSelect } from '../ui/kit'
+import { REPO, Steps } from './question'
 
 const MODES = [
   ['practice', 'Practice'],
@@ -43,7 +43,9 @@ export default function Practice() {
   }, [quick])
   if (paper)
     return <PaperView key={`${paper.seed}${paper.title}${paper.total}`} paper={paper} onExit={() => setPaper(null)} />
-  const s = subjects.find((x) => x.id === nav.subject) ?? subjects[0]
+  const ready = subjects.filter(canPractise),
+    rest = subjects.filter((x) => !ready.includes(x)),
+    s = subjects.find((x) => x.id === nav.subject) ?? ready[0]
   return (
     <>
       {bad && (
@@ -72,21 +74,113 @@ export default function Practice() {
           </div>
         </section>
       )}
-      {!s ? (
+      {!subjects.length ? (
         <Empty>Add a subject in Syllabus first.</Empty>
+      ) : !ready.length ? (
+        <NothingYet subjects={subjects} />
       ) : (
         <>
-          <div className="chips" role="group" aria-label="Subject">
-            {subjects.map((x) => (
-              <button key={x.id} aria-pressed={x.id === s.id} onClick={() => setNav({ subject: x.id })}>
-                {x.name}
-              </button>
-            ))}
+          <div className="picker">
+            {ready.includes(s) ? (
+              <SubjectSelect subjects={ready} value={s.id} onChange={(subject) => setNav({ subject })} />
+            ) : (
+              <>
+                <h2 className="title">{s.name}</h2>
+                <button onClick={() => setNav({ subject: ready[0].id })}>Practise {ready[0].name}</button>
+              </>
+            )}
           </div>
-          <Builder key={s.id} s={s} onPaper={setPaper} />
+          {ready.includes(s) ? (
+            <Builder key={s.id} s={s} onPaper={setPaper} />
+          ) : (
+            <>
+              <Waiting ids={s.chapters.map((c) => c.id)} />
+              <Papers list={[s]} />
+            </>
+          )}
+          {rest.length > 0 && (
+            <details className="later">
+              <summary>
+                {rest.length} {rest.length === 1 ? 'subject' : 'subjects'} with nothing to practise yet
+              </summary>
+              <p>These have official papers only.</p>
+              <div className="row">
+                {rest.map((x) => (
+                  <button
+                    key={x.id}
+                    onClick={() => {
+                      setNav({ subject: x.id })
+                      scrollTo(0, 0)
+                    }}
+                  >
+                    {x.name}
+                  </button>
+                ))}
+              </div>
+            </details>
+          )}
         </>
       )}
     </>
+  )
+}
+const canPractise = (s) =>
+  sources(
+    s.pack,
+    examined(s.chapters).map((c) => c.id),
+  ).length > 0
+
+function Waiting({ ids }) {
+  const n = waitingFor(ids)
+  return (
+    <p className="empty">
+      Not available yet.
+      {n > 0 &&
+        ` ${n} question ${n === 1 ? 'set is' : 'sets are'} written and waiting for someone to check ${n === 1 ? 'it' : 'them'}.`}{' '}
+      The official papers are ready to use.
+    </p>
+  )
+}
+/** The public site before any question has been checked: lead with what works today. */
+function NothingYet({ subjects }) {
+  return (
+    <>
+      <div className="prose">
+        <h2 className="title">Start with the official papers</h2>
+        <p>These open on the CBSE site. Time yourself, mark it with the scheme, then log what you missed.</p>
+      </div>
+      <Papers list={subjects} />
+      <section className="later">
+        <h2>Practice questions</h2>
+        <Waiting ids={subjects.flatMap((s) => s.chapters.map((c) => c.id))} />
+        <a href={REPO} target="_blank" rel="noreferrer">
+          Help check them on GitHub
+        </a>
+      </section>
+    </>
+  )
+}
+function Papers({ list }) {
+  const have = list.filter((s) => s.pack?.papers.length)
+  if (!have.length) return <Empty>No official links are stored for this subject.</Empty>
+  return (
+    <section aria-label="Official papers" className="papers">
+      {have.map((s) => (
+        <div key={s.id}>
+          <h3>{list.length > 1 ? s.name : 'Official papers'}</h3>
+          <ul className="links">
+            {s.pack.papers.map((p) => (
+              <li key={p.url}>
+                <a href={p.url} target="_blank" rel="noreferrer">
+                  {p.label}
+                </a>
+                <small>PDF, CBSE site</small>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
   )
 }
 
@@ -99,7 +193,7 @@ function Builder({ s, onPaper }) {
     [err, setErr] = useState('')
   const chapters = useMemo(() => examined(s.chapters).map((c) => ({ c, n: sources(s.pack, [c.id]).length })), [s])
   const ready = chapters.filter((x) => x.n),
-    waiting = waitingFor(s.chapters.map((c) => c.id))
+    later = chapters.filter((x) => !x.n)
   const secs = s.pack?.blueprint?.sections ?? [],
     can = secs.map((x) => (s.pack ? sectionSources(s.pack, x).length > 0 : false))
   const make = (p) => {
@@ -120,49 +214,45 @@ function Builder({ s, onPaper }) {
       }),
     )
   }
-  const none = (
-    <Empty>
-      Not available yet.
-      {waiting > 0 &&
-        ` ${waiting} question ${waiting === 1 ? 'set is' : 'sets are'} written and waiting for someone to check ${waiting === 1 ? 'it' : 'them'}.`}{' '}
-      The official papers below are ready to use.
-    </Empty>
-  )
   return (
     <>
-      <Seg label="Practice mode" value={mode} onChange={setMode} options={MODES} />
+      <Seg views label="Practice mode" value={mode} onChange={setMode} options={MODES} />
       {mode === 'practice' || mode === 'chapter' ? (
-        !ready.length ? (
-          none
-        ) : (
-          <section className="card stack">
-            <fieldset>
-              <legend>Chapters</legend>
+        <div className="builder">
+          <section>
+            <div className="row between">
+              <h2>Chapters</h2>
               <button
-                type="button"
+                className="ghost"
                 onClick={() => setPicked(picked.length === ready.length ? [] : ready.map((x) => x.c.id))}
               >
                 {picked.length === ready.length ? 'Clear all' : 'Pick all'}
               </button>
-              <div className="picks">
-                {chapters.map(({ c, n }) => (
-                  <label key={c.id} data-off={!n}>
-                    <input
-                      type="checkbox"
-                      disabled={!n}
-                      checked={picked.includes(c.id)}
-                      onChange={() =>
-                        setPicked(picked.includes(c.id) ? picked.filter((x) => x !== c.id) : [...picked, c.id])
-                      }
-                    />
-                    <span>
-                      <b>{c.name}</b>
-                      {!n && <small>Not available yet</small>}
-                    </span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
+            </div>
+            <div className="picks">
+              {ready.map(({ c }) => (
+                <label key={c.id}>
+                  <input
+                    type="checkbox"
+                    checked={picked.includes(c.id)}
+                    onChange={() =>
+                      setPicked(picked.includes(c.id) ? picked.filter((x) => x !== c.id) : [...picked, c.id])
+                    }
+                  />
+                  <b>{c.name}</b>
+                </label>
+              ))}
+            </div>
+            {later.length > 0 && (
+              <details className="later">
+                <summary>
+                  {later.length} {later.length === 1 ? 'chapter' : 'chapters'} not ready yet
+                </summary>
+                <p>{later.map((x) => x.c.name).join(', ')}.</p>
+              </details>
+            )}
+          </section>
+          <section className="panel stack">
             <fieldset>
               <legend>Difficulty</legend>
               <div className="seg">
@@ -204,14 +294,15 @@ function Builder({ s, onPaper }) {
             <button className="main" disabled={!picked.length || !levels.length || !total} onClick={build}>
               Make {mode === 'practice' ? 'questions' : 'test'}
             </button>
+            {!picked.length && <small>Pick at least one chapter.</small>}
           </section>
-        )
+        </div>
       ) : !secs.length ? (
         <Empty>Not available yet. The section layout of this subject’s sample paper has not been added.</Empty>
       ) : mode === 'section' ? (
-        <ul className="plain">
+        <ul className="plain rows">
           {secs.map((x, i) => (
-            <li key={x.name} className="card row between">
+            <li key={x.name} className="row between">
               <div>
                 <h3>Section {x.name}</h3>
                 <p>
@@ -254,23 +345,7 @@ function Builder({ s, onPaper }) {
           . For a full mock today, use the official sample paper below.
         </Empty>
       )}
-      <section className="card">
-        <h2>Official papers</h2>
-        {s.pack?.papers.length ? (
-          <ul className="links">
-            {s.pack.papers.map((p) => (
-              <li key={p.url}>
-                <a href={p.url} target="_blank" rel="noreferrer">
-                  {p.label}
-                </a>{' '}
-                <small>PDF on the CBSE site</small>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <Empty>No official links are stored for this subject.</Empty>
-        )}
-      </section>
+      <Papers list={[s]} />
     </>
   )
 }
@@ -395,7 +470,7 @@ function PaperView({ paper, onExit }) {
       {msg && <p role="status">{msg}</p>}
       <ol className="questions">
         {paper.questions.map((q, i) => (
-          <li key={i} className="card">
+          <li key={i}>
             <div className="row between">
               <small>{DIFFICULTY_LABEL[q.difficulty]}</small>
               <small>
@@ -490,7 +565,7 @@ function PaperView({ paper, onExit }) {
           </ol>
         </section>
       )}
-      <div className="card no-print">
+      <div className="finish no-print">
         {done || shown.length === paper.questions.length ? (
           <>
             <p className="count">

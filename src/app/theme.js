@@ -1,27 +1,36 @@
+/** Every theme also carries its own road: the ground beside it, the asphalt, and the milestone cap. */
 export const THEMES = [
   {
     id: 'trail',
     name: 'Trail',
     dark: false,
-    bg: '#f3f6f1',
+    bg: '#f6f8f7',
     card: '#ffffff',
-    ink: '#16241f',
-    mute: '#51625b',
-    line: '#d5ded7',
-    accent: '#1c5b4c',
+    ink: '#22272a',
+    mute: '#566066',
+    line: '#d5dbd8',
+    accent: '#00573f',
     warm: '#a55a08',
+    ground: '#00573f',
+    asphalt: '#33393d',
+    cap: '#ffc20e',
+    sky: '#cfe4e6',
   },
   {
     id: 'night',
     name: 'Night walk',
     dark: true,
-    bg: '#101816',
-    card: '#18231f',
-    ink: '#e6efea',
-    mute: '#a3b5ac',
-    line: '#2d3b35',
-    accent: '#7ccdb2',
+    bg: '#14181a',
+    card: '#1c2124',
+    ink: '#eaeeec',
+    mute: '#a7b1ae',
+    line: '#343b3e',
+    accent: '#7fd0b0',
     warm: '#f2a541',
+    ground: '#0b3a2c',
+    asphalt: '#191e21',
+    cap: '#f2b90f',
+    sky: '#121c26',
   },
   {
     id: 'dusk',
@@ -34,6 +43,10 @@ export const THEMES = [
     line: '#383353',
     accent: '#b6a6ff',
     warm: '#ffb37a',
+    ground: '#2c2552',
+    asphalt: '#13111f',
+    cap: '#ffc46b',
+    sky: '#4b3260',
   },
   {
     id: 'monsoon',
@@ -46,6 +59,10 @@ export const THEMES = [
     line: '#d0dbe7',
     accent: '#1f5f99',
     warm: '#a1480f',
+    ground: '#17507f',
+    asphalt: '#2f3942',
+    cap: '#ffc20e',
+    sky: '#b7c9d6',
   },
   {
     id: 'marigold',
@@ -58,6 +75,10 @@ export const THEMES = [
     line: '#e6dcbf',
     accent: '#8a4b00',
     warm: '#17695b',
+    ground: '#5b4310',
+    asphalt: '#332c20',
+    cap: '#ffb01f',
+    sky: '#fbdfa8',
   },
   {
     id: 'contrast',
@@ -70,6 +91,10 @@ export const THEMES = [
     line: '#777777',
     accent: '#ffe14d',
     warm: '#7fe3ff',
+    ground: '#000000',
+    asphalt: '#262626',
+    cap: '#ffe14d',
+    sky: '#000000',
   },
 ]
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
@@ -107,14 +132,14 @@ export function applyTheme(p) {
     mute: t.mute,
     line: t.line,
     warm: t.warm,
+    ground: t.ground,
+    asphalt: t.asphalt,
+    cap: t.cap,
+    sky: t.sky,
     accent,
     on,
   }))
     el.style.setProperty(`--${k}`, v)
-  // Dark themes get a deep panel instead of a bright one.
-  const mix = (a, b, k) => hex(rgb(a).map((x, i) => x * k + rgb(b)[i] * (1 - k)))
-  el.style.setProperty('--hero', t.dark ? mix(accent, t.card, 0.16) : accent)
-  el.style.setProperty('--hero-ink', t.dark ? t.ink : on)
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', t.bg)
   el.style.colorScheme = t.dark ? 'dark' : 'light'
   el.dataset.motion = String(p.motion && !p.lowPower)

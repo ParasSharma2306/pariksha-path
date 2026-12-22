@@ -67,8 +67,9 @@ export function Dialog({ title, onClose, children, wide }) {
     </dialog>
   )
 }
-export const Seg = ({ value, onChange, options, label }) => (
-  <div className="seg" role="group" aria-label={label}>
+/** `views` is the page's own set of tabs. Without it, this is a small choice inside a page. */
+export const Seg = ({ value, onChange, options, label, views }) => (
+  <div className={views ? 'seg views' : 'seg'} role="group" aria-label={label}>
     {options.map(([id, text]) => (
       <button key={id} aria-pressed={value === id} onClick={() => onChange(id)}>
         {text}
@@ -98,50 +99,6 @@ export const Switch = ({ label, on, set, hint }) => (
     </span>
   </label>
 )
-/** The road ahead: a drawn path with one stop per paper. Each stop fills as that subject gets done. */
-export function Route({ stops, label }) {
-  const n = stops.length,
-    x = (i) => ((i + 0.5) / n) * 100,
-    y = (i) => (i % 2 ? 64 : 40)
-  let d = `M0 50`
-  let px = 0,
-    py = 50
-  for (let i = 0; i < n; i++) {
-    const mid = (px + x(i)) / 2
-    d += ` C${mid} ${py} ${mid} ${y(i)} ${x(i)} ${y(i)}`
-    px = x(i)
-    py = y(i)
-  }
-  d += ` C${(px + 100) / 2} ${py} ${(px + 100) / 2} 50 100 50`
-  return (
-    <div className="route">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <path d={d} className="road" />
-        <path d={d} className="dashes" />
-      </svg>
-      <ol aria-label={label}>
-        {stops.map((s, i) => (
-          <li
-            key={s.id}
-            data-low={i % 2 === 1}
-            style={{
-              left: `${x(i)}%`,
-              top: `${y(i)}%`,
-              width: `${Math.min((i === 0 || i === n - 1 ? 100 : 170) / n, 60)}%`,
-              '--v': s.value,
-            }}
-          >
-            <i aria-hidden="true" />
-            <span>
-              <b>{s.name}</b>
-              <small>{s.note}</small>
-            </span>
-          </li>
-        ))}
-      </ol>
-    </div>
-  )
-}
 export function useWide() {
   const [wide, set] = useState(() => matchMedia('(min-width: 1100px)').matches)
   useEffect(() => {
@@ -168,4 +125,15 @@ export const NumberInput = ({ value, onChange, min = 0, max = 999, label, step =
       if (Number.isFinite(n)) onChange(Math.min(max, Math.max(min, n)))
     }}
   />
+)
+
+/** Subject heading that is also the way to change subject. */
+export const SubjectSelect = ({ subjects, value, onChange }) => (
+  <select className="subject" aria-label="Subject" value={value} onChange={(e) => onChange(e.target.value)}>
+    {subjects.map((s) => (
+      <option key={s.id} value={s.id}>
+        {s.name}
+      </option>
+    ))}
+  </select>
 )

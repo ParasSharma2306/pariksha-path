@@ -19,7 +19,7 @@ export const emptyState = () => ({
   calc: { count: 5, target: 80, must: null, rows: {} },
   second: { picks: [], date: null },
   timer: null,
-  prefs: { theme: 'auto', accent: null, motion: false, hover: true, lowPower: false },
+  prefs: { theme: 'auto', accent: null, motion: true, hover: true, lowPower: false },
   lastBackup: null,
 })
 /** `migrations[n]` turns version n into n + 1. Add one whenever the format changes, with a test. */
