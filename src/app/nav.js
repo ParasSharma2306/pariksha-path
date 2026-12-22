@@ -8,7 +8,7 @@ const read = () => {
 }
 const root = document.documentElement
 
-let nav = { page: read(), seg: {}, subject: null, dialog: null, quick: null }
+let nav = { page: read(), seg: {}, subject: null, dialog: null, ai: null, quick: null }
 const ls = new Set()
 export const setNav = (x) => {
   nav = { ...nav, ...x }

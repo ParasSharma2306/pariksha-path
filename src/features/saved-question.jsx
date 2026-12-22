@@ -1,4 +1,6 @@
 import { fromRef } from '../engine/paper'
+import { fromQuestion } from '../ai/prompts'
+import { AIButtons } from './ai-buttons'
 import { Steps } from './question'
 
 export default function SavedQuestion({ refer }) {
@@ -10,6 +12,7 @@ export default function SavedQuestion({ refer }) {
       <details>
         <summary>Show the answer</summary>
         <Steps q={q} />
+        <AIButtons about="this question" action="explain" ask={() => fromQuestion(q)} />
       </details>
     </div>
   )

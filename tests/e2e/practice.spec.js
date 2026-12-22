@@ -20,6 +20,28 @@ test('exact total, marking, and missed questions come back', async ({ page }) =>
   await tab(page, 'Today')
   await expect(page.getByRole('heading', { name: 'Try again' })).toBeVisible()
 })
+test('a question and its logged mistake can be copied for AI, with the marking scheme', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  const copied = () => page.evaluate(() => navigator.clipboard.readText())
+  await setup(page)
+  await paper(page)
+  await expect(page.getByRole('button', { name: /^Copy for AI/ })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Finish and check' }).click()
+  const q = (await page.locator('.questions .q').first().textContent()).replace(/^1\. /, '')
+  await page.getByRole('button', { name: 'Copy for AI: question 1', exact: true }).click()
+  await expect.poll(copied).toContain(q)
+  expect(await copied()).toMatch(/<marking_scheme>[\s\S]*Answer: /)
+  await page.getByRole('button', { name: 'Save score and mistakes' }).click()
+  await page.getByRole('button', { name: 'Leave' }).click()
+  await tab(page, 'Progress')
+  // The log shows a short note, but the whole question is copied.
+  await page
+    .getByRole('button', { name: /^Copy for AI: / })
+    .last()
+    .click()
+  await expect.poll(copied).toContain('<marking_scheme>')
+  await clean(page, 'mistake log')
+})
 test('a paper you are part way through is still there after changing tabs', async ({ page }) => {
   await setup(page)
   await paper(page)

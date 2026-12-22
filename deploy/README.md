@@ -64,6 +64,7 @@ curl -sI http://pariksha-path.parassharma.com | grep -i location          # goes
 curl -sI https://pariksha-path.parassharma.com/today | head -1             # 200
 curl -sI https://pariksha-path.parassharma.com/sw.js | grep -i cache       # no-cache
 curl -sI https://pariksha-path.parassharma.com/assets/nope.js | head -1    # 404
+curl -s https://pariksha-path.parassharma.com | grep -c Content-Security-Policy   # 1
 ```
 
 ## Later

@@ -6,6 +6,7 @@ import { THEMES } from '../app/theme'
 import { store } from '../storage/store'
 import { Dialog } from '../ui/kit'
 import { downloadBackup } from './backup'
+import { openAI } from './ai-buttons'
 import { drive } from './timer'
 
 export default function Palette() {
@@ -34,6 +35,7 @@ export default function Palette() {
       hint: 'Do',
       run: () => drive(25),
     },
+    { name: 'AI help', hint: 'Do', run: () => openAI() },
     { name: 'Download backup', hint: 'Do', run: downloadBackup },
     { name: 'Theme and settings', hint: 'Do', run: () => setNav({ dialog: 'settings' }) },
     ...THEMES.map((t) => ({

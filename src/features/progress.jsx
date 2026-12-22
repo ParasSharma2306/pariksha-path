@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { logMistakes, patch, remove } from '../app/actions'
 import { useData } from '../app/data'
 import { useSeg } from '../app/nav'
+import { fromMistake, fromQuestion } from '../ai/prompts'
 import { nice } from '../engine/dates'
 import { bestOf, percent, theoryNeeded } from '../engine/marks'
 import { mockAverage, uid } from '../engine/planner'
@@ -10,6 +11,7 @@ import { store, update, useAppState } from '../storage/store'
 import { Speedometer, Trend } from '../ui/charts'
 import { Bar, Empty, Field, Icon, NumberInput, Odo, Seg, useWide } from '../ui/kit'
 import { toast } from '../ui/toast'
+import { AIButtons } from './ai-buttons'
 import { downloadBackup, ImportBackup } from './backup'
 import { SecondExam } from './second'
 
@@ -51,6 +53,17 @@ function Mistakes() {
   }, [open])
   const list = state.mistakes.filter((m) => !filter || m.subjectId === filter),
     s = subject(f.subjectId)
+  // A mistake from a paper made here knows its question. The question code loads only if one is listed.
+  const [find, setFind] = useState(null),
+    linked = list.some((m) => m.ref)
+  useEffect(() => {
+    if (linked) void import('../engine/paper').then((x) => setFind(() => x.fromRef)).catch(() => {})
+  }, [linked])
+  const nameOf = (m) => chapterName(m.chapterId) ?? subject(m.subjectId)?.name ?? 'Removed subject'
+  const askOf = (m) => {
+    const q = m.ref && find?.(m.ref)
+    return q ? fromQuestion(q) : fromMistake(m, nameOf(m))
+  }
   const leaks = REASONS.map((r) => ({
       ...r,
       n: list.filter((m) => m.reason === r.id).length,
@@ -205,11 +218,12 @@ function Mistakes() {
               .map((m) => (
                 <li key={m.id} className="row between">
                   <div>
-                    <b>{chapterName(m.chapterId) ?? subject(m.subjectId)?.name ?? 'Removed subject'}</b>
+                    <b>{nameOf(m)}</b>
                     <small>
                       {nice(m.date)}, {REASONS.find((r) => r.id === m.reason)?.label}, {m.marks} lost
                     </small>
                     {m.note && <small>{m.note}</small>}
+                    <AIButtons about={`${nameOf(m)}, ${nice(m.date)}`} action="mistake" ask={() => askOf(m)} />
                   </div>
                   <button
                     className="icon"

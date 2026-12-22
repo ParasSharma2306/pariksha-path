@@ -69,7 +69,12 @@ export function remove(key, id, what) {
 /** A logged mistake also joins the revision queue. */
 export function logMistakes(list, examOf) {
   const day = today()
-  const made = list.map(({ label, ref, ...m }) => ({ m: { ...m, id: uid(), date: day }, label, ref, rid: uid() }))
+  const made = list.map(({ label, ref, ...m }) => ({
+    m: { ...m, ...(ref && { ref }), id: uid(), date: day },
+    label,
+    ref,
+    rid: uid(),
+  }))
   update((s) => {
     const reviews = made
       .filter((x) => x.m.chapterId)

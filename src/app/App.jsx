@@ -21,6 +21,7 @@ const About = ready(() => import('../features/about'))
 const Palette = ready(() => import('../features/palette'))
 const Settings = ready(() => import('../features/settings'))
 const Drive = ready(() => import('../features/drive'))
+const AI = ready(() => import('../features/ai'))
 // Fetch the rest once the first screen is up, so everything opens at once.
 setTimeout(() => {
   for (const part of [Practice, Progress, Drive, Settings, Palette]) part.fetch().catch(() => {})
@@ -247,6 +248,7 @@ export function App() {
         {nav.dialog === 'palette' && <Palette />}
         {nav.dialog === 'settings' && <Settings />}
         {nav.dialog === 'drive' && <Drive />}
+        {nav.dialog === 'ai' && <AI />}
       </Suspense>
       <Toaster />
     </div>

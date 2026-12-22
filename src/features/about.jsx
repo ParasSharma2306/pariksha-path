@@ -22,6 +22,22 @@ export default function About() {
         things like which of the four tabs was opened, the type of device and the country. Your subjects, marks and
         study data are never sent. The app works the same if you block it.
       </p>
+      <h2>AI help</h2>
+      <p>
+        AI help is optional and off until you set it up. “Copy for AI” only copies text on your device. Nothing is sent.
+      </p>
+      <p>
+        If you add your own API key, your question, its marks, the marking scheme and your answer go straight from your
+        browser to the company you chose. Your name, subjects and progress are never sent, and we never see any of it.
+        That company’s own privacy rules apply. On Google’s free plan, Google may use what you send to improve its
+        products, and people may read it.
+      </p>
+      <p>
+        Your key is saved only in this browser, apart from your study data. It is never put in a backup, a challenge
+        link, an address or the usage statistics. You can delete it with one tap in Theme and settings, AI help. Your
+        answer about your age and today’s number of requests are kept there too.
+      </p>
+      <p>AI answers can be wrong. Check them against your textbook or ask your teacher.</p>
       <h2>Where the facts come from</h2>
       <p>
         Chapters and marks come from the CBSE curriculum for 2026-27, linked under each subject. Exam dates come from

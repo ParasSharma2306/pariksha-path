@@ -1,6 +1,7 @@
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import { cspPlugin } from './scripts/vite-csp.js'
 import { packsPlugin } from './scripts/vite-packs.js'
 
 const showUnreviewed = process.env.SHOW_UNREVIEWED === '1'
@@ -12,6 +13,7 @@ export default defineConfig({
   plugins: [
     react(),
     packsPlugin(showUnreviewed),
+    cspPlugin(),
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: null,

@@ -12,6 +12,8 @@ import { update, useAppState } from '../storage/store'
 import { Empty, Field, NumberInput, Odo, Seg, SubjectSelect, Trip } from '../ui/kit'
 import { petals } from '../ui/petals'
 import { toast } from '../ui/toast'
+import { fromQuestion } from '../ai/prompts'
+import { AIButtons, openAI } from './ai-buttons'
 import { REPO, Steps } from './question'
 
 const MODES = [
@@ -171,6 +173,7 @@ function NothingYet({ subjects }) {
         <p>These open on the CBSE site. Time yourself, mark it with the scheme, then log what you missed.</p>
       </div>
       <Papers list={subjects} />
+      <Stuck />
       <section className="later">
         <h2>Practice questions</h2>
         <Waiting ids={subjects.flatMap((s) => s.chapters.map((c) => c.id))} />
@@ -181,6 +184,16 @@ function NothingYet({ subjects }) {
     </>
   )
 }
+const Stuck = () => (
+  <section className="later stuck">
+    <h2>Stuck on a question?</h2>
+    <p>
+      Paste it with your answer. Copy a ready prompt for any AI app, or get the answer here with your own key. AI can be
+      wrong, so check it.
+    </p>
+    <button onClick={() => openAI()}>Get AI help</button>
+  </section>
+)
 function Papers({ list }) {
   const have = list.filter((s) => s.pack?.papers.length)
   if (!have.length) return <Empty>No official links are stored for this subject.</Empty>
@@ -367,6 +380,7 @@ function Builder({ s, onPaper }) {
         </Empty>
       )}
       <Papers list={[s]} />
+      <Stuck />
     </>
   )
 }
@@ -541,6 +555,11 @@ function PaperView({ paper, onExit }) {
             {see(i) && (
               <div className="no-print">
                 <Steps q={q} />
+                <AIButtons
+                  about={`question ${i + 1}`}
+                  action={q.options && pick[i] && pick[i] !== q.answer ? 'mistake' : 'explain'}
+                  ask={() => fromQuestion(q, q.options ? pick[i] : '')}
+                />
                 {!q.options && (
                   <fieldset>
                     <legend>Give yourself marks for each step you wrote</legend>

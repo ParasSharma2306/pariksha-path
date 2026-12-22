@@ -5,6 +5,9 @@ import { resolveTheme, THEMES } from '../app/theme'
 import { emptyState } from '../storage/migrate'
 import { store, useAppState } from '../storage/store'
 import { Dialog, Switch } from '../ui/kit'
+import { useAI } from '../ai/keys'
+import { provider } from '../ai/providers'
+import { openAI } from './ai-buttons'
 
 function Postcard({ t }) {
   const id = `card-${t.id}`
@@ -31,6 +34,7 @@ function Postcard({ t }) {
 
 export default function Settings() {
   const p = useAppState().prefs,
+    ai = useAI(),
     prompt = useInstall(),
     set = (x) => patch({ prefs: { ...store.state.prefs, ...x } })
   return (
@@ -79,6 +83,9 @@ export default function Settings() {
           hint="Turns off all movement, 3D and shadows."
         />
         <button onClick={() => set(emptyState().prefs)}>Reset theme</button>
+        <button onClick={() => openAI({ view: 'setup' })}>
+          AI help: {ai.using ? `on, with ${provider(ai.using).name}` : 'off'}
+        </button>
         {!installed() &&
           (prompt ? (
             <button className="main" onClick={install}>

@@ -8,6 +8,7 @@ A free study tracker and practice site for CBSE Classes 9 to 12. It shows each s
 - **Syllabus:** a Marks Map sized by real exam marks, chapter ticks, cards, project and practical checklists
 - **Practice:** generated numericals with marking steps, timed tests, challenge links, official paper links
 - **Progress:** mistake log, mock marks, marks calculator, backup
+- **AI help (optional, off by default):** copies a ready prompt for any AI app, or answers with the student's own API key
 
 No accounts, no ads, no server. Progress stays on the student's device, and the app works offline and installs on phones and PCs.
 
@@ -31,6 +32,17 @@ SHOW_UNREVIEWED=1 npm run dev    # also shows questions and cards waiting for re
 - React and Vite, in plain JavaScript. The road on Today, on the first screen and in the full-screen focus drive is drawn in SVG, then upgraded to 3D with Three.js and GSAP, which load after the page is usable. Reduced motion, low-power mode and data saver keep the drawing. All other movement is CSS in `src/motion.css`.
 - `packs/` holds syllabus data and `exams/` the date sheet, each with its CBSE source and the date it was checked.
 - `src/engine/` is pure, tested logic. `src/generators/` makes questions. `src/storage/` saves to the browser's private file system using two alternating files, so a crash cannot lose the last save.
+
+## AI help
+
+It does three things: explain a question, mark an answer, explain a mistake. There is no open chat. "Copy for AI" needs no key and sends nothing.
+
+- **Providers** are in one file, `src/ai/providers.js`: model, price, free limit, smallest payment, age rule, links and the date each was checked. Update that date whenever you change a number.
+- **Age.** The app asks before it shows any provider. Under 18 it shows only providers whose terms allow it, which today is OpenAI, with a parent's or guardian's agreement.
+- **Keys** are kept by `src/ai/keys.js` in their own `localStorage` entry, apart from the study data. Tests prove a key is never in a backup, an address, a log or a request to anyone else. Browser storage is not a safe: anyone who can use the browser, or an extension with access to the page, could read a key. So advise a spending limit.
+- **Requests** go from the browser straight to the provider with plain `fetch`, in `src/ai/call.js`. They hold the question, its marks, the marking scheme and the answer.
+- **Content-Security-Policy.** `scripts/vite-csp.js` writes it into the built page. It allows this site, Umami and the four API hosts. `npm run check:dist` fails if it does not match the page.
+- **Comparing models.** `node scripts/compare-ai.mjs` runs 20 questions through all four with your own keys and writes `ai-comparison.md`. It does not save keys. No provider is marked "Recommended" until someone has run it and read the answers. Then set `recommended: true` in the provider file.
 
 To help, read [CONTRIBUTING.md](CONTRIBUTING.md). To put it online, read [deploy/README.md](deploy/README.md). Open items are in [TODO.md](TODO.md).
 

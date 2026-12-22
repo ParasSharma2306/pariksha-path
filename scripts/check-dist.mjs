@@ -2,6 +2,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import zlib from 'node:zlib'
+import { HOSTS } from '../src/ai/providers.js'
+import { policy } from './vite-csp.js'
 
 const dir = process.argv[2] ?? 'dist'
 const TAG =
@@ -45,6 +47,12 @@ else {
   const png = fs.readFileSync(path.join(dir, 'share.png'))
   if (png.readUInt32BE(16) !== 1200 || png.readUInt32BE(20) !== 630) problems.push('share.png must be 1200x630')
 }
+const csp = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1]
+if (!csp) problems.push('The page has no Content-Security-Policy')
+else if (csp !== policy(html)) problems.push('The Content-Security-Policy does not match the page')
+if (/unsafe-|\*/.test(csp ?? '')) problems.push('The Content-Security-Policy is not strict')
+if (HOSTS.some((h) => first.some((f) => f.endsWith('.js') && read(f).includes(h))))
+  problems.push('The AI code is in the first load. It must load only when it is opened.')
 if (size > LIMIT) problems.push('First load is over the limit')
 
 for (const p of problems) console.error(`✗ ${p}`)
