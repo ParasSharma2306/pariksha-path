@@ -20,6 +20,17 @@ test('exact total, marking, and missed questions come back', async ({ page }) =>
   await tab(page, 'Today')
   await expect(page.getByRole('heading', { name: 'Try again' })).toBeVisible()
 })
+test('a paper you are part way through is still there after changing tabs', async ({ page }) => {
+  await setup(page)
+  await paper(page)
+  await page.locator('.options input').first().check()
+  await tab(page, 'Today')
+  await tab(page, 'Practice')
+  await expect(page.locator('.options input').first()).toBeChecked()
+  await page.goBack()
+  await expect(page.locator('.paper')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Make questions' })).toBeVisible()
+})
 test('a challenge link gives a second person the identical paper', async ({ page, browser, baseURL }) => {
   await setup(page)
   await paper(page, '20')

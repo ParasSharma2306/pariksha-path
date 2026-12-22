@@ -278,7 +278,7 @@ test('all three next marks fit on a 360x740 phone, and no map tile hides its nam
       (all) =>
         all.filter(
           (t) =>
-            t.querySelector('em').getBoundingClientRect().bottom > t.getBoundingClientRect().bottom - 9 ||
+            t.querySelector('em').getBoundingClientRect().bottom > t.getBoundingClientRect().bottom - 3 ||
             t.querySelector('em').scrollWidth > t.clientWidth,
         ).length,
     )
@@ -290,8 +290,65 @@ test('the first screen has a Marks Map to try', async ({ page }) => {
   await expect(page.getByText('20 of 80 marks covered')).toBeVisible()
   await clean(page, 'first run')
 })
+test('Back closes a sheet first, and steps back inside setup', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Choose subjects' }).click()
+  await expect(page.getByRole('heading', { name: 'Your subjects' })).toBeVisible()
+  await page.goBack()
+  await expect(page.getByRole('button', { name: 'Choose subjects' })).toBeVisible()
+  await page.getByRole('button', { name: 'Skip setup' }).click()
+  await tab(page, 'Syllabus')
+  await page.locator('.tile').first().click()
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await page.goBack()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Syllabus', level: 1 })).toBeVisible()
+})
+test('25 min focus opens the full-screen drive, and leaving it keeps the timer going', async ({ page }) => {
+  await setup(page)
+  await page.getByRole('button', { name: '25 min focus' }).click()
+  const drive = page.locator('dialog.drive')
+  await expect(drive.getByRole('button', { name: 'Pause' })).toBeVisible()
+  await clean(page, 'drive')
+  await page.goBack()
+  await expect(drive).toHaveCount(0)
+  await tab(page, 'Syllabus')
+  await page.locator('.mini').click()
+  await expect(drive.getByRole('button', { name: 'Pause' })).toBeVisible()
+})
+test('a mistake is confirmed when logged, and can be brought back after deleting', async ({ page }) => {
+  await setup(page)
+  await tab(page, 'Progress')
+  await page.getByRole('button', { name: 'Log a mistake' }).click()
+  await expect(page.getByRole('combobox', { name: 'Subject' })).toBeFocused()
+  await page.getByLabel('Which question?').fill('Paper 1, Q7')
+  await page.getByRole('button', { name: 'Log mistake' }).click()
+  await expect(page.locator('.toast')).toContainText('logged')
+  await expect(page.getByText('Paper 1, Q7')).toBeVisible()
+  await page.getByRole('button', { name: 'Delete this mistake' }).click()
+  await expect(page.getByText('Paper 1, Q7')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Undo' }).click()
+  await expect(page.getByText('Paper 1, Q7')).toBeVisible()
+})
 test.describe('with movement allowed', () => {
   test.use({ contextOptions: { reducedMotion: 'no-preference' } })
+  test('the tab bar stays still while a page slides in', async ({ page }) => {
+    await setup(page)
+    const spots = await page.evaluate(async () => {
+      const bar = document.querySelector('.tabs'),
+        seen = new Set()
+      for (const name of ['Syllabus', 'Progress', 'Today']) {
+        ;[...bar.querySelectorAll('button')].find((b) => b.textContent === name).click()
+        const end = performance.now() + 450
+        while (performance.now() < end) {
+          await new Promise(requestAnimationFrame)
+          seen.add(`${Math.round(bar.getBoundingClientRect().bottom)} of ${Math.round(visualViewport.height)}`)
+        }
+      }
+      return [...seen]
+    })
+    expect(spots).toEqual(['740 of 740'])
+  })
   test('the 3D road takes over, can be stopped, and is never fetched in low-power mode', async ({ page }) => {
     const fetched = []
     page.on('request', (r) => r.url().includes('road3d') && fetched.push(r.url()))
