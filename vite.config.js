@@ -36,8 +36,8 @@ export default defineConfig({
           { src: '/screen-wide.png', sizes: '1440x900', type: 'image/png', form_factor: 'wide' },
         ],
         display: 'standalone',
-        background_color: '#f3f6f1',
-        theme_color: '#1c5b4c',
+        background_color: '#f6f8f7',
+        theme_color: '#00573f',
         icons: [
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
@@ -47,8 +47,8 @@ export default defineConfig({
       workbox: {
         // Packs are cached by the app itself, only for the subjects a student picks.
         // No runtimeCaching: requests to other origins, such as the analytics script, are never touched.
-        globPatterns: ['**/*.{js,css,html,svg,png}'],
-        globIgnores: ['screen-*.png'],
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        globIgnores: ['screen-*.png', 'share.png'],
         navigateFallback: '/index.html',
         cleanupOutdatedCaches: true,
         clientsClaim: true,

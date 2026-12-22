@@ -28,11 +28,17 @@ const code = files.filter((f) => f.endsWith('.js'))
 if (code.some((f) => read(f).includes('Preview build. These questions may be unreviewed')))
   problems.push('This is a preview build with unreviewed questions. Run "npm run build" instead.')
 
-// First load: the page, plus every script and style it names directly.
+// First load: the page, plus every script, style and font it names directly.
 const html = read('index.html')
-const first = ['index.html', ...[...html.matchAll(/(?:src|href)="\/(assets\/[^"]+\.(?:js|css))"/g)].map((m) => m[1])]
+const first = [
+  'index.html',
+  ...[...html.matchAll(/(?:src|href)="\/(assets\/[^"]+\.(?:js|css|woff2))"/g)].map((m) => m[1]),
+]
 const size = first.reduce((a, f) => a + zlib.gzipSync(fs.readFileSync(path.join(dir, f))).length, 0)
 console.log(`First load: ${(size / 1024).toFixed(1)} KB gzipped (limit ${LIMIT / 1024} KB)`)
+if (!first.some((f) => f.endsWith('.woff2'))) problems.push('The heading font is not preloaded')
+if (!sw.includes('.woff2')) problems.push('The heading font is not kept for offline use')
+if (!files.includes('share.png')) problems.push('share.png is missing')
 if (size > LIMIT) problems.push('First load is over the limit')
 
 for (const p of problems) console.error(`✗ ${p}`)
