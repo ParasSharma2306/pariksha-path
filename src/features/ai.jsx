@@ -51,7 +51,12 @@ export default function AI() {
         </div>
         {view === 'setup' && (
           <div hidden={!!lesson}>
-            <Setup say={say} onLesson={setLesson} onDone={() => setView('ask')} />
+            <Setup
+              say={say}
+              onLesson={setLesson}
+              back={start.back ? 'Back to the test' : 'Back to the question'}
+              onDone={() => (start.back ? setNav({ dialog: null, ai: null }) : setView('ask'))}
+            />
           </div>
         )}
         {lesson && (
@@ -234,7 +239,7 @@ function Ask({ start, say, onSetup }) {
   )
 }
 
-function Setup({ say, onLesson, onDone }) {
+function Setup({ say, onLesson, onDone, back }) {
   const ai = useAI(),
     shown = PROVIDERS.filter((p) => allowed(p, ai.adult)),
     // Nothing is chosen for the student. A key they already use is shown again.
@@ -297,7 +302,7 @@ function Setup({ say, onLesson, onDone }) {
           </button>
         </>
       )}
-      <button onClick={onDone}>Back to the question</button>
+      <button onClick={onDone}>{back}</button>
     </div>
   )
 }

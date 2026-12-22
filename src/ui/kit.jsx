@@ -146,6 +146,7 @@ export function Seg({ value, onChange, options, label, views }) {
       {options.map(([id, text]) => (
         <button
           key={id}
+          type="button"
           aria-pressed={value === id}
           onClick={(e) => {
             if (views) {

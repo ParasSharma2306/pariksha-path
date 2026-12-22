@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { Suspense, useEffect, useMemo, useState } from 'react'
 import { active, logMistakes } from '../app/actions'
 import { useData } from '../app/data'
 import { setNav, useBack, useNav } from '../app/nav'
@@ -15,6 +15,9 @@ import { toast } from '../ui/toast'
 import { fromQuestion } from '../ai/prompts'
 import { AIButtons, openAI } from './ai-buttons'
 import { REPO, Steps } from './question'
+import { ready as later } from '../app/ready'
+
+const AITests = later(() => import('./ai-test'))
 
 const MODES = [
   ['practice', 'Practice'],
@@ -31,7 +34,7 @@ const TYPE = {
 }
 
 /** The paper being answered. It stays here while you look at another tab, until you leave it. */
-const desk = { paper: null, parts: {} }
+const desk = { paper: null, parts: {}, ai: false }
 function useDesk(name, first) {
   const [v, set] = useState(() => (name in desk.parts ? desk.parts[name] : (desk.parts[name] = first())))
   return [
@@ -48,7 +51,13 @@ export default function Practice() {
     nav = useNav(),
     [paper, putPaper] = useState(desk.paper),
     [bad, setBad] = useState(false),
-    [open, setOpen] = useState(null)
+    [open, setOpen] = useState(null),
+    [ai, putAI] = useState(desk.ai)
+  const setAI = (on) => {
+    desk.ai = on
+    putAI(on)
+    scrollTo(0, 0)
+  }
   const setPaper = (p) => {
     desk.paper = p
     desk.parts = {}
@@ -62,8 +71,17 @@ export default function Practice() {
     setNav({ quick: null })
     setOpen(p)
     setBad(!p)
-    if (p) setPaper(null)
+    if (p) {
+      setPaper(null)
+      setAI(false)
+    }
   }, [quick])
+  if (ai)
+    return (
+      <Suspense fallback={<Empty>Loading</Empty>}>
+        <AITests onExit={() => setAI(false)} />
+      </Suspense>
+    )
   if (paper)
     return <PaperView key={`${paper.seed}${paper.title}${paper.total}`} paper={paper} onExit={() => setPaper(null)} />
   const ready = subjects.filter(canPractise),
@@ -100,7 +118,7 @@ export default function Practice() {
       {!subjects.length ? (
         <Empty>Add a subject in Syllabus first.</Empty>
       ) : !ready.length ? (
-        <NothingYet subjects={subjects} />
+        <NothingYet subjects={subjects} onAI={() => setAI(true)} />
       ) : (
         <>
           <div className="picker">
@@ -114,11 +132,12 @@ export default function Practice() {
             )}
           </div>
           {ready.includes(s) ? (
-            <Builder key={s.id} s={s} onPaper={setPaper} />
+            <Builder key={s.id} s={s} onPaper={setPaper} onAI={() => setAI(true)} />
           ) : (
             <>
               <Waiting ids={s.chapters.map((c) => c.id)} />
               <Papers list={[s]} />
+              <WithAI onOpen={() => setAI(true)} />
             </>
           )}
           {rest.length > 0 && (
@@ -165,7 +184,7 @@ function Waiting({ ids }) {
   )
 }
 /** The public site before any question has been checked: lead with what works today. */
-function NothingYet({ subjects }) {
+function NothingYet({ subjects, onAI }) {
   return (
     <>
       <div className="prose">
@@ -173,6 +192,7 @@ function NothingYet({ subjects }) {
         <p>These open as PDFs on the CBSE site. Time yourself, mark it with the scheme, then log what you missed.</p>
       </div>
       <Papers list={subjects} />
+      <WithAI onOpen={onAI} />
       <Stuck />
       <section className="later">
         <h2>Practice questions</h2>
@@ -184,6 +204,16 @@ function NothingYet({ subjects }) {
     </>
   )
 }
+const WithAI = ({ onOpen }) => (
+  <section className="later stuck">
+    <h2>Make a test with AI</h2>
+    <p>
+      Pick your chapters and get a multiple choice or written test, with your own API key. Nobody has reviewed these
+      questions, so some can be wrong.
+    </p>
+    <button onClick={onOpen}>Open AI tests</button>
+  </section>
+)
 const Stuck = () => (
   <section className="later stuck">
     <h2>Stuck on a question?</h2>
@@ -222,7 +252,7 @@ function Papers({ list }) {
   )
 }
 
-function Builder({ s, onPaper }) {
+function Builder({ s, onPaper, onAI }) {
   const [mode, setMode] = useState('practice'),
     [levels, setLevels] = useState(['easy', 'moderate']),
     [total, setTotal] = useState(20),
@@ -384,6 +414,7 @@ function Builder({ s, onPaper }) {
         </Empty>
       )}
       <Papers list={[s]} />
+      <WithAI onOpen={onAI} />
       <Stuck />
     </>
   )

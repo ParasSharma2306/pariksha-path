@@ -6,7 +6,8 @@ You do not need to code to help. The most useful thing right now is **checking q
 
 - Every chapter, mark, code and date comes from cbse.gov.in or cbseacademic.nic.in, with its link and the date you checked it. If you cannot find it, leave it empty, mark it `unverified` and add it to [TODO.md](TODO.md). Never guess.
 - Do not copy NCERT text, CBSE questions or another site's questions. Write your own. Chapter names are fine.
-- No AI features, accounts, ads or extra trackers.
+- No accounts, ads or extra trackers.
+- AI is optional, off by default and uses the student's own key. It has fixed jobs and no open chat. Questions made by AI are never added to `questions/`, `packs/` or the generators, and always say "AI generated, not reviewed".
 
 ## Check a question set (generator)
 

@@ -9,6 +9,7 @@ A free study tracker and practice site for CBSE Classes 9 to 12. It shows each s
 - **Practice:** generated numericals with marking steps, timed tests, challenge links, official paper links
 - **Progress:** mistake log, mock marks, marks calculator, backup
 - **AI help (optional, off by default):** copies a ready prompt for any AI app, or answers with the student's own API key
+- **AI tests (optional, own key):** a multiple choice, written or mixed test from the chapters the student picks. Always labelled "AI generated, not reviewed"
 
 No accounts, no ads, no server. Progress stays on the student's device, and the app works offline and installs on phones and PCs.
 
@@ -35,7 +36,7 @@ SHOW_UNREVIEWED=1 npm run dev    # also shows questions and cards waiting for re
 
 ## AI help
 
-It does three things: explain a question, mark an answer, explain a mistake. There is no open chat. "Copy for AI" needs no key and sends nothing.
+It explains a question, marks an answer, explains a mistake and makes tests. There is no open chat. "Copy for AI" needs no key and sends nothing.
 
 - **Providers** are in one file, `src/ai/providers.js`: model, price, free limit, smallest payment, age rule, links and the date each was checked. Update that date whenever you change a number.
 - **Age.** The app asks before it shows any provider. Under 18 it shows only providers whose terms allow it, which today is OpenAI, with a parent's or guardian's agreement.
@@ -44,6 +45,15 @@ It does three things: explain a question, mark an answer, explain a mistake. The
 - **Content-Security-Policy.** `scripts/vite-csp.js` writes it into the built page. It allows this site, Umami and the four API hosts. `npm run check:dist` fails if it does not match the page.
 - **Tutorials** are data in `src/ai/tutorials/`, one file per provider, with a source on every step and the date it was checked. If a page could not be seen, the step is text and is listed in [TODO.md](TODO.md). They load only when opened.
 - **Comparing models.** `node scripts/compare-ai.mjs` runs 20 questions through all four with your own keys and writes `ai-comparison.md`. It does not save keys. Claude and ChatGPT are marked "Recommended" by the owner's choice. The comparison has not been run yet. If it shows one is clearly worse, set `recommended: false` in the provider file.
+
+## AI tests
+
+Opened from Practice, and loaded only then. The code is in `src/features/ai-test/`, with the logic in `src/ai/`.
+
+- **Making one** (`make-test.js`). Questions come in small batches, as JSON that is checked in `schema.js` and then against our own rules. A second request solves each question without seeing the key. For a written question with no single result, a third compares the two answers. If they do not agree, the question is replaced, at most twice. A run stops at three times the usual number of requests.
+- **What this cannot promise.** Our data has chapter names, not chapter contents, so nothing proves that a question is inside the CBSE syllabus. The same model writes and checks, so it catches slips, not a shared misunderstanding.
+- **Limits and sizes** for each model are in `abilities.js`, with sources. `steady.js` spaces requests and waits out short limits. `estimate.js` shows the cost first.
+- **Saving.** Each test has its own two files in the private file system (`src/storage/tests.js`), written after every batch, so it can go on after a crash.
 
 To help, read [CONTRIBUTING.md](CONTRIBUTING.md). To put it online, read [deploy/README.md](deploy/README.md). Open items are in [TODO.md](TODO.md).
 

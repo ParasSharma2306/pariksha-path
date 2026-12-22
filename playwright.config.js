@@ -16,7 +16,11 @@ export default defineConfig({
   reporter: 'list',
   use: { browserName: 'chromium', trace: 'retain-on-failure' },
   projects: [
-    { name: 'site', testMatch: ['site.spec.js', 'ai.spec.js'], use: { ...phone, baseURL: 'http://localhost:4173' } },
+    {
+      name: 'site',
+      testMatch: ['site.spec.js', 'ai.spec.js', 'ai-test.spec.js'],
+      use: { ...phone, baseURL: 'http://localhost:4173' },
+    },
     { name: 'preview', testMatch: 'practice.spec.js', use: { ...phone, baseURL: 'http://localhost:4174' } },
   ],
   webServer: [

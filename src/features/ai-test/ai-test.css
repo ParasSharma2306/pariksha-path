@@ -1,0 +1,41 @@
+/* Loaded with the AI tests, so the first load does not carry it. */
+.ai-label {
+  border: 1.5px dashed var(--warm);
+  border-radius: var(--r);
+  padding: 8px 12px;
+  font-size: 0.9rem;
+}
+.ai-tests .test {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 10px 0;
+  display: grid;
+  justify-content: start;
+  justify-items: start;
+  gap: 2px;
+  text-align: left;
+  font-weight: 400;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.ai-tests .test small {
+  overflow-wrap: anywhere;
+}
+.cost {
+  background: var(--soft);
+  border-radius: var(--r);
+  padding: 12px 14px;
+}
+.cost > * + * {
+  margin-top: 6px;
+}
+.cost small {
+  display: block;
+}
+.report {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.88rem;
+}

@@ -28,14 +28,19 @@ export default function About() {
       </p>
       <p>
         If you add your own API key, your question, its marks, the marking scheme and your answer go straight from your
-        browser to the company you chose. Your name, subjects and progress are never sent, and we never see any of it.
-        That company’s own privacy rules apply. On Google’s free plan, Google may use what you send to improve its
-        products, and people may read it.
+        browser to the company you chose. Your name and progress are never sent, and we never see any of it. That
+        company’s own privacy rules apply. On Google’s free plan, Google may use what you send to improve its products,
+        and people may read it.
       </p>
       <p>
         Your key is saved only in this browser, apart from your study data. It is never put in a backup, a challenge
         link, an address or the usage statistics. You can delete it with one tap in Theme and settings, AI help. Your
         answer about your age and today’s number of requests are kept there too.
+      </p>
+      <p>
+        If you make a test with AI, the class, subject, chapter names and your choices for that test are sent too.
+        Nobody reviews those questions. They are marked “AI generated, not reviewed” and are kept apart from the
+        questions people have checked.
       </p>
       <p>AI answers can be wrong. Check them against your textbook or ask your teacher.</p>
       <h2>Where the facts come from</h2>

@@ -1,5 +1,5 @@
-/** The only way to reach the storage worker. Rejects when OPFS is missing, so the app can say so. */
-export function openStorage(store) {
+/** The only way to reach the storage worker. Returns a function that rejects when OPFS is missing, so the app can say so. */
+export function connect() {
   const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' })
   const waiting = new Map()
   let next = 1
@@ -13,11 +13,15 @@ export function openStorage(store) {
     for (const w of waiting.values()) w.no(new Error('Storage could not start'))
     waiting.clear()
   }
-  const ask = (body) =>
+  return (body) =>
     new Promise((ok, no) => {
       const id = next++
       waiting.set(id, { ok: ok, no })
-      worker.postMessage({ id, store, ...body })
+      worker.postMessage({ id, ...body })
     })
+}
+export function openStorage(store) {
+  const send = connect(),
+    ask = (body) => send({ store, ...body })
   return { load: () => ask({ op: 'load' }), save: (json, baseSeq) => ask({ op: 'save', json, baseSeq }) }
 }
