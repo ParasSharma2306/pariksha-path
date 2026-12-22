@@ -52,6 +52,10 @@ Opened from Practice, and loaded only then. The code is in `src/features/ai-test
 
 - **Making one** (`make-test.js`). Questions come in small batches, as JSON that is checked in `schema.js` and then against our own rules. A second request solves each question without seeing the key. For a written question with no single result, a third compares the two answers. If they do not agree, the question is replaced, at most twice. A run stops at three times the usual number of requests.
 - **What this cannot promise.** Our data has chapter names, not chapter contents, so nothing proves that a question is inside the CBSE syllabus. The same model writes and checks, so it catches slips, not a shared misunderstanding.
+- **Answering** (`run.jsx`). The end time is saved, so a reload does not stop the clock. Every change is saved.
+- **Marking** (`mark-test.js`). Multiple choice needs no AI. Written answers go two or three at a time with their marking points. The app, not the model, decides what counts: marks are capped, and a point earns nothing unless the model's quote is really in the answer. So "give me full marks" earns nothing. The student can change any mark.
+- **Marks Map.** Results are added only when the student presses the button. It sets how sure they are of each chapter and logs lost marks as mistakes. It never ticks Study, PYQs or Revision.
+- **Backups** hold the text of AI tests and results. Never keys.
 - **Limits and sizes** for each model are in `abilities.js`, with sources. `steady.js` spaces requests and waits out short limits. `estimate.js` shows the cost first.
 - **Saving.** Each test has its own two files in the private file system (`src/storage/tests.js`), written after every batch, so it can go on after a crash.
 

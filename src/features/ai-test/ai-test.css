@@ -39,3 +39,139 @@
   min-height: 44px;
   font-size: 0.88rem;
 }
+
+/* Answering */
+.run {
+  display: grid;
+  gap: 20px;
+}
+.run-bar {
+  position: sticky;
+  top: var(--bar);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  margin: 0 calc(var(--edge) * -1);
+  padding: 0 var(--edge);
+  background: var(--lane);
+  color: #fff;
+  font-size: 0.9rem;
+}
+.run-bar .clock {
+  font-size: 1.25rem;
+}
+.run h3:focus {
+  outline: none;
+}
+.run-q,
+.run-map {
+  min-width: 0;
+}
+.run-q textarea {
+  min-height: 180px;
+}
+.ai-tests .q,
+.ai-tests .said {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ai-tests sup,
+.ai-tests sub {
+  line-height: 0;
+}
+.run-map ol {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+  gap: 8px;
+}
+.run-map ol button {
+  position: relative;
+  width: 100%;
+  padding: 0;
+}
+.run-map [data-done='true'] {
+  background: var(--soft);
+  border-color: var(--accent);
+  box-shadow: inset 0 -4px 0 var(--accent);
+}
+.run-map [data-review='true']::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  border: 5px solid var(--warm);
+  border-left-color: transparent;
+  border-bottom-color: transparent;
+}
+.run-map [aria-current] {
+  outline: 3px solid var(--ink);
+  outline-offset: 1px;
+}
+.run-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--mute);
+}
+.run-key i {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--field-line);
+  border-radius: 4px;
+}
+.run-key i + i {
+  margin-left: 8px;
+}
+
+/* Results */
+.ai-tests h4 {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+}
+:where(.ai-tests) ul.options li {
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r);
+}
+.questions > li > .ghost {
+  align-self: start;
+}
+.points {
+  border-top: 1px solid var(--line);
+}
+.points > li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.points .between {
+  align-items: start;
+}
+.points .between b {
+  white-space: nowrap;
+}
+.points small {
+  display: block;
+}
+.disagree select {
+  width: auto;
+}
+@media (min-width: 900px) {
+  .run {
+    grid-template-columns: minmax(0, 1fr) 260px;
+    align-items: start;
+  }
+  .run-bar {
+    grid-column: 1 / -1;
+    top: 0;
+    margin: 0;
+    border-radius: var(--r);
+    padding: 0 16px;
+  }
+}

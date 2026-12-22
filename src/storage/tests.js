@@ -19,11 +19,13 @@ const goodQuestion = (q) =>
   (list(q.options)
     ? q.options.every(str) && Number.isInteger(q.answer)
     : str(q.answer) && list(q.points) && q.points.every((p) => map(p) && str(p.text) && Number.isFinite(p.marks)))
+const STAGES = ['making', 'ready', 'running', 'hand-in', 'photos', 'check', 'marking', 'done']
 /** A saved or restored test in full, or null if it is damaged or from a newer version. */
 export function readTest(x) {
   if (!map(x) || x.v !== VERSION || !str(x.id) || !/^[a-z0-9-]{4,40}$/i.test(x.id)) return null
-  if (!list(x.questions) || !x.questions.every(goodQuestion) || !list(x.slots) || !list(x.chapters)) return null
-  if (![x.subject, x.stage].every(str) || !Number.isFinite(x.at)) return null
+  if (!list(x.questions) || !x.questions.every(goodQuestion) || !list(x.slots) || !x.slots.every(map)) return null
+  if (!list(x.chapters) || !x.chapters.every((c) => map(c) && str(c.id) && str(c.name))) return null
+  if (!str(x.subject) || !STAGES.includes(x.stage) || !Number.isFinite(x.at)) return null
   const marks = map(x.marks) ? x.marks : {}
   if (!Object.values(marks).every((m) => map(m) && list(m.points) && m.points.every((p) => Number.isFinite(p.got))))
     return null

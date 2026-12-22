@@ -3,10 +3,21 @@ import { today } from '../engine/dates'
 import { migrate } from '../storage/migrate'
 import { store, update } from '../storage/store'
 
-export function downloadBackup() {
+/** AI tests are kept apart from the study data, so they are loaded only when a backup is made or restored. */
+const aiTests = () => import('../storage/tests')
+
+/** Study data and the text of AI tests. Never a photo and never a key. */
+export async function downloadBackup() {
   const day = today()
   update((s) => ({ ...s, lastBackup: day }))
-  const url = URL.createObjectURL(new Blob([JSON.stringify(store.state)], { type: 'application/json' }))
+  const tests = await aiTests()
+    .then(async ({ shelf, forBackup }) => {
+      await shelf.start()
+      return shelf.view.tests.map(forBackup)
+    })
+    .catch(() => [])
+  const file = tests.length ? { ...store.state, aiTests: tests } : store.state
+  const url = URL.createObjectURL(new Blob([JSON.stringify(file)], { type: 'application/json' }))
   const a = document.createElement('a')
   a.href = url
   a.download = `pariksha-path-${day}.json`
@@ -21,7 +32,11 @@ export function ImportBackup() {
     setMsg('')
     if (!f) return
     try {
-      setGot(migrate(JSON.parse(await f.text())))
+      const file = JSON.parse(await f.text()),
+        state = migrate(file),
+        // A file without them leaves the tests on this device alone.
+        tests = Array.isArray(file.aiTests) ? file.aiTests.map((await aiTests()).readTest).filter(Boolean) : null
+      setGot({ state, tests })
     } catch (e) {
       setMsg(e instanceof SyntaxError ? 'This file is not a Pariksha Path backup.' : e.message)
     }
@@ -35,13 +50,15 @@ export function ImportBackup() {
       {got && (
         <div className="notice">
           <p>
-            This backup has {got.profile.subjects.length} subjects, {Object.keys(got.chapters).length} chapters with
-            progress and {got.tasks.length} tasks. It will replace everything on this device.
+            This backup has {got.state.profile.subjects.length} subjects, {Object.keys(got.state.chapters).length}{' '}
+            chapters with progress and {got.state.tasks.length} tasks. It will replace everything on this device.
+            {got.tests && ` It also has ${got.tests.length} AI ${got.tests.length === 1 ? 'test' : 'tests'}.`}
           </p>
           <button
             className="main"
-            onClick={() => {
-              update(() => ({ ...got, timer: null }))
+            onClick={async () => {
+              if (got.tests) await (await aiTests()).shelf.replace(got.tests)
+              update(() => ({ ...got.state, timer: null }))
               setGot(null)
               setMsg('Backup restored.')
             }}

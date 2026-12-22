@@ -38,9 +38,10 @@ export default function About() {
         answer about your age and today’s number of requests are kept there too.
       </p>
       <p>
-        If you make a test with AI, the class, subject, chapter names and your choices for that test are sent too.
-        Nobody reviews those questions. They are marked “AI generated, not reviewed” and are kept apart from the
-        questions people have checked.
+        If you make a test with AI, the class, subject, chapter names and your choices for that test are sent too. When
+        you ask for marks, the written questions, their marking points and your answers are sent. Multiple choice is
+        marked on this device. Nobody reviews those questions. They are marked “AI generated, not reviewed” and are kept
+        apart from the questions people have checked. The marks are an estimate.
       </p>
       <p>AI answers can be wrong. Check them against your textbook or ask your teacher.</p>
       <h2>Where the facts come from</h2>

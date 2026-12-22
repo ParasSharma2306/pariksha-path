@@ -4,6 +4,7 @@ import { abilities } from './abilities'
 import { cost, provider } from './providers'
 import { MOST, toMake } from './estimate'
 import { fillTest, finished } from './make-test'
+import { markTest } from './mark-test'
 import { steady } from './steady'
 import { shelf } from '../storage/tests'
 
@@ -56,7 +57,7 @@ export const letGo = (id) => {
   held.delete(id)
 }
 
-const WORK = { make: fillTest }
+const WORK = { make: fillTest, mark: markTest }
 
 /** Resolves to true when the work is finished. What was done before a problem is already saved. */
 export async function start(id, kind, using) {
@@ -106,6 +107,7 @@ export async function start(id, kind, using) {
   // At the most, a test with some questions is finished, only shorter.
   if (problem === 'cap' && doc().questions.length) problem = null
   if (kind === 'make' && !problem) change(finished)
+  if (kind === 'mark' && !problem) change((d) => ({ ...d, stage: 'done' }))
   await shelf.flush()
   put(id, problem ? { kind, problem } : null)
   return !problem

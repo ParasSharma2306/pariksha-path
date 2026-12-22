@@ -9,6 +9,10 @@ import { Icon, Trip } from '../../ui/kit'
 import { toast } from '../../ui/toast'
 import { Label, plural, setUpKey, Stopped, titleOf, totalOf, Used, using, Waiting } from './kit'
 import { Make } from './make'
+import { HandIn, Marking } from './marking'
+import { Results } from './results'
+import { Run } from './run'
+import { gotIn } from '../../ai/mark-test'
 import './ai-test.css'
 
 /** Where the student is. It stays while they look at another tab of the app. "new" is the form. */
@@ -26,7 +30,15 @@ export default function AITests({ onExit }) {
   useEffect(() => void shelf.start(), [])
   useBack(true, onExit)
   useBack(!!at, () => open(null))
-  const doc = tests.find((d) => d.id === at)
+  const doc = tests.find((d) => d.id === at),
+    // Closing now would lose answers, so the browser asks first.
+    risky = ['off', 'error'].includes(status) && tests.some((d) => ['running', 'hand-in', 'marking'].includes(d.stage))
+  useEffect(() => {
+    if (!risky) return
+    const ask = (e) => e.preventDefault()
+    addEventListener('beforeunload', ask)
+    return () => removeEventListener('beforeunload', ask)
+  }, [risky])
   return (
     <div className="ai-tests stack">
       <div className="row between no-print">
@@ -71,6 +83,10 @@ function Trouble({ status }) {
 const STATE = {
   making: (d) => `${d.questions.length} of ${d.wanted} questions ready`,
   ready: (d) => `Ready, ${plural(d.questions.length, 'question')}`,
+  running: (d) => `Started, on question ${d.on ?? 1} of ${d.questions.length}`,
+  'hand-in': () => 'Waiting to be marked',
+  marking: () => 'Marking is not finished',
+  done: (d) => `${d.questions.reduce((a, q) => a + gotIn(d.marks[q.n]), 0)} of ${totalOf(d)} marks`,
 }
 function List({ tests, onOpen }) {
   const remove = (d) => {
@@ -109,7 +125,7 @@ function List({ tests, onOpen }) {
   )
 }
 
-const VIEW = { making: Making, ready: Ready }
+const VIEW = { making: Making, ready: Ready, running: Run, 'hand-in': HandIn, marking: Marking, done: Results }
 function Open({ doc }) {
   const [mine, setMine] = useState(null)
   useEffect(() => {
@@ -215,6 +231,26 @@ function Ready({ doc }) {
         still be wrong.
       </p>
       <Used doc={doc} />
+      <div className="row">
+        <button
+          className="main"
+          onClick={() => {
+            const now = Date.now()
+            shelf.change(doc.id, (d) => ({
+              ...d,
+              stage: 'running',
+              on: 1,
+              endsAt: d.minutes ? now + d.minutes * 60_000 : null,
+            }))
+            scrollTo(0, 0)
+          }}
+        >
+          Start the test
+        </button>
+      </div>
+      {doc.minutes > 0 && (
+        <small>The clock keeps going if you close the app. Your answers are saved as you type.</small>
+      )}
     </section>
   )
 }
