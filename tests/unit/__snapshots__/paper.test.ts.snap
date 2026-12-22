@@ -1,0 +1,26 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a link made in December 2026 still opens the same questions 1`] = `
+[
+  [
+    "Find the HCF of 117 and 26.",
+    "13",
+    [
+      "26",
+      "13",
+      "2",
+      "234",
+    ],
+  ],
+  [
+    "A train covers 120 km at a uniform speed. If the speed had been 10 km/h more, it would have taken 1 hour less for the same journey. Find the speed of the train.",
+    "30 km/h",
+    undefined,
+  ],
+  [
+    "Find the force between point charges of 1 μC and 8 μC placed 10 cm apart in air. (Take 1/4πε₀ = 9 × 10⁹ N m² C⁻²)",
+    "7.2 N, repulsive",
+    undefined,
+  ],
+]
+`;
