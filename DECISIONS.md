@@ -34,3 +34,11 @@ A short log of choices made while finishing the app, so they can be questioned l
 - **Twelve new question sets**, only where a second calculation can start from the printed question. Topics were checked against the 2026-27 syllabus. For example, Class 10 segments use only a right angle, because CBSE limits the angles. Standard electrode potentials were left out, because they would be data we had not checked.
 - **Fifty-five new cards,** all identities, derivatives and integrals. A test reads the words on the card and compares both sides with numbers, so a wrong sign fails the build. They still need two people.
 - **Past papers link to CBSE's own files.** Each of the 171 was opened on 23 December 2026, and the file names inside each ZIP were read. The size is shown because some are over 100 MB. The second board exam and the compartment papers are left out to keep the list short.
+
+## Extras (December 2026)
+
+- **Calendar times have no time zone,** like the times in the app: 10:30 stays 10:30 on the student's clock. Each event keeps the same id, so most calendars update it when the file is added again. Planned tasks are all-day entries, because the planner has no hours.
+- **The progress picture** has the share of the syllabus covered, strong chapters, streak, focus hours and, if wanted, each subject. It has no name, class, marks, mistakes or dates. A subject the student added is only "Other subject", because its name could say anything. The student sees the picture before saving it.
+- **Night-before list:** Today shows it from two days before a paper, and Exams has it for every subject at any time. It opens chapters that were started first, because one evening is for what you already know, and keeps the others in a closed list.
+- **A right answer the night before ends that question.** Before, it was set for the exam day.
+- **Tapping the open tab** in the bar goes back to its first view.

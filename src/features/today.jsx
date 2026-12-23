@@ -1,15 +1,16 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
-import { addTask, active, patch } from '../app/actions'
+import { useEffect, useMemo, useState } from 'react'
+import { addTask, patch } from '../app/actions'
 import { useData } from '../app/data'
 import { note, setNote } from '../app/device'
+import { saveFile } from '../app/file'
 import { install, installed, isApple, useInstall } from '../app/install'
 import { go, setNav, still, useNav, useSeg } from '../app/nav'
+import { calendar } from '../engine/calendar'
 import { addDays, daysBetween, inDays, mins, nice, timeRange } from '../engine/dates'
 import { streak } from '../engine/planner'
-import { answerReview } from '../engine/revision'
 import { suggestions, topThree } from '../engine/score'
 import { subjectProgress } from '../engine/subject'
-import { store, update, useAppState } from '../storage/store'
+import { store, useAppState } from '../storage/store'
 import { Empty, Icon, Odo, Seg, Trip, useWide } from '../ui/kit'
 import { Rest } from '../ui/rest'
 import { Milestone, Road } from '../ui/road'
@@ -17,48 +18,21 @@ import { stonesShown } from '../ui/road-plan'
 import { downloadBackup } from './backup'
 import { checksOf } from './checks'
 import { Planner, TaskDialog, TaskRow, usePlan } from './planner'
+import { ReviewList } from './reviews'
 import { toast } from '../ui/toast'
 import { drive, FocusTimer } from './timer'
 
-const SavedQuestion = lazy(() => import('./saved-question'))
-
 function Reviews() {
-  const state = useAppState(),
-    { day, exam, chapterName } = useData(),
-    [open, setOpen] = useState('')
-  const due = state.reviews.filter((r) => r.due <= day),
-    later = state.reviews.filter((r) => r.due > day).sort((a, b) => (a.due < b.due ? -1 : 1))[0]
-  if (!state.reviews.length) return null
-  const answer = (r, right) => {
-    const next = answerReview(r, right, day, exam(r.subjectId)?.date ?? null)
-    update((s) => active({ ...s, reviews: s.reviews.flatMap((x) => (x.id !== r.id ? [x] : next ? [next] : [])) }, day))
-  }
+  const { reviews } = useAppState(),
+    { day } = useData()
+  const due = reviews.filter((r) => r.due <= day),
+    later = reviews.filter((r) => r.due > day).sort((a, b) => (a.due < b.due ? -1 : 1))[0]
+  if (!reviews.length) return null
   return (
     <section className="card" aria-label="Questions to try again">
       <h2>Try again{due.length ? ` (${due.length})` : ''}</h2>
       {due.length === 0 && later && <p>Nothing due. The next one returns {inDays(daysBetween(day, later.due))}.</p>}
-      <ul className="plain">
-        {due.slice(0, 8).map((r) => (
-          <li key={r.id} className="review">
-            <b>{r.ref ? (chapterName(r.chapterId) ?? r.label) : r.label}</b>
-            <small>
-              {chapterName(r.chapterId)} · missed {inDays(daysBetween(day, r.missedOn))}
-            </small>
-            {r.ref &&
-              (open === r.id ? (
-                <Suspense fallback={null}>
-                  <SavedQuestion refer={r.ref} />
-                </Suspense>
-              ) : (
-                <button onClick={() => setOpen(r.id)}>Show the question</button>
-              ))}
-            <div className="row">
-              <button onClick={() => answer(r, true)}>Got it right</button>
-              <button onClick={() => answer(r, false)}>Missed it again</button>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <ReviewList list={due.slice(0, 8)} />
     </section>
   )
 }
@@ -267,6 +241,19 @@ export function Today() {
               )
             )}
           </p>
+          {next && left <= 2 && (
+            <section className="notice">
+              <p>
+                <b>
+                  {next.s.name} is {inDays(left)}.
+                </b>{' '}
+                Weak chapters, mistakes and due questions are in one list.
+              </p>
+              <button className="main" onClick={() => openEve(next.s.id)}>
+                Open the list
+              </button>
+            </section>
+          )}
           <section className="block" aria-label="Suggested next">
             <h2>Your next marks</h2>
             {!ideas.length && ready && (
@@ -327,6 +314,9 @@ export function Today() {
               Plan my day
             </button>
             <button onClick={() => go('practice')}>Practice test</button>
+            <button className="ghost share-it" onClick={() => setNav({ dialog: 'share' })}>
+              Share my progress
+            </button>
           </div>
           {!wide && todo}
         </div>
@@ -352,6 +342,7 @@ export function Today() {
     </>
   )
 }
+const openEve = (id) => setNav({ dialog: 'eve', eve: id })
 const VIEWS = [
   ['day', 'Today'],
   ['week', 'Week'],
@@ -362,6 +353,9 @@ function Timetable() {
   const { subjects, exam, examDays } = useData(),
     state = useAppState()
   const rows = [...subjects].sort((a, b) => ((exam(a.id)?.date ?? '9') < (exam(b.id)?.date ?? '9') ? -1 : 1))
+  const ahead = rows
+    .filter((s) => examDays(s.id) >= 0 && exam(s.id))
+    .map((s) => ({ id: s.id, name: s.name, ...exam(s.id) }))
   const set = (id, x) => {
     const old = exam(id) ?? {
         date: '',
@@ -377,6 +371,17 @@ function Timetable() {
         Class 10 and 12 dates come from the official CBSE date sheet for 2027. Class 9 and 11 dates are set by your
         school, so add them here.
       </p>
+      {ahead.length > 0 && (
+        <button
+          className="cal"
+          onClick={() => {
+            saveFile('exam-dates.ics', calendar({ exams: ahead, now: new Date() }), 'text/calendar')
+            toast('Calendar file saved. Open it to add your exams.')
+          }}
+        >
+          Add my exams to a calendar
+        </button>
+      )}
       <ul className="plain exams">
         {rows.map((s) => {
           const e = exam(s.id),
@@ -405,6 +410,11 @@ function Timetable() {
                     {nice(e.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })},{' '}
                     {timeRange(e.start, e.minutes)} ({mins(e.minutes)})
                   </p>
+                )}
+                {(d === null || d >= 0) && (
+                  <button className="link" onClick={() => openEve(s.id)}>
+                    Night-before list<span className="sr"> for {s.name}</span>
+                  </button>
                 )}
                 <details>
                   <summary>Change date</summary>

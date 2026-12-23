@@ -1,3 +1,5 @@
+import { saveFile } from '../app/file'
+import { calendar } from '../engine/calendar'
 import { useState } from 'react'
 import { addTask, editTask, remove, toggleTask } from '../app/actions'
 import { useData } from '../app/data'
@@ -177,6 +179,7 @@ export function Planner() {
   const week = weekOf(at),
     st = weekStats(state.tasks, state.sessions, at),
     next = [...week, ...weekOf(addDays(at, 7))].filter((d) => d >= day)
+  const ahead = state.tasks.filter((t) => !t.done && t.date >= day && week.includes(t.date))
   const top = Math.max(1, ...st.bySubject.map((x) => x.minutes))
   const say = (n) =>
     toast(
@@ -215,6 +218,16 @@ export function Planner() {
             Plan this week for me
           </button>
           {!week.includes(day) && <button onClick={() => setAt(day)}>Back to this week</button>}
+          {ahead.length > 0 && (
+            <button
+              onClick={() => {
+                saveFile('week-plan.ics', calendar({ tasks: ahead, now: new Date() }), 'text/calendar')
+                toast('Calendar file saved. Open it to add your week.')
+              }}
+            >
+              Add this week to a calendar
+            </button>
+          )}
         </div>
         <p className="fine">
           Fills each day up to your target. Subjects with lower mock marks get more time. Unfinished tasks move to the

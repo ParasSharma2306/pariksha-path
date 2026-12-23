@@ -3165,3 +3165,36 @@ textarea {
     break-before: page;
   }
 }
+
+/* The list for the night before an exam */
+.lines {
+  list-style: none;
+  border-top: 1px solid var(--line);
+  margin: 6px 0 10px;
+}
+.lines li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.lines small {
+  display: block;
+}
+.share img {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+}
+.exams .link {
+  margin-left: -4px;
+}
+.quick .share-it {
+  grid-column: 1 / -1;
+}

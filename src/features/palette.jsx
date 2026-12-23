@@ -37,6 +37,7 @@ export default function Palette() {
     },
     { name: 'AI help', hint: 'Do', run: () => openAI() },
     { name: 'Download backup', hint: 'Do', run: downloadBackup },
+    { name: 'Share my progress', hint: 'Do', run: () => setNav({ dialog: 'share' }) },
     { name: 'Theme and settings', hint: 'Do', run: () => setNav({ dialog: 'settings' }) },
     ...THEMES.map((t) => ({
       name: t.name,
@@ -45,6 +46,7 @@ export default function Palette() {
     })),
     ...subjects.flatMap((s) => [
       { name: s.name, hint: 'Subject', run: () => go('syllabus', undefined, { subject: s.id }) },
+      { name: `Night before ${s.name}`, hint: 'Do', run: () => setNav({ dialog: 'eve', eve: s.id }) },
       ...s.chapters.map((c) => ({
         name: c.name,
         hint: s.name,

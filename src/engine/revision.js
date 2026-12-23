@@ -12,7 +12,9 @@ export const firstDue = (day, exam) => addDays(day, interval(0, exam ? daysBetwe
 
 /** Returns the item with a new due date, or null once all four gaps are done. */
 export function answerReview(item, right, day, exam) {
-  const stage = right ? item.stage + 1 : 0
-  if (stage >= INTERVALS.length) return null
-  return { ...item, stage, due: addDays(day, interval(stage, exam ? daysBetween(day, exam) : null)) }
+  const stage = right ? item.stage + 1 : 0,
+    left = exam ? daysBetween(day, exam) : null
+  // The night before, a right answer is the last one: the next date would be the exam day itself.
+  if (stage >= INTERVALS.length || (right && (left === 0 || left === 1))) return null
+  return { ...item, stage, due: addDays(day, interval(stage, left)) }
 }

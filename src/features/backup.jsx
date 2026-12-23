@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { saveFile } from '../app/file'
 import { today } from '../engine/dates'
 import { migrate } from '../storage/migrate'
 import { store, update } from '../storage/store'
@@ -17,12 +18,7 @@ export async function downloadBackup() {
     })
     .catch(() => [])
   const file = tests.length ? { ...store.state, aiTests: tests } : store.state
-  const url = URL.createObjectURL(new Blob([JSON.stringify(file)], { type: 'application/json' }))
-  const a = document.createElement('a')
-  a.href = url
-  a.download = `pariksha-path-${day}.json`
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(url), 10_000)
+  saveFile(`pariksha-path-${day}.json`, JSON.stringify(file), 'application/json')
 }
 export function ImportBackup() {
   const [got, setGot] = useState(null),

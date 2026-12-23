@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { loadPack, PACKS } from '../app/data'
+import { saveFile } from '../app/file'
 import { go } from '../app/nav'
 import { DIFFICULTY_LABEL } from '../engine/constants'
 import { newSeed } from '../engine/rng'
@@ -53,13 +54,8 @@ export function fileFrom(work, date) {
     else approved.push({ id, front, back })
   return { format: 'pariksha-review', version: 1, reviewer: work.name, date, approved, reports }
 }
-function save(file) {
-  const a = document.createElement('a')
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(file, null, 1) + '\n'], { type: 'application/json' }))
-  a.download = `${file.reviewer}-${file.date}.json`
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000)
-}
+const save = (file) =>
+  saveFile(`${file.reviewer}-${file.date}.json`, JSON.stringify(file, null, 1) + '\n', 'application/json')
 
 export default function Review() {
   const [work, setWork] = useState(load),

@@ -21,7 +21,7 @@ export default defineConfig({
   projects: [
     {
       name: 'site',
-      testMatch: ['site.spec.js', 'ai.spec.js', 'ai-test.spec.js', 'photos.spec.js', 'app.spec.js'],
+      testMatch: ['site.spec.js', 'ai.spec.js', 'ai-test.spec.js', 'photos.spec.js', 'app.spec.js', 'extras.spec.js'],
       use: { ...phone, baseURL: `http://localhost:${PORT}` },
     },
     { name: 'preview', testMatch: ['practice.spec.js', 'review.spec.js'], use: { ...phone, baseURL: `http://localhost:${PORT + 1}` } },

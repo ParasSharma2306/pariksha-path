@@ -82,6 +82,9 @@ Phase shows when each was planned. Ticked means built and tested.
 - [x] (1) Week planner: add, edit, tick, drag, move by touch or keyboard, start the timer from a task
 - [x] (1) Plan a day or week from a daily target, weak subjects get more time, unfinished tasks carry over
 - [x] (1) Weekly stats and time per subject
+- [x] Exam dates and the week plan as a calendar file
+- [x] Night-before list: weak chapters, mistakes and due questions
+- [x] Progress picture to share, with no personal details
 - [x] (1) Timer: 15/3, 25/5, 45/10, 60/10, custom, Space shortcut, logs to a chapter
 
 ### Syllabus
