@@ -159,7 +159,7 @@ export default function Practice() {
                 {rest.length} {rest.length === 1 ? 'subject' : 'subjects'} with nothing to practise yet
               </summary>
               <p>These have official papers only.</p>
-              <div className="row">
+              <div className="row names">
                 {rest.map((x) => (
                   <button
                     key={x.id}

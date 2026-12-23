@@ -52,3 +52,10 @@ A short log of choices made while finishing the app, so they can be questioned l
 - **Dates and marks come with a link** to the CBSE document. Where CBSE's marks are missing or do not add up, the page says so and gives none.
 - **`lastmod` in the sitemap** is the day the data was last checked against CBSE, not the day of the build.
 - **The preview build has none of this,** because it must not show up in searches.
+
+## Audit (December 2026)
+
+- **How:** a script walked every screen and dialog as ten students (Classes 9 and 10, and four streams each in 11 and 12), at 360x740 and 1366x800, in light and dark. Each had fresh data, or heavy data with very long names. It looked for sideways scrolling, clipped text, small targets, script errors and accessibility faults, also offline. It was repeated until nothing serious was left. Not every mix of student, size and theme was run.
+- **Found and fixed:** a long word in a name pushed rows off the screen in about ten places, scores broke over three lines, and a button was stretched across the desktop page. A test now covers long names.
+- **A damaged backup is refused** before it replaces good data. The check is loose on purpose: refusing a real backup is worse than one odd entry.
+- **Labels on the Marks Map** start with the group's name and not with the marks shown first. A name is what a voice user says and what a screen reader user looks for.

@@ -95,3 +95,67 @@ test('the progress picture is made on the device and says what is in it', async 
   expect(file.subarray(1, 4).toString()).toBe('PNG')
   expect(asked).toEqual([])
 })
+test('one very long word in a name never pushes anything off the screen', async ({ page }) => {
+  const long = 'Pneumonoultramicroscopicsilicovolcanoconiosis_and_electromagnetic_induction',
+    ids = { subjectId: 'mine', chapterId: 'c' },
+    day = soon(0)
+  const state = {
+    version: 1,
+    profile: { ready: true, class: 10, stream: '', subjects: ['10-041', 'mine'], dailyMinutes: 120 },
+    custom: [{ id: 'mine', name: long, class: 10 }],
+    edits: {
+      mine: {
+        names: {},
+        removed: [],
+        units: [{ id: 'u', name: long }],
+        chapters: [{ id: 'c', unitId: 'u', name: long }],
+      },
+    },
+    exams: { mine: { date: soon(1), start: '10:30', minutes: 180 } },
+    tasks: [{ id: 't', date: day, title: long, minutes: 30, done: false, ...ids }],
+    mistakes: [{ id: 'm', reason: 'silly', marks: 1, note: long, date: day, ...ids }],
+    reviews: [{ id: 'r', due: day, missedOn: day, stage: 0, label: long, ...ids }],
+    mocks: [{ id: 'k', group: long, subjectId: 'mine', got: 41.5, max: 80, date: day }],
+  }
+  await page.goto('/')
+  await page.getByText('I have a backup file').click()
+  await page
+    .getByLabel('Choose a backup file')
+    .setInputFiles({ name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(state)) })
+  await button(page, 'Replace with this backup').click()
+  const fits = async (where) => {
+    const out = await page.evaluate(() =>
+      [...document.querySelectorAll('.shell *')]
+        .filter(
+          (e) =>
+            !e.children.length &&
+            !e.closest('svg, .skip, .sr, [aria-hidden=true]') &&
+            getComputedStyle(e).visibility !== 'hidden',
+        )
+        .filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && e.getBoundingClientRect().width)
+        .map((e) => `${e.tagName} ${e.className} ${e.textContent.slice(0, 30)}`),
+    )
+    expect(out, where).toEqual([])
+  }
+  for (const width of [360, 1366]) {
+    await page.setViewportSize({ width, height: 740 })
+    for (const [t, views] of [
+      ['Today', ['Today', 'Week', 'Exams']],
+      ['Syllabus', ['Marks Map', 'Chapters', 'Cards']],
+      ['Practice', []],
+      ['Progress', ['Mistakes', 'Mocks', 'Marks', '2nd exam']],
+    ]) {
+      await tab(page, t)
+      if (t === 'Syllabus') {
+        await page.keyboard.press('Control+k')
+        await page.getByRole('dialog').locator('input').fill(long)
+        await page.keyboard.press('Enter')
+      }
+      for (const v of views) {
+        await page.locator('.seg.views').getByRole('button', { name: v, exact: true }).click()
+        await fits(`${width} ${t} ${v}`)
+      }
+      await fits(`${width} ${t}`)
+    }
+  }
+})

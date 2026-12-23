@@ -359,7 +359,7 @@ function Mocks() {
                     <b>{subject(x.subjectId)?.name ?? 'Removed subject'}</b>
                     <small>{nice(x.date)}</small>
                   </div>
-                  <span>
+                  <span className="score">
                     {x.got} of {x.max}
                   </span>
                   <button

@@ -54,3 +54,25 @@ export function migrate(input, steps = migrations, target = VERSION) {
     throw new Error('The subject list in this file is damaged.')
   return out
 }
+
+/**
+ * A stricter check for a file the student picks: every entry must be readable, or a screen could break
+ * after it has replaced good data. It asks for no more than the screens need. Saved data is not checked this way, because it must always open.
+ */
+export function checkFile(state) {
+  const lists = {
+    custom: [],
+    tasks: ['date'],
+    sessions: ['date'],
+    cards: [],
+    mistakes: ['date'],
+    reviews: ['due'],
+    mocks: ['date'],
+  }
+  const bad = (k) => new Error(`The "${k}" part of this file is damaged.`)
+  for (const [k, days] of Object.entries(lists))
+    for (const x of state[k]) if (!isObject(x) || days.some((d) => typeof x[d] !== 'string')) throw bad(k)
+  for (const k of ['edits', 'exams', 'chapters'])
+    for (const x of Object.values(state[k])) if (!isObject(x) && x !== null) throw bad(k)
+  return state
+}

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { decodeSlot, encodeSlot, readNewest, saveSlot } from '../../src/storage/slots'
-import { emptyState, migrate, NewerDataError, VERSION } from '../../src/storage/migrate'
+import { checkFile, emptyState, migrate, NewerDataError, VERSION } from '../../src/storage/migrate'
 import { Store } from '../../src/storage/store'
 
 const disk = () => {
@@ -100,6 +100,24 @@ describe('store', () => {
     expect(s.status).toBe('off')
     expect(f[0]).toBe(before)
   })
+})
+
+test('a picked file with unreadable entries is refused, and an odd but readable one is not', () => {
+  const ok = {
+    ...emptyState(),
+    mocks: [{ id: 'a', date: '' }],
+    tasks: [{ id: 'b', date: '2026-12-01', title: '' }],
+    exams: { x: null },
+  }
+  expect(checkFile(ok)).toBe(ok)
+  for (const bad of [
+    { mistakes: [null] },
+    { tasks: [{ id: 'a' }] },
+    { cards: ['x'] },
+    { chapters: { a: 3 } },
+    { reviews: [{ due: 4 }] },
+  ])
+    expect(() => checkFile({ ...emptyState(), ...bad })).toThrow(/damaged/)
 })
 
 describe('migrations', () => {

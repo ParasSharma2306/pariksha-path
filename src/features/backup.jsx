@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { saveFile } from '../app/file'
 import { today } from '../engine/dates'
-import { migrate } from '../storage/migrate'
+import { checkFile, migrate } from '../storage/migrate'
 import { store, update } from '../storage/store'
 
 /** AI tests are kept apart from the study data, so they are loaded only when a backup is made or restored. */
@@ -29,7 +29,7 @@ export function ImportBackup() {
     if (!f) return
     try {
       const file = JSON.parse(await f.text()),
-        state = migrate(file),
+        state = checkFile(migrate(file)),
         // A file without them leaves the tests on this device alone.
         tests = Array.isArray(file.aiTests) ? file.aiTests.map((await aiTests()).readTest).filter(Boolean) : null
       setGot({ state, tests })

@@ -99,7 +99,10 @@ test('a screen that breaks can be reloaded, and the backup still works', async (
     page.waitForEvent('download'),
     page.getByRole('button', { name: 'Download backup' }).click(),
   ])
-  const broken = { ...JSON.parse(fs.readFileSync(await file.path(), 'utf8')), mistakes: [null] }
+  const broken = {
+    ...JSON.parse(fs.readFileSync(await file.path(), 'utf8')),
+    mistakes: [{ id: 'x', date: '2026-12-01', note: {} }],
+  }
   await page.getByLabel('Choose a backup file').setInputFiles({
     name: 'x.json',
     mimeType: 'application/json',
