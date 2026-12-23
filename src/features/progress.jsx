@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { logMistakes, patch, remove } from '../app/actions'
 import { useData } from '../app/data'
-import { useSeg } from '../app/nav'
+import { openChapter, setNav, useNav, useSeg } from '../app/nav'
 import { fromMistake, fromQuestion } from '../ai/prompts'
 import { nice } from '../engine/dates'
 import { bestOf, percent, theoryNeeded } from '../engine/marks'
@@ -12,23 +12,27 @@ import { Speedometer, Trend } from '../ui/charts'
 import { Bar, Empty, Field, Icon, NumberInput, Odo, Seg, useWide } from '../ui/kit'
 import { toast } from '../ui/toast'
 import { AIButtons } from './ai-buttons'
-import { downloadBackup, ImportBackup } from './backup'
+import { canSend, downloadBackup, ImportBackup, sendBackup } from './backup'
+import { Overview } from './overview'
 import { SecondExam } from './second'
 
 export default function Progress() {
   const state = useAppState(),
-    [seg, setSeg] = useSeg('progress', 'mistakes')
+    [seg, setSeg] = useSeg('progress', 'overview')
   const views = [
+    ['overview', 'Overview'],
     ['mistakes', 'Mistakes'],
     ['mocks', 'Mocks'],
     ['marks', 'Marks'],
-    ...(state.profile.class === 10 ? [['second', '2nd exam']] : []),
     ['backup', 'Backup'],
+    // Last, because on a small phone the sixth tab is partly off the screen.
+    ...(state.profile.class === 10 ? [['second', '2nd exam']] : []),
   ]
   return (
     <>
       <Seg views label="Progress views" value={seg} onChange={setSeg} options={views} />
       <div className={`grid-page ${seg}`}>
+        {seg === 'overview' && <Overview />}
         {seg === 'mistakes' && <Mistakes />}
         {seg === 'mocks' && <Mocks />}
         {seg === 'marks' && <Calculator />}
@@ -41,7 +45,15 @@ export default function Progress() {
 function Mistakes() {
   const state = useAppState(),
     { subjects, subject, chapterName, exam } = useData()
-  const [f, setF] = useState({ subjectId: subjects[0]?.id ?? '', chapterId: '', reason: 'silly', marks: 1, note: '' }),
+  // A chapter or a paper can send the student here with the first fields filled in.
+  const { log } = useNav(),
+    [f, setF] = useState({
+      subjectId: subjects[0]?.id ?? '',
+      chapterId: '',
+      reason: 'silly',
+      marks: 1,
+      note: '',
+    }),
     [filter, setFilter] = useState(''),
     [open, setOpen] = useState(false),
     wide = useWide(),
@@ -51,6 +63,12 @@ function Mistakes() {
   useEffect(() => {
     if (open) form.current?.querySelector('select')?.focus()
   }, [open])
+  useEffect(() => {
+    if (!log) return
+    setF((old) => ({ ...old, subjectId: log.subjectId, chapterId: log.chapterId ?? '' }))
+    setOpen(true)
+    setNav({ log: null })
+  }, [log])
   const list = state.mistakes.filter((m) => !filter || m.subjectId === filter),
     s = subject(f.subjectId)
   // A mistake from a paper made here knows its question. The question code loads only if one is listed.
@@ -218,7 +236,13 @@ function Mistakes() {
               .map((m) => (
                 <li key={m.id} className="row between">
                   <div>
-                    <b>{nameOf(m)}</b>
+                    {chapterName(m.chapterId) ? (
+                      <button className="chapter-name" onClick={() => openChapter(m.chapterId)}>
+                        {nameOf(m)}
+                      </button>
+                    ) : (
+                      <b>{nameOf(m)}</b>
+                    )}
                     <small>
                       {nice(m.date)}, {REASONS.find((r) => r.id === m.reason)?.label}, {m.marks} lost
                     </small>
@@ -382,6 +406,20 @@ function Calculator() {
     { subjects } = useData(),
     c = state.calc
   const set = (x) => patch({ calc: { ...store.state.calc, ...x } })
+  // Scaled to this subject's paper, because a mock can be out of any number.
+  const fromMocks = () => {
+    const before = store.state.calc.rows,
+      rows = { ...before }
+    let n = 0
+    for (const s of subjects) {
+      const a = mockAverage(store.state, s.id)
+      if (a === null) continue
+      rows[s.id] = { internal: null, ...rows[s.id], theory: Math.round(a * (s.theoryMarks ?? 80)) }
+      n++
+    }
+    set({ rows })
+    toast(`Theory marks filled for ${n} ${n === 1 ? 'subject' : 'subjects'}.`, () => set({ rows: before }))
+  }
   const rows = subjects
     .filter((s) => s.pack?.countsInAggregate !== false)
     .map((s) => ({
@@ -402,7 +440,7 @@ function Calculator() {
       <section className="card stack calc-head">
         <h2>Marks calculator</h2>
         <div className="grid2">
-          <Field label="Best how many subjects?">
+          <Field label="Best how many?">
             <NumberInput
               label="Best how many subjects"
               min={1}
@@ -431,6 +469,9 @@ function Calculator() {
             />
           </Field>
         </div>
+        {subjects.some((s) => mockAverage(state, s.id) !== null) && (
+          <button onClick={fromMocks}>Fill theory marks from my mock average</button>
+        )}
         <Speedometer value={best.percent} target={c.target} />
         <p className="count" role="status">
           {best.percent === null ? (
@@ -517,9 +558,15 @@ function Backup() {
           Everything you add stays on this device. A backup file is the only copy, and the way to move to another phone.{' '}
           {lastBackup ? `Last backup: ${nice(lastBackup)}.` : 'You have not made one yet.'}
         </p>
-        <button className="main" onClick={downloadBackup}>
-          Download backup
-        </button>
+        <div className="row">
+          <button className="main" onClick={downloadBackup}>
+            Download backup
+          </button>
+          {canSend() && <button onClick={sendBackup}>Send it to myself</button>}
+        </div>
+        {canSend() && (
+          <p className="fine">Send it to your own chat, email or drive, so a lost phone does not lose your work.</p>
+        )}
       </section>
       <section className="card">
         <h2>Restore a backup</h2>

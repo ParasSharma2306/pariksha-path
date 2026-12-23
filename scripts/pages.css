@@ -138,6 +138,11 @@ td:last-child {
   padding-right: 0;
   text-align: right;
 }
+/* Only the names may wrap, so that a phone shows each paper on as few lines as it can. */
+.dates [scope='rowgroup'],
+.dates td:last-child {
+  white-space: nowrap;
+}
 td ul {
   margin: 4px 0 0;
   padding-left: 18px;

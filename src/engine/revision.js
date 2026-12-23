@@ -18,3 +18,26 @@ export function answerReview(item, right, day, exam) {
   if (stage >= INTERVALS.length || (right && (left === 0 || left === 1))) return null
   return { ...item, stage, due: addDays(day, interval(stage, left)) }
 }
+
+/**
+ * Days until a whole chapter is worth another look, by how often it was revised: never, once, twice, more.
+ * This is our own rule, not CBSE's. A shaky chapter returns sooner, a sure one later.
+ */
+export const CHAPTER_GAPS = [7, 14, 21, 30]
+const FEEL = { 1: 0.5, 3: 1.3 }
+export const lastTouch = (c) =>
+  [c?.study, c?.pyq, c?.rev]
+    .filter((x) => !!x)
+    .sort()
+    .at(-1) ?? null
+/** The day a studied chapter is due, or null if it was never studied. It is counted from the last visit, so it does not move. */
+export function chapterDue(c, exam) {
+  if (!c?.study) return null
+  const last = lastTouch(c),
+    times = c.rev ? Math.max(1, c.revs ?? 1) : 0,
+    left = exam ? daysBetween(last, exam) : null,
+    near = left === null || left < 0 ? 1 : Math.min(1, left / 60),
+    gap = Math.max(2, Math.round(CHAPTER_GAPS[Math.min(times, CHAPTER_GAPS.length - 1)] * (FEEL[c.conf] ?? 1) * near))
+  // Never later than the day before the exam.
+  return addDays(last, left > 1 ? Math.min(gap, left - 1) : gap)
+}

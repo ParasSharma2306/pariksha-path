@@ -18,6 +18,7 @@ export function usePlan() {
     const made = generatePlan({
       days: days.filter((d) => d >= day),
       dailyMinutes: s.profile.dailyMinutes,
+      weekendMinutes: s.profile.weekendMinutes,
       existing: s.tasks,
       ideas: suggestions(subjects, s, examDays, day),
       averages: Object.fromEntries(subjects.map((x) => [x.id, mockAverage(s, x.id)])),
@@ -29,8 +30,9 @@ export function usePlan() {
 }
 const start = (t) => drive(null, { subjectId: t.subjectId, chapterId: t.chapterId, taskId: t.id })
 
+const STEP = { study: 'Study', pyq: 'PYQs', rev: 'Revision' }
 export function TaskRow({ task, days, onEdit }) {
-  const { subject } = useData()
+  const { subject, chapterName } = useData()
   return (
     <li
       className="task"
@@ -42,7 +44,10 @@ export function TaskRow({ task, days, onEdit }) {
         <input
           type="checkbox"
           checked={task.done}
-          onChange={() => toggleTask(task.id)}
+          onChange={() => {
+            const step = toggleTask(task.id)
+            if (step) toast(`${STEP[step]} is ticked for ${chapterName(task.chapterId) ?? 'the chapter'} too.`)
+          }}
           aria-label={`Done: ${task.title}`}
         />
       </label>
@@ -94,6 +99,8 @@ export function TaskDialog({ task, date, onClose }) {
   const title = t.title.trim() || (chapter ? `Study ${chapter.name}` : '')
   const save = () => {
     const v = { ...t, title, subjectId: t.subjectId || undefined, chapterId: t.chapterId || undefined }
+    // The step belongs to the chapter it was planned for. A new task without its own words means "study this".
+    if (task ? task.chapterId !== v.chapterId : v.chapterId && !t.title.trim()) v.step = task ? undefined : 'study'
     if (task) editTask(task.id, v)
     else addTask(v)
     onClose()
@@ -169,6 +176,10 @@ export function TaskDialog({ task, date, onClose }) {
   )
 }
 
+const HOURS = [60, 90, 120, 180, 240, 300, 360, 480]
+const hours = (m) => `${m / 60} ${m === 60 ? 'hour' : 'hours'}`
+const profile = (x) => update((s) => ({ ...s, profile: { ...s.profile, ...x } }))
+
 export function Planner() {
   const state = useAppState(),
     { day, subject } = useData(),
@@ -201,18 +212,34 @@ export function Planner() {
             <Icon name="right" />
           </button>
         </div>
-        <Field label="Daily study target">
-          <select
-            value={state.profile.dailyMinutes}
-            onChange={(e) => update((s) => ({ ...s, profile: { ...s.profile, dailyMinutes: Number(e.target.value) } }))}
-          >
-            {[60, 90, 120, 180, 240, 300, 360].map((m) => (
-              <option key={m} value={m}>
-                {m / 60} {m === 60 ? 'hour' : 'hours'} a day
-              </option>
-            ))}
-          </select>
-        </Field>
+        <div className="targets">
+          <Field label="Daily study target">
+            <select
+              value={state.profile.dailyMinutes}
+              onChange={(e) => profile({ dailyMinutes: Number(e.target.value) })}
+            >
+              {HOURS.map((m) => (
+                <option key={m} value={m}>
+                  {hours(m)} a day
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label="Saturday and Sunday">
+            <select
+              value={state.profile.weekendMinutes ?? ''}
+              onChange={(e) => profile({ weekendMinutes: e.target.value === '' ? null : Number(e.target.value) })}
+            >
+              <option value="">The same</option>
+              <option value={0}>Rest</option>
+              {HOURS.map((m) => (
+                <option key={m} value={m}>
+                  {hours(m)} a day
+                </option>
+              ))}
+            </select>
+          </Field>
+        </div>
         <div className="row">
           <button className="main" disabled={week[6] < day} onClick={() => say(plan(week))}>
             Plan this week for me
@@ -228,6 +255,7 @@ export function Planner() {
               Add this week to a calendar
             </button>
           )}
+          {ahead.length > 0 && <button onClick={() => print()}>Print</button>}
         </div>
         <p className="fine">
           Fills each day up to your target. Subjects with lower mock marks get more time. Unfinished tasks move to the

@@ -14,8 +14,8 @@ export default function About() {
       </p>
       <h2>Your data</h2>
       <p>
-        Your subjects, ticks, marks and tasks are saved only on this device. There is no account and no server that
-        receives them. If you clear this site’s data, they are gone unless you have a backup.
+        Your subjects, ticks, notes, cards, marks and tasks are saved only on this device. There is no account and no
+        server that receives them. If you clear this site’s data, they are gone unless you have a backup.
       </p>
       <p>
         Anonymous usage statistics are collected with Umami, on a server run by the maker of this site. They cover

@@ -1,6 +1,7 @@
 import { useId, useMemo, useRef, useState } from 'react'
-import { tick } from '../app/actions'
+import { doStep } from '../app/actions'
 import { useData } from '../app/data'
+import { openChapter } from '../app/nav'
 import { suggestions } from '../engine/score'
 import { averageMastery, examined, level, LEVELS, mastery, subjectProgress } from '../engine/subject'
 import { treemap } from '../engine/treemap'
@@ -282,16 +283,19 @@ function GroupSteps({ subject, group }) {
         {list.map((x) => (
           <li key={x.chapterId} className="next">
             <div>
-              <b>{x.name}</b>
+              <button className="chapter-name" onClick={() => openChapter(x.chapterId)}>
+                {x.name}
+              </button>
               <small>{x.why}</small>
               <small>{Math.round(mastery(state.chapters[x.chapterId]) * 100)}% done</small>
             </div>
             <button
               className="soft"
+              disabled={x.step === 'rev' && state.chapters[x.chapterId]?.rev === day}
               onClick={(e) => {
                 const c = state.chapters[x.chapterId] ?? {}
                 if (['study', 'pyq', 'rev'].every((k) => k === x.step || c[k])) petals(e.currentTarget)
-                tick(x.chapterId, x.step)
+                doStep(x.chapterId, x.step)
               }}
             >
               {x.step === 'study' ? 'Studied' : x.step === 'pyq' ? 'PYQs done' : 'Revised'}

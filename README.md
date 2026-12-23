@@ -69,22 +69,26 @@ To install it, open the site on your phone or computer and choose "Install" or "
 
 - **A road to your exams.** Each kilometre stone shows the days left to one paper.
 - **Your next marks.** Three suggested tasks, each with its reason, such as "Part of a 25-mark group, not started yet, exam in 62 days".
-- **A focus timer.** 15/3, 25/5, 45/10, 60/10 or your own times, with a full-screen drive. The time is logged to a chapter.
-- **A week planner.** Add tasks yourself, or fill a day or a week from a daily target. Weak subjects get more time, and unfinished tasks move on to today.
+- **Time to revise.** A chapter you studied comes back after 7, 14, 21 and then 30 days: sooner if it felt shaky, and sooner when the exam is close.
+- **A focus timer.** 15/3, 25/5, 45/10, 60/10 or your own times, with a full-screen drive that keeps the screen on. The time is logged to a chapter. You can also add time you studied without the timer.
+- **A week planner.** Add tasks yourself, or fill a day or a week from a daily target, with another target or rest at the weekend. Weak subjects get more time, and unfinished tasks move on to today. Finishing a suggested task ticks its chapter too.
+- **The exam timetable**, with the free days before each paper.
 - **The night before.** For each exam, one list of weak chapters, logged mistakes and questions that are due.
-- **Calendar files.** Exam dates and your week plan as `.ics` files.
+- **Calendar files and printing.** Exam dates and your week plan as `.ics` files, or on paper.
 
 ### Syllabus
 
 - **The Marks Map.** Each block is as large as its marks in the exam, so you see at a glance where the marks are. There is a list view too.
 - **Ticks for Study, PYQs and Revision**, and how sure you feel about each chapter.
+- **One chapter in one place.** Tap a chapter's name to see its steps, when to revise it, your own notes and links, its mistakes and its cards.
 - **Your own changes.** Add, rename or remove chapters, units and subjects, or paste a syllabus. You can always go back to the original.
 - **Checklists** for projects, practicals and vivas, with due dates.
-- **Cards**, including your own.
+- **Cards.** Make your own, one by one or many at once from a list or a spreadsheet, and go through them. A card you know waits 1, 3, 7 and then 21 days. A missed one returns until you know it.
 
 ### Practice
 
 - **Official papers.** Links to CBSE's sample papers, and to 171 past board papers and marking schemes from 2024 to 2026.
+- **Sit a paper.** Pick an official paper, run the clock for its real length, mark it with CBSE's scheme and save your marks. You see which papers you have done.
 - **Number questions** with marking steps, made by small programs, at four levels. See [what is open today](#what-is-open-to-the-public-today).
 - **Timed tests, chapter tests and tests by section.**
 - **Challenge links.** Everyone who opens the link gets the same paper. Scores stay on each person's device.
@@ -92,17 +96,19 @@ To install it, open the site on your phone or computer and choose "Install" or "
 
 ### Progress
 
+- **Are you on track?** For each subject: the steps left, how fast you went in the last two weeks, and if that is enough before the exam.
+- **Days you studied and focus time by week**, as two small charts.
 - **A mistake log** with nine kinds of reason, such as "Missing units" or "Ran out of time". Each mistake comes back after 1, 3, 7 and 21 days, and sooner when the exam is close.
 - **Mock marks**, in groups, with averages.
-- **A marks calculator** that shows what you need in theory to reach a target.
+- **A marks calculator** that shows what you need in theory to reach a target. It can start from your mock average.
 - **A planner for the second Class 10 exam.**
-- **Backups** that you can download and restore.
+- **Backups** that you can download, send to yourself from a phone, and restore.
 - **A progress picture** to share, without your name, class, marks or mistakes.
 
 ### Everywhere
 
 - Works offline after the first visit, except for the CBSE links, the syllabus pages and AI.
-- Search for anything with <kbd>Ctrl</kbd> <kbd>K</kbd>.
+- Search for anything with <kbd>Ctrl</kbd> <kbd>K</kbd>, also the words in your notes.
 - Themes, your own accent colour, and a low-power mode.
 - A new version never reloads the page by itself, so it cannot interrupt a test.
 - Checked for accessibility with axe on phone-sized screens, and it follows your "reduce motion" setting.
@@ -114,6 +120,7 @@ Nothing that a person has not checked is shown as if it were checked. So some th
 | Part                                                            | State                                                                            |
 | --------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | Tracker, planner, timer, Marks Map, mistakes, mocks, calculator | Open                                                                             |
+| Your own cards and notes, pace, sitting an official paper       | Open                                                                             |
 | Links to official papers                                        | Open                                                                             |
 | Copy for AI, AI help, AI tests, Check my answer sheet           | Open. Always labelled as AI                                                      |
 | 35 sets of number questions                                     | Built and tested by code. **Hidden until one named person has checked each set** |
@@ -315,7 +322,7 @@ pariksha-path/
 
 **New releases** (`src/app/update.js`). The new version downloads and waits for a tap on "Update ready". While a test, a running timer, photos or an AI request are open in any tab, it cannot start.
 
-**Syllabus pages** (`scripts/vite-pages.js`). Each build writes 63 plain pages at `/cbse/` and a sitemap, from the same data as the app. They have no app code and work without JavaScript.
+**Syllabus pages** (`scripts/vite-pages.js`). Each build writes 67 plain pages at `/cbse/` and a sitemap, from the same data as the app: the syllabus of each class and subject, and for Classes 10 and 12 the whole date sheet and all past papers. They have no app code and work without JavaScript.
 
 **When something breaks** (`src/app/crash.jsx`). Only that screen is replaced, with "Reload" and "Download my backup".
 

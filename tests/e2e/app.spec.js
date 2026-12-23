@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import http from 'node:http'
 import path from 'node:path'
-import { test, expect, setup, tab, saved, clean } from './helpers.js'
+import { test, expect, setup, tab, saved, clean, view } from './helpers.js'
 
 test.use({ actionTimeout: 6000 })
 
@@ -93,6 +93,7 @@ test('a screen that breaks can be reloaded, and the backup still works', async (
   await setup(page)
   await saved(page)
   await tab(page, 'Progress')
+  await view(page, 'Mistakes')
   // A damaged entry that only one screen trips over.
   await page.getByRole('button', { name: 'Backup', exact: true }).first().click()
   const [file] = await Promise.all([

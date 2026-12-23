@@ -1,12 +1,14 @@
 export const VERSION = 1
 export const emptyState = () => ({
   version: VERSION,
-  profile: { ready: false, class: 10, stream: '', subjects: [], dailyMinutes: 120 },
+  profile: { ready: false, class: 10, stream: '', subjects: [], dailyMinutes: 120, weekendMinutes: null },
   custom: [],
   names: {},
   edits: {},
   exams: {},
   chapters: {},
+  notes: {},
+  learn: {},
   tasks: [],
   sessions: [],
   activity: {},
@@ -74,5 +76,7 @@ export function checkFile(state) {
     for (const x of state[k]) if (!isObject(x) || days.some((d) => typeof x[d] !== 'string')) throw bad(k)
   for (const k of ['edits', 'exams', 'chapters'])
     for (const x of Object.values(state[k])) if (!isObject(x) && x !== null) throw bad(k)
+  for (const x of Object.values(state.notes)) if (typeof x !== 'string') throw bad('notes')
+  for (const x of Object.values(state.learn)) if (!isObject(x) || typeof x.due !== 'string') throw bad('learn')
   return state
 }

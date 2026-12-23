@@ -1,5 +1,5 @@
 import fs from 'node:fs'
-import { test, expect, setup, tab, clean } from './helpers.js'
+import { test, expect, setup, tab, clean, view } from './helpers.js'
 import { PROVIDERS } from '../../src/ai/providers.js'
 import { fakeModel, jobFrom } from '../fake-model.js'
 import { SECRET, sizeOf, takePhoto } from '../photos.js'
@@ -275,6 +275,7 @@ test('answering, marking, disagreeing, and adding to the Marks Map only when ask
 
   // Nothing has reached the study data yet.
   await tab(page, 'Progress')
+  await view(page, 'Mistakes')
   await expect(page.getByText('Find where your marks leak')).toBeVisible()
   await tab(page, 'Practice')
   await page.getByText('Add these results to my Marks Map').click()
@@ -282,6 +283,7 @@ test('answering, marking, disagreeing, and adding to the Marks Map only when ask
   await page.getByRole('button', { name: 'Add to my Marks Map' }).click()
   await expect(page.getByText('Added to your Marks Map.').first()).toBeVisible()
   await tab(page, 'Progress')
+  await view(page, 'Mistakes')
   await expect(page.getByText(/AI test: /).first()).toBeVisible()
 
   // The backup has the test, and nothing else that it should not.

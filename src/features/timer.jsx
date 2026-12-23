@@ -134,7 +134,9 @@ export function FocusTimer() {
     <section className="card" id="focus" aria-label="Focus timer">
       <div className="row between">
         <h2>{t.phase === 'focus' ? 'Focus' : 'Break'}</h2>
-        <small>{today ? `${mins(today)} done today` : 'Nothing timed today'}</small>
+        <button className="ghost time-log" onClick={() => setNav({ dialog: 'time' })}>
+          {today ? `${mins(today)} done today` : 'Add study time'}
+        </button>
       </div>
       <Dial timer={t} />
       <div className="row center">
@@ -174,6 +176,14 @@ export function FocusTimer() {
         Full-screen drive
       </button>
       <kbd>Space bar starts and pauses</kbd>
+      {t.paper && (
+        <button
+          className="full"
+          onClick={() => setNav({ dialog: 'sit', sit: { subjectId: t.subjectId, key: t.paper } })}
+        >
+          Mark my paper and save my marks
+        </button>
+      )}
       {fresh && t.phase === 'focus' && (
         <>
           <Seg

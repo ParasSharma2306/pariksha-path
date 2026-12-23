@@ -29,6 +29,7 @@ export default defineConfig({
         'app.spec.js',
         'extras.spec.js',
         'pages.spec.js',
+        'study.spec.js',
       ],
       use: { ...phone, baseURL: `http://localhost:${PORT}` },
     },

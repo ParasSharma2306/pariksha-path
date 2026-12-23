@@ -78,6 +78,11 @@ Phase shows when each was planned. Ticked means built and tested.
 - [x] (1) Week planner: add, edit, tick, drag, move by touch or keyboard, start the timer from a task
 - [x] (1) Plan a day or week from a daily target, weak subjects get more time, unfinished tasks carry over
 - [x] (1) Weekly stats and time per subject
+- [x] Another target, or rest, on Saturday and Sunday
+- [x] Chapters to revise again, after 7, 14, 21 and 30 days
+- [x] A finished task ticks its chapter
+- [x] Study time added by hand
+- [x] Printed timetable and week
 - [x] Exam dates and the week plan as a calendar file
 - [x] Night-before list: weak chapters, mistakes and due questions
 - [x] Progress picture to share, with no personal details
@@ -90,11 +95,14 @@ Phase shows when each was planned. Ticked means built and tested.
 - [x] (1) Add, rename and remove chapters, units and subjects. Paste a syllabus. Restore the original.
 - [x] (1) Project, practical and viva checklists with due dates
 - [x] (2) Cards, including the student's own
+- [x] Going through cards, with dates, and pasting many at once
+- [x] One sheet for each chapter: steps, notes, mistakes, cards
 
 ### Practice
 
 - [x] (2) Generators for Maths 9 to 12, Physics 11 and 12, Chemistry 11 and 12, Science 10, Accountancy and Economics
 - [x] Board papers and marking schemes, 2024 to 2026, for every Class 10 and 12 subject
+- [x] Sitting an official paper against the clock, with marks saved
 - [x] Review page in the preview build, and `reviews/` files that the build reads
 - [x] (2) Practice, chapter test, by section, exact totals, four difficulties
 - [x] (2) Copy, print, answer key, marking yourself by steps
@@ -104,6 +112,7 @@ Phase shows when each was planned. Ticked means built and tested.
 
 ### Progress
 
+- [x] Overview: pace for each subject, days studied, focus time by week
 - [x] (2) Mistake log, mark-leak tracker, revision after 1, 3, 7 and 21 days
 - [x] (2) Mock marks in named groups, averages
 - [x] (1) Marks calculator, backup and restore
@@ -113,6 +122,8 @@ Phase shows when each was planned. Ticked means built and tested.
 
 - [x] (1) Command palette, theme studio, low-power mode, saved indicator, offline, installable
 - [ ] (1) Try the 3D road and full-screen drive on real, cheaper Android phones: smoothness and battery
+- [ ] Try on a real phone: "Send it to myself" under Backup, and that the screen stays on during a drive. The tests use a stand-in for the first and do not cover the second.
+- [ ] Add the 15 minutes of reading time to the paper clock, once it is checked in a CBSE document.
 - [ ] (3) Class 9 and 11 refresh for the next session, April 2027
 
 ## Sharing

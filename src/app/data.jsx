@@ -10,12 +10,22 @@ export const OFFICIAL = main.papers
 export const EXAM_SOURCE = main.source
 const CACHE = 'packs-v1'
 const loaded = new Map()
+const coming = new Map()
 
 /** Fetches a pack and keeps a copy for offline use. An older cached copy is used if the network fails. */
-export async function loadPack(id) {
+export function loadPack(id) {
+  if (loaded.has(id)) return Promise.resolve(loaded.get(id))
+  // Asked for twice at once, it is still fetched once.
+  if (!coming.has(id))
+    coming.set(
+      id,
+      fetchPack(id).finally(() => coming.delete(id)),
+    )
+  return coming.get(id)
+}
+async function fetchPack(id) {
   const info = PACKS.find((p) => p.id === id)
   if (!info) return null
-  if (loaded.has(id)) return loaded.get(id)
   const cache = 'caches' in self ? await caches.open(CACHE).catch(() => null) : null
   const key = `/pack-cache/${id}`
   const old = await cache?.match(key)
@@ -51,8 +61,8 @@ export const useData = () => useContext(Ctx)
 
 export function DataProvider({ children }) {
   const state = useAppState()
-  const [version, bump] = useState(0)
-  const [ready, setReady] = useState(false)
+  // The subjects of the last load that finished, whether or not every one of them arrived.
+  const [tried, setTried] = useState(null)
   const [day, setDay] = useState(today)
   const wanted = state.profile.subjects
   const key = wanted.join()
@@ -60,10 +70,7 @@ export function DataProvider({ children }) {
     let live = true
     const go = () =>
       void Promise.all(wanted.map(loadPack)).then(() => {
-        if (live) {
-          bump((n) => n + 1)
-          setReady(true)
-        }
+        if (live) setTried([...wanted])
       })
     go()
     addEventListener('online', go)
@@ -82,9 +89,12 @@ export function DataProvider({ children }) {
     }
   }, [])
   const value = useMemo(() => {
-    const isCustom = (id) => state.custom.some((c) => c.id === id)
+    const isCustom = (id) => state.custom.some((c) => c.id === id),
+      have = (id) => loaded.has(id) || isCustom(id),
+      ready = !!tried && (tried.join() === key || wanted.every(have))
+    // While new subjects load, show the ones that were there before, and not a list that is half full.
     const subjects = wanted
-      .filter((id) => loaded.has(id) || isCustom(id))
+      .filter((id) => have(id) && (ready || tried?.includes(id)))
       .map((id) => buildSubject(id, loaded.get(id) ?? null, state))
     const byId = new Map(subjects.map((s) => [s.id, s]))
     const names = new Map(subjects.flatMap((s) => s.chapters.map((c) => [c.id, c.name])))
@@ -96,7 +106,7 @@ export function DataProvider({ children }) {
       subjects,
       day,
       ready,
-      missing: wanted.filter((id) => !loaded.has(id) && !isCustom(id)),
+      missing: ready ? wanted.filter((id) => !have(id)) : [],
       exam,
       examDays: (id) => {
         const e = exam(id)
@@ -105,6 +115,6 @@ export function DataProvider({ children }) {
       subject: (id) => (id ? byId.get(id) : undefined),
       chapterName: (id) => (id ? names.get(id) : undefined),
     }
-  }, [state, version, day, ready, key])
+  }, [state, day, tried, key])
   return <Ctx value={value}>{children}</Ctx>
 }

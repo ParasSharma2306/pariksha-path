@@ -1,4 +1,4 @@
-import { addDays, weekOf } from './dates'
+import { addDays, isWeekend, weekOf } from './dates'
 export const uid = () => crypto.randomUUID().slice(0, 13)
 
 /** Moves unfinished past tasks to today. Running it twice changes nothing. */
@@ -11,11 +11,12 @@ export function mockAverage(state, subjectId) {
 }
 
 /**
- * Fills the given days up to the daily target. Time a day already has counts towards it.
+ * Fills the given days up to the daily target, or `weekendMinutes` on Saturday and Sunday if it is set.
+ * Time a day already has counts towards it.
  * Subjects with low mock marks get a larger share.
  */
 export function generatePlan(opts) {
-  const { days, dailyMinutes, existing, averages, examDates, makeId = uid } = opts
+  const { days, dailyMinutes, weekendMinutes = null, existing, averages, examDates, makeId = uid } = opts
   const boost = (id) => {
     const a = averages[id]
     return a === null || a === undefined ? 1 : 1 + (1 - a)
@@ -25,7 +26,8 @@ export function generatePlan(opts) {
   const pool = opts.ideas.filter((i) => !planned.has(i.chapterId))
   const out = []
   for (const day of days) {
-    let left = dailyMinutes - existing.filter((t) => t.date === day).reduce((a, t) => a + t.minutes, 0)
+    const target = isWeekend(day) ? (weekendMinutes ?? dailyMinutes) : dailyMinutes
+    let left = target - existing.filter((t) => t.date === day).reduce((a, t) => a + t.minutes, 0)
     while (left >= 15) {
       let best = -1,
         bestValue = 0
@@ -47,6 +49,7 @@ export function generatePlan(opts) {
         title: `${i.action} ${i.name}`,
         subjectId: i.subject.id,
         chapterId: i.chapterId,
+        step: i.step,
         minutes,
         done: false,
       })

@@ -8,6 +8,7 @@ export const addDays = (s, n) => new Date(utc(s) + n * DAY).toISOString().slice(
 export const daysBetween = (a, b) => Math.round((utc(b) - utc(a)) / DAY)
 export const weekStart = (s) => addDays(s, -((new Date(utc(s)).getUTCDay() + 6) % 7))
 export const weekOf = (s) => Array.from({ length: 7 }, (_, i) => addDays(weekStart(s), i))
+export const isWeekend = (s) => new Date(utc(s)).getUTCDay() % 6 === 0
 export const isDate = (s) =>
   typeof s === 'string' &&
   /^\d{4}-\d{2}-\d{2}$/.test(s) &&

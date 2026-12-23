@@ -171,6 +171,7 @@ test('own subject with a pasted syllabus', async ({ page }) => {
 test('mistakes, mocks and calculator', async ({ page }) => {
   await setup(page)
   await tab(page, 'Progress')
+  await view(page, 'Mistakes')
   await expect(page.getByRole('heading', { name: 'Find where your marks leak' })).toBeVisible()
   await page.getByRole('button', { name: 'Log a mistake' }).click()
   await page.getByLabel('Which question?').fill('Q5')
@@ -239,7 +240,7 @@ for (const theme of ['Trail', 'Night walk', 'Dusk', 'Monsoon', 'Marigold', 'High
       Today: ['Today', 'Week', 'Exams'],
       Syllabus: ['Marks Map', 'Chapters', 'Cards', 'Projects'],
       Practice: [],
-      Progress: ['Mistakes', 'Mocks', 'Marks', '2nd exam', 'Backup'],
+      Progress: ['Overview', 'Mistakes', 'Mocks', 'Marks', '2nd exam', 'Backup'],
     }
     for (const [t, list] of Object.entries(views)) {
       await tab(page, t)
@@ -341,6 +342,7 @@ test('25 min focus opens the full-screen drive, and leaving it keeps the timer g
 test('a mistake is confirmed when logged, and can be brought back after deleting', async ({ page }) => {
   await setup(page)
   await tab(page, 'Progress')
+  await view(page, 'Mistakes')
   await page.getByRole('button', { name: 'Log a mistake' }).click()
   await expect(page.getByRole('combobox', { name: 'Subject' })).toBeFocused()
   await page.getByLabel('Which question?').fill('Paper 1, Q7')

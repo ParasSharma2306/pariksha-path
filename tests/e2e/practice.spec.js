@@ -1,4 +1,4 @@
-import { test, expect, setup, tab, clean } from './helpers.js'
+import { test, expect, setup, tab, clean, view } from './helpers.js'
 
 async function paper(page, marks = '13') {
   await tab(page, 'Practice')
@@ -34,6 +34,7 @@ test('a question and its logged mistake can be copied for AI, with the marking s
   await page.getByRole('button', { name: 'Save score and mistakes' }).click()
   await page.getByRole('button', { name: 'Leave' }).click()
   await tab(page, 'Progress')
+  await view(page, 'Mistakes')
   // The log shows a short note, but the whole question is copied.
   await page
     .getByRole('button', { name: /^Copy for AI: / })

@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { patch } from '../app/actions'
 import { useData } from '../app/data'
-import { go, setNav } from '../app/nav'
+import { go, openChapter, setNav } from '../app/nav'
 import { THEMES } from '../app/theme'
-import { store } from '../storage/store'
+import { store, useAppState } from '../storage/store'
 import { Dialog } from '../ui/kit'
 import { downloadBackup } from './backup'
 import { openAI } from './ai-buttons'
@@ -11,6 +11,7 @@ import { drive } from './timer'
 
 export default function Palette() {
   const { subjects } = useData(),
+    { notes } = useAppState(),
     [q, setQ] = useState(''),
     [at, setAt] = useState(0)
   const close = () => setNav({ dialog: null })
@@ -24,6 +25,7 @@ export default function Palette() {
       ['Cards', 'syllabus', 'cards'],
       ['Practicals and projects', 'syllabus', 'projects'],
       ['Practice', 'practice', ''],
+      ['Progress overview and pace', 'progress', 'overview'],
       ['Mistake log', 'progress', 'mistakes'],
       ['Mock marks', 'progress', 'mocks'],
       ['Marks calculator', 'progress', 'marks'],
@@ -35,6 +37,9 @@ export default function Palette() {
       hint: 'Do',
       run: () => drive(25),
     },
+    { name: 'Study my cards', hint: 'Do', run: () => setNav({ dialog: 'study', study: null }) },
+    { name: 'Sit an official paper', hint: 'Do', run: () => setNav({ dialog: 'sit', sit: null }) },
+    { name: 'Add study time', hint: 'Do', run: () => setNav({ dialog: 'time' }) },
     { name: 'AI help', hint: 'Do', run: () => openAI() },
     { name: 'Download backup', hint: 'Do', run: downloadBackup },
     { name: 'Share my progress', hint: 'Do', run: () => setNav({ dialog: 'share' }) },
@@ -50,12 +55,20 @@ export default function Palette() {
       ...s.chapters.map((c) => ({
         name: c.name,
         hint: s.name,
-        run: () => go('syllabus', 'chapters', { subject: s.id }),
+        more: notes[c.id],
+        run: () => openChapter(c.id),
       })),
     ]),
   ]
   const words = q.toLowerCase().split(/\s+/).filter(Boolean),
-    list = all.filter((c) => words.every((w) => `${c.name} ${c.hint}`.toLowerCase().includes(w))).slice(0, 12),
+    has = (text) => words.every((w) => text.toLowerCase().includes(w)),
+    // A chapter is also found by the words of its note, after everything found by name.
+    list = [
+      ...all.filter((c) => has(`${c.name} ${c.hint}`)),
+      ...(words.length ? all : [])
+        .filter((c) => c.more && !has(`${c.name} ${c.hint}`) && has(`${c.name} ${c.hint} ${c.more}`))
+        .map((c) => ({ ...c, hint: `${c.hint}, in your note` })),
+    ].slice(0, 12),
     on = Math.min(at, list.length - 1)
   const run = (c) => {
     if (c) {

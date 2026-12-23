@@ -44,6 +44,7 @@ test('the night before an exam, weak chapters, mistakes and due questions are in
   await setup(page, 'Class 12')
   await expect(button(page, 'Open the list')).toHaveCount(0)
   await tab(page, 'Progress')
+  await view(page, 'Mistakes')
   await button(page, 'Log a mistake').click()
   const form = page.locator('form.panel')
   await form.getByRole('combobox', { name: /^Chapter/ }).selectOption({ index: 1 })
@@ -129,7 +130,8 @@ test('one very long word in a name never pushes anything off the screen', async 
         .filter(
           (e) =>
             !e.children.length &&
-            !e.closest('svg, .skip, .sr, [aria-hidden=true]') &&
+            // A page's own tabs may scroll sideways in their row.
+            !e.closest('svg, .skip, .sr, .views, [aria-hidden=true]') &&
             getComputedStyle(e).visibility !== 'hidden',
         )
         .filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && e.getBoundingClientRect().width)
@@ -143,7 +145,7 @@ test('one very long word in a name never pushes anything off the screen', async 
       ['Today', ['Today', 'Week', 'Exams']],
       ['Syllabus', ['Marks Map', 'Chapters', 'Cards']],
       ['Practice', []],
-      ['Progress', ['Mistakes', 'Mocks', 'Marks', '2nd exam']],
+      ['Progress', ['Overview', 'Mistakes', 'Mocks', 'Marks', '2nd exam']],
     ]) {
       await tab(page, t)
       if (t === 'Syllabus') {

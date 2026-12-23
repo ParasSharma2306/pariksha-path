@@ -28,16 +28,21 @@ const Drive = ready(() => import('../features/drive'))
 const AI = ready(() => import('../features/ai'))
 const Eve = ready(() => import('../features/eve'))
 const Share = ready(() => import('../features/share'))
+const Chapter = ready(() => import('../features/chapter'))
+const Study = ready(() => import('../features/study'))
+const Sit = ready(() => import('../features/sit'))
+const TimeLog = ready(() => import('../features/timelog'))
 // Only in the preview build. The public build does not contain this page.
 const Review = __SHOW_UNREVIEWED__ ? ready(() => import('../features/review')) : null
 // Fetch the rest once the first screen is up, so everything opens at once.
 setTimeout(() => {
-  for (const part of [Practice, Progress, Drive, Settings, Palette]) part.fetch().catch(() => {})
+  for (const part of [Practice, Progress, Chapter, Sit, Study, TimeLog, Drive, Settings, Palette])
+    part.fetch().catch(() => {})
 }, 1200)
 export const TAB_NAME = { today: 'Today', syllabus: 'Syllabus', practice: 'Practice', progress: 'Progress' }
 
 /** Tapping the tab you are on goes back to its first view. */
-const HOME = { today: 'day', syllabus: 'map', progress: 'mistakes' }
+const HOME = { today: 'day', syllabus: 'map', progress: 'overview' }
 
 function takeChallenge() {
   const raw = window.__challenge || location.hash.slice(1)
@@ -323,6 +328,10 @@ export function App() {
             {nav.dialog === 'ai' && <AI />}
             {nav.dialog === 'eve' && <Eve />}
             {nav.dialog === 'share' && <Share />}
+            {nav.dialog === 'chapter' && <Chapter key={nav.chapter} />}
+            {nav.dialog === 'study' && <Study />}
+            {nav.dialog === 'sit' && <Sit />}
+            {nav.dialog === 'time' && <TimeLog />}
           </Suspense>
         </Crash>
       </div>

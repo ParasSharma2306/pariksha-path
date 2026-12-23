@@ -1,0 +1,118 @@
+/* One chapter */
+.chapter-sheet h3 {
+  margin-bottom: 6px;
+}
+.chapter-sheet h3 small {
+  font-family: system-ui, sans-serif;
+  margin-left: 6px;
+}
+.chapter-sheet > .row.between h3 {
+  margin: 0;
+}
+.chapter-sheet .ticks button {
+  min-height: 54px;
+}
+.chapter-sheet .ticks small {
+  display: block;
+  color: inherit;
+  font-size: 0.78rem;
+}
+.again {
+  border-left: 4px solid var(--line);
+  padding: 6px 0 6px 12px;
+}
+.again[data-due='true'] {
+  border-color: var(--cap);
+}
+.again small {
+  display: block;
+}
+.note-links {
+  gap: 0;
+  margin-top: 4px;
+}
+.note-links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+
+/* Cards, one at a time */
+.study-at {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--mute);
+  font-size: 0.9rem;
+}
+.study-at span:last-child {
+  white-space: nowrap;
+}
+.flash {
+  display: grid;
+  align-content: center;
+  gap: 16px;
+  min-height: 210px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--cap);
+  border-radius: 10px;
+  background: var(--bg);
+  text-align: center;
+  font-size: 1.2rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.flash > p:first-child {
+  font-weight: 650;
+}
+.flash-back {
+  border-top: 1px dashed var(--field-line);
+  padding-top: 16px;
+}
+.study .grid2 {
+  grid-template-columns: 1fr 1fr;
+}
+.study kbd {
+  margin-left: 8px;
+  color: inherit;
+  opacity: 0.75;
+}
+@media (max-width: 1099px) {
+  .study kbd {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-low='true']) .flash-back {
+    animation: flash-in 0.22s ease-out;
+  }
+}
+@keyframes flash-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* An official paper against the clock */
+.sit .steps {
+  margin: 6px 0 0;
+}
+.sit .steps li {
+  color: var(--ink);
+}
+.sit .steps a {
+  display: inline-block;
+  padding: 6px 0;
+}
+.sit .steps button {
+  display: flex;
+  margin-top: 8px;
+}
+.sit h3 small {
+  font-family: system-ui, sans-serif;
+  margin-left: 6px;
+}

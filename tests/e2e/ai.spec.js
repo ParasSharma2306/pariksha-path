@@ -59,6 +59,7 @@ test('Copy for AI works without a key and sends nothing', async ({ page, context
   // Closed and opened again from the mistake log, for a mistake without its question.
   await page.keyboard.press('Escape')
   await tab(page, 'Progress')
+  await view(page, 'Mistakes')
   await page.getByRole('button', { name: 'Log a mistake' }).click()
   await page.getByRole('combobox', { name: 'Chapter' }).selectOption({ label: 'Real Numbers' })
   await page.getByLabel('Which question?').fill('Sample paper, Q23')

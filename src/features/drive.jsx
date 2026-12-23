@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react'
-import { endPhase, newTimer, pauseTimer, startTimer } from '../app/actions'
+import { endPhase, newTimer, pauseTimer, startTimer, toggleTask } from '../app/actions'
 import { useData } from '../app/data'
 import { setNav, still, useBack } from '../app/nav'
 import { useAppState } from '../storage/store'
 import { Icon } from '../ui/kit'
 import { petals } from '../ui/petals'
+import { toast } from '../ui/toast'
 import { Road } from '../ui/road'
 import { Clock, useShare, wakeSound } from './timer'
 
@@ -43,8 +44,31 @@ export default function Drive() {
     if (was.current === 'focus' && !focus && !t.endsAt) petals(clock.current, 70)
     was.current = t.phase
   }, [focus, t.endsAt, t.phase])
+  // Without this a phone turns its screen off after half a minute. Some browsers cannot do it, or refuse on low battery.
+  const running = !!t.endsAt
+  useEffect(() => {
+    if (!running || !navigator.wakeLock) return
+    let lock = null,
+      live = true
+    const hold = () => {
+      if (document.hidden || !live) return
+      navigator.wakeLock
+        .request('screen')
+        .then((l) => (live ? (lock = l) : l.release()))
+        .catch(() => undefined)
+    }
+    hold()
+    // The browser lets go when the page is hidden.
+    document.addEventListener('visibilitychange', hold)
+    return () => {
+      live = false
+      document.removeEventListener('visibilitychange', hold)
+      void lock?.release().catch(() => undefined)
+    }
+  }, [running])
   const task = state.tasks.find((x) => x.id === t.taskId),
-    on = task?.title ?? chapterName(t.chapterId) ?? subject(t.subjectId)?.name
+    name = subject(t.subjectId)?.name,
+    on = task?.title ?? chapterName(t.chapterId) ?? (t.paper && name ? `${name} paper` : name)
   return (
     <dialog
       ref={ref}
@@ -68,6 +92,21 @@ export default function Drive() {
         <h2>{focus ? 'Focus' : 'Break'}</h2>
         <Clock timer={t} />
         <p>{on ?? (focus ? 'One stretch of road at a time' : 'Stretch, sip some water')}</p>
+        {!focus && task && !task.done && (
+          <button
+            onClick={() => {
+              toggleTask(task.id)
+              toast('Task done.')
+            }}
+          >
+            <Icon name="check" size={19} />I finished this task
+          </button>
+        )}
+        {!focus && t.paper && (
+          <button onClick={() => setNav({ dialog: 'sit', sit: { subjectId: t.subjectId, key: t.paper } })}>
+            Mark it and save my marks
+          </button>
+        )}
       </div>
       <div className="drive-foot">
         {t.endsAt ? (

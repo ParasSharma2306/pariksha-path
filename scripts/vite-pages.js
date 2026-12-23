@@ -25,6 +25,10 @@ const day = (d) =>
     year: 'numeric',
     timeZone: 'UTC',
   }).format(new Date(`${d}T00:00Z`))
+const shortDay = (d) =>
+  new Intl.DateTimeFormat('en-IN', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(
+    new Date(`${d}T00:00Z`),
+  )
 const hours = (m) => (m % 60 ? `${m} minutes` : count(m / 60, 'hour'))
 const at = (t) => {
   const [h, m] = t.split(':').map(Number)
@@ -40,6 +44,8 @@ const TYPE = {
   long: 'Long answer',
 }
 export const classPath = (c) => `/cbse/class-${c}/`
+export const datesPath = (c) => `${classPath(c)}date-sheet-2027/`
+export const pastPath = (c) => `${classPath(c)}previous-year-papers/`
 export const subjectPath = (p) => `${classPath(p.class)}${slug(p.name)}/`
 const newest = (dates) => dates.filter(Boolean).sort().at(-1)
 
@@ -120,7 +126,7 @@ function subjectPage(p, exam, sheet, others) {
 <ul>
 ${p.code ? `<li>Subject code: ${p.code}</li>` : ''}
 ${total.map((x) => `<li>${x}</li>`).join('\n')}
-${exam ? `<li>Board exam: ${day(exam.date)}, ${at(exam.start)} (${link(sheet.url, 'CBSE date sheet')})</li>` : ''}
+${exam ? `<li>Board exam: ${day(exam.date)}, ${at(exam.start)} (${link(sheet.url, 'CBSE date sheet')}, ${link(datesPath(p.class), 'all dates')})</li>` : ''}
 </ul>
 ${p.note ? `<p>${esc(p.note)}</p>` : ''}
 <p><a class="open" href="/#class-${p.class}">Track this syllabus</a></p>
@@ -148,6 +154,91 @@ ${others.map((o) => `<li>${link(subjectPath(o), esc(o.name))}</li>`).join('\n')}
 </ul>`,
   }
 }
+/** The whole date sheet of one class, in order. */
+function datesPage(c, packs, sheet) {
+  const rows = sheet.papers
+      .filter((p) => p.class === c)
+      .sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name)),
+    days = [...new Set(rows.map((r) => r.date))],
+    ours = (r) => packs.find((p) => p.code === r.code),
+    same = rows.every((r) => r.start === rows[0].start),
+    lengths = [...new Set(rows.map((r) => r.minutes))].sort((a, b) => b - a)
+  return {
+    path: datesPath(c),
+    title: `CBSE Class ${c} date sheet 2027: exam dates for all subjects`,
+    description: `CBSE Class ${c} board exam dates 2027, from ${day(days[0])} to ${day(days.at(-1))}: ${rows.length} subjects with codes, start time and length, from the official date sheet.`,
+    changed: sheet.source.verifiedOn,
+    crumbs: [
+      ['/cbse/', 'CBSE syllabus'],
+      [classPath(c), `Class ${c}`],
+    ],
+    body: `<h1>CBSE Class ${c} date sheet 2027</h1>
+<ul>
+<li>First paper: ${day(days[0])}</li>
+<li>Last paper: ${day(days.at(-1))}</li>
+${same ? `<li>Every paper starts at ${at(rows[0].start)}</li>` : ''}
+<li>Length: ${lengths.map(hours).join(' or ')}, see the table</li>
+</ul>
+<p><a class="open" href="/#class-${c}">Count down to my papers</a></p>
+<p class="fine">Free, no account. Pick your subjects and see the days left, or add your exams to a calendar.</p>
+<h2>All papers by date</h2>
+<table class="dates">
+<thead><tr><th scope="col">Date</th><th scope="col">Subject (code)</th><th scope="col">Time</th></tr></thead>
+<tbody>
+${days
+  .map((d) => {
+    const list = rows.filter((r) => r.date === d)
+    return list
+      .map((r, i) => {
+        const p = ours(r),
+          name = `${esc(r.name)} (${r.code})`
+        return `<tr>${i ? '' : `<th scope="rowgroup" rowspan="${list.length}">${shortDay(d)}</th>`}<td>${p ? link(subjectPath(p), name) : name}</td><td>${same ? '' : `${at(r.start)}, `}${hours(r.minutes)}</td></tr>`
+      })
+      .join('\n')
+  })
+  .join('\n')}
+</tbody>
+</table>
+<h2>Source</h2>
+<p>${link(sheet.source.url, 'Official CBSE date sheet')}, checked on ${day(sheet.source.verifiedOn).replace(/^\w+, /, '')}. CBSE can change a date. Your admit card and your school have the last word.</p>`,
+  }
+}
+/** Every official paper we link to for one class, on one page. */
+function pastPage(c, packs) {
+  const have = packs.filter((p) => p.papers.length || p.past?.length),
+    years = [...new Set(have.flatMap((p) => (p.past ?? []).map((x) => x.year)))].sort((a, b) => b - a),
+    zip = (x) => `<small>${x.file.toUpperCase()}, ${x.mb < 10 ? x.mb : Math.round(x.mb)} MB</small>`
+  return {
+    path: pastPath(c),
+    title: `CBSE Class ${c} previous year question papers ${years.at(-1)} to ${years[0]}`,
+    description: `Official CBSE Class ${c} board question papers and marking schemes, ${years.at(-1)} to ${years[0]}, and the newest sample papers for ${have.length} subjects. Links go to CBSE’s own files.`,
+    changed: newest(have.flatMap((p) => [p.theory.source.verifiedOn, ...(p.past ?? []).map((x) => x.checkedOn)])),
+    crumbs: [
+      ['/cbse/', 'CBSE syllabus'],
+      [classPath(c), `Class ${c}`],
+    ],
+    body: `<h1>CBSE Class ${c} previous year papers</h1>
+<p>Board question papers and marking schemes from ${years.at(-1)} to ${years[0]}, and sample papers. Every link goes to CBSE’s own file.</p>
+<p><a class="open" href="/#class-${c}">Time a paper and save my marks</a></p>
+<p class="fine">A ZIP holds every set for that year and can be large. The syllabus may have changed since then.</p>
+${have
+  .map(
+    (p) => `<h2>${link(subjectPath(p), esc(p.name))}</h2>
+<ul class="links">
+${p.papers.map((x) => `<li>${link(x.url, esc(x.label))}</li>`).join('\n')}
+${years
+  .map((y) => {
+    const list = (p.past ?? []).filter((x) => x.year === y)
+    return list.length
+      ? `<li>${list.map((x) => `${link(x.url, `${y} ${x.kind === 'paper' ? 'question papers' : 'marking schemes'}`)} ${zip(x)}`).join('<br>')}</li>`
+      : ''
+  })
+  .join('\n')}
+</ul>`,
+  )
+  .join('\n')}`,
+  }
+}
 function classPage(c, packs, session, sheet) {
   return {
     path: classPath(c),
@@ -168,7 +259,15 @@ ${packs
   )
   .join('\n')}
 </ul>
-${c % 2 ? '' : `<p>Exam dates: ${link(sheet.url, 'CBSE date sheet for 2027')}.</p>`}
+${
+  c % 2
+    ? ''
+    : `<h2>Exams and papers</h2>
+<ul class="links">
+<li>${link(datesPath(c), `Class ${c} date sheet 2027`)} <small>from the ${link(sheet.url, 'CBSE document')}</small></li>
+<li>${link(pastPath(c), `Class ${c} previous year papers`)}</li>
+</ul>`
+}
 <p><a class="open" href="/#class-${c}">Track your subjects</a></p>`,
   }
 }
@@ -186,6 +285,7 @@ ${[...byClass]
     ([c, list]) => `<h2>${link(classPath(c), `Class ${c}`)}</h2>
 <ul class="links">
 ${list.map((p) => `<li>${link(subjectPath(p), esc(p.name))}</li>`).join('\n')}
+${c % 2 ? '' : `<li>${link(datesPath(c), 'Date sheet 2027')}</li>\n<li>${link(pastPath(c), 'Previous year papers')}</li>`}
 </ul>`,
   )
   .join('\n')}`,
@@ -253,6 +353,7 @@ export function allPages() {
     indexPage(byClass, packs[0].session),
     ...[...byClass].flatMap(([c, list]) => [
       classPage(c, list, list[0].session, sheet.source),
+      ...(c % 2 ? [] : [datesPage(c, list, sheet), pastPage(c, list)]),
       ...list.map((p) =>
         subjectPage(
           p,

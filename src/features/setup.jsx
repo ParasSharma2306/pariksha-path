@@ -147,6 +147,10 @@ export function Setup() {
     scrollTo(0, 0)
   }
   useBack(step > 0, () => turn(0))
+  // Fetched while the student looks at the list, so that Start opens a page with everything on it.
+  useEffect(() => {
+    if (step) for (const id of subjects) void loadPack(id)
+  }, [step, subjects])
   const pickClass = (c) => {
     setCls(c)
     setStream(c > 10 ? 'pcm' : '')

@@ -1,0 +1,174 @@
+.overview-stats {
+  grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+}
+.overview-stats dd small {
+  font: 500 0.9rem system-ui;
+}
+
+/* One subject: how far, and if that is fast enough */
+.paces {
+  list-style: none;
+  margin-top: 8px;
+}
+.pace {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 10px;
+  align-items: center;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 12px 0;
+  text-align: left;
+}
+.pace > :is(.bar, small) {
+  grid-column: 1 / -1;
+}
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.state::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--mute);
+}
+.state[data-state='on']::before,
+.state[data-state='done']::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.state:is([data-state='late'], [data-state='still']) {
+  color: var(--warm);
+}
+.state:is([data-state='late'], [data-state='still'])::before {
+  border: 0;
+  border-radius: 0;
+  width: 0;
+  height: 0;
+  border-inline: 6px solid transparent;
+  border-bottom: 10px solid var(--warm);
+}
+
+/* Days you studied. One colour, darker for a fuller day. */
+.days {
+  border-radius: 6px;
+  touch-action: pan-y;
+}
+.days svg {
+  display: block;
+}
+.days text {
+  font: 11px system-ui;
+  fill: var(--mute);
+}
+[data-heat] {
+  --heat: 0%;
+  fill: color-mix(in srgb, var(--chart) var(--heat), var(--track));
+  background: color-mix(in srgb, var(--chart) var(--heat), var(--track));
+}
+[data-heat='1'] {
+  --heat: 34%;
+}
+[data-heat='2'] {
+  --heat: 58%;
+}
+[data-heat='3'] {
+  --heat: 80%;
+}
+[data-heat='4'] {
+  --heat: 100%;
+}
+.days [data-on] {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+/* The words change as you move over the days. The height must not, or what is below would jump. */
+.days-foot {
+  display: grid;
+  gap: 4px;
+}
+.days-foot p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.heat-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.8rem;
+  color: var(--mute);
+}
+.heat-key i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+.heat-key i:first-of-type {
+  margin-left: 4px;
+}
+.heat-key i:last-of-type {
+  margin-right: 4px;
+}
+
+/* Focus time: one column for each week */
+.weeks {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  height: 172px;
+}
+.weeks button {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  min-width: 0;
+}
+.weeks i {
+  width: min(24px, 70%);
+  border-radius: 4px 4px 0 0;
+  background: color-mix(in srgb, var(--chart) 55%, var(--track));
+}
+.weeks [data-on='true'] i {
+  background: var(--chart);
+}
+.weeks small {
+  border-top: 1px solid var(--line);
+  width: 100%;
+  padding-top: 4px;
+  text-align: center;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+.weeks [data-on='true'] small {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .days-foot {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+@media (min-width: 1100px) {
+  .grid-page.overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    max-width: 1280px;
+  }
+  .grid-page.overview > .stats {
+    grid-column: 1 / -1;
+  }
+}

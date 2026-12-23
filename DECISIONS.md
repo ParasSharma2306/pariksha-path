@@ -45,7 +45,7 @@ A short log of choices made while finishing the app, so they can be questioned l
 
 ## Being found (December 2026)
 
-- **63 plain pages** at `/cbse/`: one list, one page per class and one per subject. They are made at build time from the syllabus data, so they cannot differ from the app. They have no app code, about 3 KB each, and work without JavaScript.
+- **67 plain pages** at `/cbse/` (63 at first): one list, one page per class and one per subject, and later the date sheet and past papers of Classes 10 and 12. They are made at build time from the syllabus data, so they cannot differ from the app. They have no app code, about 3 KB each, and work without JavaScript.
 - **They do not load the app.** "Track this syllabus" opens it with the class already chosen (`/#class-12`).
 - **The service worker leaves them alone:** it does not store them and does not answer for them. They need a connection.
 - **Their security policy is stricter** than the app's: only the statistics script may run. A visit is counted with the page's address, and the About page says so.
@@ -68,3 +68,22 @@ A short log of choices made while finishing the app, so they can be questioned l
 - **The code for limits by the minute and by the day stays,** although no company uses it now. It is there for Google's free limits, once somebody has read them after signing in.
 - **`gemini-3.1-flash-lite` and not a newer one,** because it is stable, costs less than `gemini-3.5-flash-lite` for a student who pays, and stays on at least until 7 May 2027, after the last main exam.
 - **Facts about the models are in [docs/MODELS.md](docs/MODELS.md),** with sources. A test compares its models and prices, and those in the README, with the app.
+
+## A study season (23 December 2026)
+
+The app was used as a student eight weeks before the exams would use it. These were the gaps.
+
+- **Two faults first.** "Revised" on the Marks Map took the tick away from a finished chapter, because it used the same switch as the ticks. And finishing a task such as "Study Triangles" did not tick the chapter, so it was suggested again the next day. Now a planned task knows its step. Taking the tick off the task puts the chapter back as it was.
+- **A half-loaded list is never shown.** Straight after setup, Today could show only the first subject that had arrived, with a warning that the others had not loaded. Now the chosen subjects are fetched while the student is still on the list, and the page waits for all of them. The warning comes only when a list really could not load.
+- **Chapters come back** after 7, 14, 21 and 30 days: half of that if shaky, a third more if sure, and less in the last 60 days. This is our own rule, not CBSE's. A chapter that is due counts as partly forgotten when tasks are suggested, even if every step is ticked. The share covered does not go down, because taking away progress somebody earned would only discourage them.
+- **Pace looks at the last two weeks** and at three steps a chapter: Study, PYQs and Revision. It says "On track" only if the finish is not after the exam. A student in the first three days is not judged. Revising the same chapter again is not a new step.
+- **Progress opens on the overview.** The mistake log was first before, which told a new student nothing.
+- **Backup stands before "2nd exam",** because on a small phone the sixth tab is partly off the screen, and backups matter to everyone.
+- **Marks of an official paper are saved as a mock** with the key of the paper (`sample-2026-27`, `board-2025`), so averages, the trend and the planner use them with no extra code. The keys must never change.
+- **Reading time before a paper is not in the clock,** because our data does not hold it from a CBSE source.
+- **Ready-made cards are never pushed.** Today counts only cards that the student made or has opened, so that a release with hundreds of checked cards does not greet everybody with hundreds of cards due.
+- **`::` splits a card, not `=` or `-`,** because formulas are full of those. A tab works too, so two columns of a spreadsheet can be pasted.
+- **A sent backup is a `.txt` file,** because browsers do not share `.json` files. The content is the same, and restoring takes both.
+- **The printed timetable has no "days left",** because that is wrong the next day.
+- **New data needs no new version number.** `notes`, `learn` and `weekendMinutes` get defaults when an older save is opened.
+- **Four more public pages:** the full date sheet and all past papers, for Classes 10 and 12. Those are what people search for, and we already had the data with sources.

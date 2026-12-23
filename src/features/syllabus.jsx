@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { allDone, confidence, edit, patch, remove, tick } from '../app/actions'
+import { allDone, edit, patch, remove } from '../app/actions'
 import { useData } from '../app/data'
-import { setNav, useNav, useSeg } from '../app/nav'
+import { openChapter, setNav, useNav, useSeg } from '../app/nav'
+import { cardDue, readCards } from '../engine/cards'
 import { nice } from '../engine/dates'
 import { uid } from '../engine/planner'
 import { averageMastery } from '../engine/subject'
@@ -10,9 +11,11 @@ import { store, update, useAppState } from '../storage/store'
 import { Bar, Dialog, Empty, Field, Icon, Seg, SubjectSelect } from '../ui/kit'
 import { petals } from '../ui/petals'
 import { Rest } from '../ui/rest'
+import { toast } from '../ui/toast'
 import { checksOf, setChecks } from './checks'
 import { MarksMap } from './marksmap'
 import { SubjectPicker } from './setup'
+import { Feel, Ticks } from './ticks'
 
 const drop = (o, id) => {
   const { [id]: _, ...rest } = o
@@ -20,13 +23,17 @@ const drop = (o, id) => {
 }
 
 function ChapterRow({ c, onEdit }) {
-  const st = useAppState().chapters[c.id]
+  const state = useAppState(),
+    st = state.chapters[c.id]
   const all = !!(st?.study && st.pyq && st.rev)
   return (
     <li className="chapter" data-all={all}>
       <div className="row between">
         <div>
-          <b>{c.name}</b>
+          <button className="chapter-name" onClick={() => openChapter(c.id)}>
+            {c.name}
+            {state.notes[c.id] && <i>Note</i>}
+          </button>
           {c.assessed !== 'full' && (
             <small>
               {c.assessed === 'none' ? 'Not in the board exam. ' : 'Partly in the board exam. '}
@@ -38,35 +45,9 @@ function ChapterRow({ c, onEdit }) {
           <Icon name="more" />
         </button>
       </div>
-      <div className="ticks" role="group" aria-label={`Progress in ${c.name}`}>
-        {['study', 'pyq', 'rev'].map((k) => (
-          <button
-            key={k}
-            aria-pressed={!!st?.[k]}
-            title={st?.[k] ? `Ticked ${nice(st[k])}` : undefined}
-            onClick={(e) => {
-              if (!st?.[k] && ['study', 'pyq', 'rev'].every((x) => x === k || st?.[x])) petals(e.currentTarget)
-              tick(c.id, k)
-            }}
-          >
-            <Icon name={st?.[k] ? 'check' : 'plus'} size={15} />
-            {{ study: 'Study', pyq: 'PYQs', rev: 'Revision' }[k]}
-          </button>
-        ))}
-      </div>
+      <Ticks c={c} />
       <div className="conf">
-        <div role="group" aria-label={`Confidence in ${c.name}`}>
-          {[1, 2, 3].map((n) => (
-            <button
-              key={n}
-              aria-pressed={st?.conf === n}
-              aria-label={`${n} of 3, ${['shaky', 'okay', 'sure'][n - 1]}`}
-              onClick={() => confidence(c.id, n)}
-            >
-              {['Shaky', 'Okay', 'Sure'][n - 1]}
-            </button>
-          ))}
-        </div>
+        <Feel c={c} />
         <button
           aria-pressed={all}
           aria-label={`All done: ${c.name}`}
@@ -222,13 +203,40 @@ export function parseSyllabus(text) {
 }
 
 function Cards({ s }) {
-  const own = useAppState().cards,
-    [q, setQ] = useState(''),
-    [f, setF] = useState({ chapterId: s.chapters[0]?.id ?? '', front: '', back: '' })
-  const list = s.cards.filter((c) => !q || c.chapterId === q)
+  const state = useAppState(),
+    own = state.cards,
+    { day } = useData(),
+    nav = useNav()
+  const [q, setQ] = useState(''),
+    [many, setMany] = useState(false),
+    [text, setText] = useState(''),
+    [f, setF] = useState({
+      chapterId: s.chapters.some((c) => c.id === nav.card) ? nav.card : (s.chapters[0]?.id ?? ''),
+      front: '',
+      back: '',
+    })
+  const list = s.cards.filter((c) => !q || c.chapterId === q),
+    due = list.filter((c) => cardDue(c, state.learn, day)).length,
+    read = readCards(text)
+  const add = (cards) =>
+    update((x) => ({ ...x, cards: [...x.cards, ...cards.map((c) => ({ ...c, chapterId: f.chapterId }))] }))
   return (
     <section className="stack split">
       <div className="stack">
+        {list.length > 0 && (
+          <div className="study-now">
+            <p>
+              <b>{due ? `${due} ${due === 1 ? 'card is' : 'cards are'} due.` : 'Nothing is due.'}</b> A card you know
+              waits longer each time.
+            </p>
+            <button
+              className="main"
+              onClick={() => setNav({ dialog: 'study', study: { subjectId: s.id, chapterId: q || undefined } })}
+            >
+              Study cards
+            </button>
+          </div>
+        )}
         <Field label="Show cards from">
           <select value={q} onChange={(e) => setQ(e.target.value)}>
             <option value="">All chapters</option>
@@ -265,13 +273,30 @@ function Cards({ s }) {
           className="card stack"
           onSubmit={(e) => {
             e.preventDefault()
-            const card = { ...f, front: f.front.trim(), back: f.back.trim(), id: uid() }
+            if (many) {
+              if (!read.cards.length) return
+              add(read.cards.map((c) => ({ ...c, id: uid() })))
+              toast(`${read.cards.length} ${read.cards.length === 1 ? 'card' : 'cards'} added.`)
+              // Lines that could not be read stay, to be put right.
+              return setText(read.bad.join('\n'))
+            }
+            const card = { front: f.front.trim(), back: f.back.trim(), id: uid() }
             if (!card.front || !card.back) return
-            update((x) => ({ ...x, cards: [...x.cards, card] }))
+            add([card])
+            toast('Card added.')
             setF({ ...f, front: '', back: '' })
           }}
         >
-          <h3>Add your own card</h3>
+          <h3>Add your own cards</h3>
+          <Seg
+            label="How many cards"
+            value={many ? 'many' : 'one'}
+            onChange={(v) => setMany(v === 'many')}
+            options={[
+              ['one', 'One card'],
+              ['many', 'Paste many'],
+            ]}
+          />
           <Field label="Chapter">
             <select value={f.chapterId} onChange={(e) => setF({ ...f, chapterId: e.target.value })}>
               {s.chapters.map((c) => (
@@ -281,13 +306,39 @@ function Cards({ s }) {
               ))}
             </select>
           </Field>
-          <Field label="Front">
-            <input value={f.front} onChange={(e) => setF({ ...f, front: e.target.value })} />
-          </Field>
-          <Field label="Back">
-            <textarea rows={2} value={f.back} onChange={(e) => setF({ ...f, back: e.target.value })} />
-          </Field>
-          <button className="main">Add card</button>
+          {many ? (
+            <>
+              <Field
+                label="One card on each line"
+                hint="Put :: between the front and the back. Two columns copied from a spreadsheet work too."
+              >
+                <textarea
+                  rows={7}
+                  value={text}
+                  placeholder={'Unit of force :: newton, N\nFormula of slaked lime :: Ca(OH)₂'}
+                  onChange={(e) => setText(e.target.value)}
+                />
+              </Field>
+              {read.bad.length > 0 && (
+                <p role="status">
+                  {read.bad.length} {read.bad.length === 1 ? 'line has' : 'lines have'} no :: yet.
+                </p>
+              )}
+              <button className="main" disabled={!read.cards.length}>
+                Add {read.cards.length} {read.cards.length === 1 ? 'card' : 'cards'}
+              </button>
+            </>
+          ) : (
+            <>
+              <Field label="Front">
+                <input value={f.front} onChange={(e) => setF({ ...f, front: e.target.value })} />
+              </Field>
+              <Field label="Back">
+                <textarea rows={2} value={f.back} onChange={(e) => setF({ ...f, back: e.target.value })} />
+              </Field>
+              <button className="main">Add card</button>
+            </>
+          )}
         </form>
       )}
     </section>

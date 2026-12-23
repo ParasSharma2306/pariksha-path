@@ -258,7 +258,12 @@ function Papers({ list }) {
     <section aria-label="Official papers" className="papers">
       <header className="papers-top">
         <h2>Official CBSE papers{newest && ` ${newest}`}</h2>
-        <p>PDFs on the CBSE site. Time yourself, mark with the scheme, then log what you missed.</p>
+        <div>
+          <p>PDFs on the CBSE site. Sit one against the clock, then save your marks.</p>
+          <button className="soft" onClick={() => setNav({ dialog: 'sit', sit: null })}>
+            Sit a paper
+          </button>
+        </div>
       </header>
       {have.map((s) => {
         const papers = of(s),
@@ -268,6 +273,7 @@ function Papers({ list }) {
             <h3>
               {s.name}
               {old && <small>From {old}</small>}
+              <Done s={s} />
             </h3>
             <span className="row">
               {papers.map((p) => (
@@ -285,6 +291,18 @@ function Papers({ list }) {
       })}
       <Past list={have} />
     </section>
+  )
+}
+/** How many of a subject's official papers have marks saved, with the best share. */
+function Done({ s }) {
+  const { mocks } = useAppState(),
+    mine = mocks.filter((m) => m.subjectId === s.id && m.paper && m.max > 0),
+    n = new Set(mine.map((m) => m.paper)).size
+  if (!n) return null
+  return (
+    <small>
+      {n} done, best {Math.round(Math.max(...mine.map((m) => m.got / m.max)) * 100)}%
+    </small>
   )
 }
 const KIND = { paper: 'Question papers', scheme: 'Marking schemes' }

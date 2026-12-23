@@ -13,13 +13,27 @@ export function tick(id, key) {
   update((s) => {
     const c = s.chapters[id] ?? {}
     const next = { ...s, chapters: { ...s.chapters, [id]: { ...c, [key]: c[key] ? undefined : day } } }
+    if (key === 'rev') delete next.chapters[id].revs
     return c[key] ? next : active(next, day)
   })
 }
+/** Revised again. Unlike `tick`, it never takes the tick away. The count decides when the chapter comes back. */
+const revised = (c, day) => (c?.rev === day ? c : { ...c, rev: day, revs: c?.rev ? (c.revs ?? 1) + 1 : 1 })
 export const revisedToday = (id) => {
   const day = today()
-  update((s) => active({ ...s, chapters: { ...s.chapters, [id]: { ...s.chapters[id], rev: day } } }, day))
+  update((s) =>
+    s.chapters[id]?.rev === day
+      ? s
+      : active({ ...s, chapters: { ...s.chapters, [id]: revised(s.chapters[id], day) } }, day),
+  )
 }
+/** Does the step a suggestion asked for: a first tick, or one more revision. */
+export const doStep = (id, step) => (step === 'rev' ? revisedToday(id) : tick(id, step))
+export const setNoteFor = (id, text) =>
+  update((s) => {
+    const { [id]: old = '', ...rest } = s.notes
+    return old === text ? s : { ...s, notes: text.trim() ? { ...rest, [id]: text } : rest }
+  })
 export function allDone(id) {
   const day = today()
   update((s) => {
@@ -44,14 +58,54 @@ export const addTask = (t) => {
 }
 export const editTask = (id, x) =>
   update((s) => ({ ...s, tasks: s.tasks.map((t) => (t.id === id ? { ...t, ...x } : t)) }))
+/**
+ * A planned step also ticks its chapter, so the same thing is not suggested again tomorrow.
+ * `was` keeps the chapter's old value, so that taking the tick off the task puts it back.
+ * Returns the step if the chapter was ticked too.
+ */
 export const toggleTask = (id) => {
-  const day = today()
+  const day = today(),
+    now = store.state.tasks.find((x) => x.id === id)
+  const ticks = (s, t) =>
+    !t.done &&
+    t.step &&
+    t.chapterId &&
+    (t.step === 'rev' ? s.chapters[t.chapterId]?.rev !== day : !s.chapters[t.chapterId]?.[t.step])
+  const also = now && ticks(store.state, now) ? now.step : null
   update((s) => {
     const t = s.tasks.find((x) => x.id === id)
     if (!t) return s
-    const n = { ...s, tasks: s.tasks.map((x) => (x.id === id ? { ...x, done: !x.done } : x)) }
-    return t.done ? n : active(n, day)
+    const { was, ...task } = t,
+      c = s.chapters[t.chapterId],
+      put = (x, chapter) => ({
+        ...s,
+        tasks: s.tasks.map((y) => (y.id === id ? x : y)),
+        ...(chapter && { chapters: { ...s.chapters, [t.chapterId]: chapter } }),
+      })
+    if (t.done) {
+      const back = was && c?.[t.step] === was.day
+      return put(
+        { ...task, done: false },
+        back && { ...c, [t.step]: was.old, ...(t.step === 'rev' && { revs: was.revs }) },
+      )
+    }
+    if (!ticks(s, t)) return active(put({ ...task, done: true }), day)
+    return active(
+      put(
+        { ...task, done: true, was: { day, old: c?.[t.step], revs: c?.revs } },
+        t.step === 'rev' ? revised(c, day) : { ...c, [t.step]: day },
+      ),
+      day,
+    )
   })
+  return also
+}
+/** Study time added by hand, for work done without the timer. */
+export const addSession = ({ date, minutes, subjectId, chapterId }) => {
+  const id = uid()
+  update((s) =>
+    active({ ...s, sessions: [...s.sessions, { id, date, minutes, subjectId, chapterId, byHand: true }] }, date),
+  )
 }
 /** Deletes from a list in the saved state, and offers to put it back in the same place. */
 export function remove(key, id, what) {

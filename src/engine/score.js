@@ -1,14 +1,18 @@
-import { daysBetween, inDays } from './dates'
+import { addDays, daysBetween, inDays } from './dates'
+import { chapterDue, lastTouch } from './revision'
 import { examined, mastery } from './subject'
 
 /** Used only to rank chapters whose marks CBSE has not published. Never shown as a mark. */
 export const NEUTRAL_MARKS = 6
 
-/** marks × low mastery × days since revision, boosted by mistakes and a nearer exam. */
+/**
+ * marks × low mastery × days since revision, boosted by mistakes and a nearer exam.
+ * `due`: a chapter that is time to revise counts as partly forgotten, even if every step is ticked.
+ */
 export function taskScore(i) {
   if (i.daysToExam !== null && i.daysToExam < 0) return 0
   const marks = i.marks ?? NEUTRAL_MARKS
-  const low = 1 - Math.min(1, Math.max(0, i.mastery)) + 0.05
+  const low = Math.max(1 - Math.min(1, Math.max(0, i.mastery)) + 0.05, i.due ? 0.4 : 0)
   const stale = 1 + Math.min(i.daysSinceRevision ?? 14, 30) / 15
   const mistakes = 1 + Math.min(i.mistakes, 5) * 0.15
   const exam = i.daysToExam === null ? 1 : 1 + 30 / (i.daysToExam + 10)
@@ -45,10 +49,8 @@ export function suggestions(subjects, state, examDays, day) {
     for (const c of examined(subject.chapters)) {
       const st = state.chapters[c.id]
       const own = subject.groups.find((g) => g.id === c.groupId)
-      const last = [st?.study, st?.pyq, st?.rev]
-        .filter((x) => !!x)
-        .sort()
-        .at(-1)
+      const last = lastTouch(st),
+        due = chapterDue(st, daysToExam === null ? null : addDays(day, daysToExam))
       const input = {
         marks: own?.marks ?? null,
         sharedBy: own ? examined(own.chapters).length : 1,
@@ -56,6 +58,7 @@ export function suggestions(subjects, state, examDays, day) {
         daysSinceRevision: last ? Math.max(0, daysBetween(last, day)) : null,
         mistakes: state.mistakes.filter((m) => m.chapterId === c.id).length,
         daysToExam,
+        due: due !== null && due <= day,
       }
       const score = taskScore(input)
       if (score > 0)

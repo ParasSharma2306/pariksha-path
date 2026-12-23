@@ -8,7 +8,22 @@ const read = () => {
 }
 const root = document.documentElement
 
-let nav = { page: read(), seg: {}, subject: null, dialog: null, ai: null, eve: null, quick: null }
+let nav = {
+  page: read(),
+  seg: {},
+  subject: null,
+  dialog: null,
+  // What a dialog is about.
+  ai: null,
+  eve: null,
+  chapter: null,
+  study: null,
+  sit: null,
+  // What a form starts with.
+  log: null,
+  card: null,
+  quick: null,
+}
 const ls = new Set()
 export const setNav = (x) => {
   nav = { ...nav, ...x }
@@ -30,6 +45,8 @@ export function reveal(e, change) {
   root.style.setProperty('--far', `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`)
   document.startViewTransition(() => flushSync(change)).ready.catch(() => undefined)
 }
+
+export const openChapter = (chapter) => setNav({ dialog: 'chapter', chapter })
 
 /** Addresses only ever name a page, so analytics cannot see subjects or marks. */
 export function go(page, seg, more = {}) {

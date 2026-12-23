@@ -1,15 +1,17 @@
 import { useEffect, useMemo, useState } from 'react'
-import { addTask, patch } from '../app/actions'
+import { addTask, patch, revisedToday } from '../app/actions'
 import { useData } from '../app/data'
 import { note, setNote } from '../app/device'
 import { saveFile } from '../app/file'
 import { install, installed, isApple, useInstall } from '../app/install'
-import { go, setNav, still, useNav, useSeg } from '../app/nav'
+import { go, openChapter, setNav, still, useNav, useSeg } from '../app/nav'
 import { calendar } from '../engine/calendar'
-import { addDays, daysBetween, inDays, mins, nice, timeRange } from '../engine/dates'
+import { dueCards, ownCards } from '../engine/cards'
+import { addDays, daysBetween, inDays, isWeekend, mins, nice, timeRange } from '../engine/dates'
 import { streak } from '../engine/planner'
+import { chapterDue, lastTouch } from '../engine/revision'
 import { suggestions, topThree } from '../engine/score'
-import { subjectProgress } from '../engine/subject'
+import { examined, subjectProgress } from '../engine/subject'
 import { store, useAppState } from '../storage/store'
 import { Empty, Icon, Odo, Seg, Trip, useWide } from '../ui/kit'
 import { Rest } from '../ui/rest'
@@ -33,6 +35,77 @@ function Reviews() {
       <h2>Try again{due.length ? ` (${due.length})` : ''}</h2>
       {due.length === 0 && later && <p>Nothing due. The next one returns {inDays(daysBetween(day, later.due))}.</p>}
       <ReviewList list={due.slice(0, 8)} />
+    </section>
+  )
+}
+/** Chapters studied a while ago, and cards that are due. */
+function Again() {
+  const state = useAppState(),
+    { subjects, day, exam, examDays } = useData(),
+    [all, setAll] = useState(false)
+  const list = subjects
+      .filter((s) => !(examDays(s.id) < 0))
+      .flatMap((s) =>
+        examined(s.chapters).map((c) => {
+          const st = state.chapters[c.id]
+          return { c, s, due: chapterDue(st, exam(s.id)?.date ?? null), last: lastTouch(st) }
+        }),
+      )
+      .filter((x) => x.due && x.due <= day)
+      .sort((a, b) => (a.due < b.due ? -1 : 1)),
+    cards = dueCards(
+      ownCards(
+        subjects.flatMap((s) => s.cards),
+        state,
+      ),
+      state.learn,
+      day,
+    ).length
+  if (!list.length && !cards) return null
+  return (
+    <section className="card" aria-label="Time to revise">
+      {cards > 0 && (
+        <div className="row between cards-due">
+          <h2>
+            {cards} {cards === 1 ? 'card' : 'cards'} due
+          </h2>
+          <button className="soft" onClick={() => setNav({ dialog: 'study', study: null })}>
+            Study cards
+          </button>
+        </div>
+      )}
+      {list.length > 0 && (
+        <>
+          <h2>Time to revise</h2>
+          <ul className="lines">
+            {list.slice(0, all ? 40 : 3).map(({ c, s, last }) => (
+              <li key={c.id}>
+                <div>
+                  <button className="chapter-name" onClick={() => openChapter(c.id)}>
+                    {c.name}
+                  </button>
+                  <small>
+                    {s.name}, last done {inDays(-daysBetween(last, day))}
+                  </small>
+                </div>
+                <button
+                  onClick={() => {
+                    revisedToday(c.id)
+                    toast('Marked as revised today.')
+                  }}
+                >
+                  Revised<span className="sr">: {c.name}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          {list.length > 3 && !all && (
+            <button className="ghost" onClick={() => setAll(true)}>
+              Show {list.length - 3} more
+            </button>
+          )}
+        </>
+      )}
     </section>
   )
 }
@@ -219,7 +292,6 @@ export function Today() {
               <b>
                 <Odo>{Math.round(progress * 100)}</Odo>%
               </b>
-              {!undated && ' overall'}
             </span>
             {undated ? (
               <button className="line" onClick={() => setSeg('exams')}>
@@ -266,7 +338,7 @@ export function Today() {
                   <li key={i.chapterId}>
                     <Milestone n={i.marks} />
                     <div>
-                      <button className="idea" onClick={() => go('syllabus', 'chapters', { subject: i.subject.id })}>
+                      <button className="idea" onClick={() => openChapter(i.chapterId)}>
                         {i.action} {i.name}
                       </button>
                       <p>
@@ -285,6 +357,7 @@ export function Today() {
                           title: `${i.action} ${i.name}`,
                           subjectId: i.subject.id,
                           chapterId: i.chapterId,
+                          step: i.step,
                           minutes: i.minutes,
                         })
                         toast(`Added to today’s plan, ${i.minutes} min.`)
@@ -308,7 +381,13 @@ export function Today() {
             <button
               onClick={() => {
                 const n = plan([day])
-                toast(n ? `Added ${n} ${n === 1 ? 'task' : 'tasks'} for today.` : 'Today is already full.')
+                toast(
+                  n
+                    ? `Added ${n} ${n === 1 ? 'task' : 'tasks'} for today.`
+                    : state.profile.weekendMinutes === 0 && isWeekend(day)
+                      ? 'Today is a rest day. You can change that under Week.'
+                      : 'Today is already full.',
+                )
               }}
             >
               Plan my day
@@ -319,11 +398,14 @@ export function Today() {
             </button>
           </div>
           {!wide && todo}
+          {wide && <Again />}
+          {wide && <Reviews />}
         </div>
         <div className="col rail">
           <FocusTimer />
           {wide && todo}
-          <Reviews />
+          {!wide && <Again />}
+          {!wide && <Reviews />}
           {due && (
             <section className="card">
               <small>
@@ -382,10 +464,18 @@ function Timetable() {
           Add my exams to a calendar
         </button>
       )}
+      {ahead.length > 0 && (
+        <button className="cal" onClick={() => print()}>
+          Print my timetable
+        </button>
+      )}
       <ul className="plain exams">
-        {rows.map((s) => {
+        {rows.map((s, i) => {
           const e = exam(s.id),
-            d = examDays(s.id)
+            d = examDays(s.id),
+            // The free days before a paper decide how much can wait until then.
+            before = e && d >= 0 && i > 0 ? { s: rows[i - 1], e: exam(rows[i - 1].id) } : null,
+            free = before?.e ? daysBetween(before.e.date, e.date) - 1 : null
           return (
             <li key={s.id}>
               <Milestone n={d !== null && d >= 0 ? d : null} />
@@ -409,6 +499,15 @@ function Timetable() {
                   <p>
                     {nice(e.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })},{' '}
                     {timeRange(e.start, e.minutes)} ({mins(e.minutes)})
+                  </p>
+                )}
+                {free !== null && (
+                  <p className="gap-days">
+                    {free < 0
+                      ? `Same day as ${before.s.name}. Check with your school.`
+                      : free === 0
+                        ? `The day after ${before.s.name}`
+                        : `${free} free ${free === 1 ? 'day' : 'days'} after ${before.s.name}`}
                   </p>
                 )}
                 {(d === null || d >= 0) && (
