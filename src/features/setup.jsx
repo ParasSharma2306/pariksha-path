@@ -38,6 +38,7 @@ const EITHER = {
   ],
 }
 EITHER[12] = EITHER[11]
+const usual = (c) => CORE[c] ?? STREAMS.pcm.codes.map((x) => `${c}-${x}`)
 const rivals = (id) => {
   const [cls, code] = id.split('-')
   const group = EITHER[cls]?.find((g) => g.includes(code)) ?? []
@@ -132,10 +133,12 @@ const HORIZON =
 const SKYLINE = { horizon: 0.74, at: 0.72, car: 0.98 }
 
 export function Setup() {
+  // The syllabus pages link here with the class, as in /#class-12.
+  const [asked] = useState(() => Number(/^class-(9|1[0-2])$/.exec(window.__challenge)?.[1] ?? 10))
   const [step, setStep] = useState(0),
-    [cls, setCls] = useState(10),
-    [stream, setStream] = useState(''),
-    [subjects, setSubjects] = useState(CORE[10]),
+    [cls, setCls] = useState(asked),
+    [stream, setStream] = useState(asked > 10 ? 'pcm' : ''),
+    [subjects, setSubjects] = useState(() => usual(asked)),
     [mins, setMins] = useState('120')
   const { lowPower } = useAppState().prefs
   const turn = (to) => {
@@ -147,7 +150,7 @@ export function Setup() {
   const pickClass = (c) => {
     setCls(c)
     setStream(c > 10 ? 'pcm' : '')
-    setSubjects(CORE[c] ?? STREAMS.pcm.codes.map((x) => `${c}-${x}`))
+    setSubjects(usual(c))
   }
   const pickStream = (s) => {
     setStream(s)

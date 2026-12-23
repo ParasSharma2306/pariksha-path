@@ -121,4 +121,6 @@ Phase shows when each was planned. Ticked means built and tested.
 
 ## Sharing
 
-- The link preview tags in `index.html` use `https://pariksha-path.parassharma.com`, the same address as `deploy/nginx.conf`. Change both if the site goes somewhere else, or the preview image will not show.
+- The link preview tags in `index.html` use `https://pariksha-path.parassharma.com`, the same address as `deploy/nginx.conf`, `SITE` in `scripts/vite-pages.js` and `public/robots.txt`. Change all of them if the site goes somewhere else, or the preview image will not show.
+- [x] A plain page per class and subject, with a sitemap
+- [ ] Add the site to Google Search Console and Bing Webmaster Tools, with the sitemap

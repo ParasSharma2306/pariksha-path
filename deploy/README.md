@@ -6,9 +6,9 @@ HTTPS is required. Without it, browsers turn off offline use and the storage tha
 
 ## 1. DNS
 
-| Type | Name | Value |
-| --- | --- | --- |
-| A | `pariksha-path` | your server's IPv4 address |
+| Type | Name            | Value                                          |
+| ---- | --------------- | ---------------------------------------------- |
+| A    | `pariksha-path` | your server's IPv4 address                     |
 | AAAA | `pariksha-path` | your server's IPv6 address, only if it has one |
 
 Do not add an AAAA record for a server without working IPv6. Check with `dig +short pariksha-path.parassharma.com`.
@@ -65,6 +65,9 @@ curl -sI https://pariksha-path.parassharma.com/today | head -1             # 200
 curl -sI https://pariksha-path.parassharma.com/sw.js | grep -i cache       # no-cache
 curl -sI https://pariksha-path.parassharma.com/assets/nope.js | head -1    # 404
 curl -s https://pariksha-path.parassharma.com | grep -c Content-Security-Policy   # 1
+curl -s https://pariksha-path.parassharma.com/cbse/class-10/science/ | grep -c '<h1>CBSE Class 10 Science'   # 1
+curl -sI https://pariksha-path.parassharma.com/cbse/nope/ | head -1        # 404
+curl -s https://pariksha-path.parassharma.com/sitemap.xml | grep -c '<loc>'   # 64
 ```
 
 ## Later
@@ -73,5 +76,9 @@ curl -s https://pariksha-path.parassharma.com | grep -c Content-Security-Policy 
 - `deploy/deploy.sh rollback` returns to the previous release. Running it again goes forward.
 - The previous release's hashed files stay available for pages that were open during a deploy.
 - The last 5 releases are kept. Change that with `DEPLOY_KEEP`.
+
+When `nginx.conf` changes, copy it to the server again, then run `sudo nginx -t && sudo systemctl reload nginx`. Do this after the files of that release are up.
+
+To be found in searches, add the site once in Google Search Console and Bing Webmaster Tools and give them `https://pariksha-path.parassharma.com/sitemap.xml`.
 
 Nothing deploys by itself. There is no CI, so `deploy/deploy.sh` runs all the checks on your computer and stops if any fail.

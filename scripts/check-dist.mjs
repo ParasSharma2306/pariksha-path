@@ -4,6 +4,7 @@ import path from 'node:path'
 import zlib from 'node:zlib'
 import { HOSTS } from '../src/ai/providers.js'
 import { policy } from './vite-csp.js'
+import { PAGE_POLICY, SITE } from './vite-pages.js'
 
 const dir = process.argv[2] ?? 'dist'
 const TAG =
@@ -34,6 +35,47 @@ if (code.some((f) => read(f).includes('Preview build. These questions may be unr
 
 if (code.some((f) => read(f).includes('Check questions for students')))
   problems.push('The review page is in the public build')
+
+// The syllabus pages: found by searches, light, and without the app.
+const plain = pages.filter((f) => f !== 'index.html'),
+  map = files.includes('sitemap.xml') ? [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]) : []
+const urlOf = (f) => `${SITE}/${f.replace(/index\.html$/, '')}`
+if (plain.length < 60) problems.push(`Only ${plain.length} syllabus pages`)
+if ([...map].sort().join() !== pages.map(urlOf).sort().join())
+  problems.push('sitemap.xml does not list exactly the pages')
+if (!read('robots.txt').includes(`Sitemap: ${SITE}/sitemap.xml`)) problems.push('robots.txt does not name the sitemap')
+if (sw.includes('"cbse/') || !sw.includes('cbse('))
+  problems.push('The service worker would keep or replace the syllabus pages')
+const said = { title: new Map(), description: new Map() }
+for (const f of pages) {
+  const s = read(f),
+    one = (re) => [...s.matchAll(re)].map((m) => m[1]),
+    canon = one(/<link rel="canonical" href="([^"]+)"/g)
+  if (canon.length !== 1 || canon[0] !== urlOf(f)) problems.push(`${f}: canonical address is wrong`)
+  if (f === 'index.html') continue
+  for (const [k, re, lo, hi] of [
+    ['title', /<title>([^<]+)<\/title>/g, 20, 90],
+    ['description', /<meta name="description" content="([^"]+)"/g, 60, 200],
+  ]) {
+    const v = one(re)
+    if (v.length !== 1 || v[0].length < lo || v[0].length > hi) problems.push(`${f}: ${k} is missing or a bad length`)
+    if (said[k].has(v[0])) problems.push(`${f}: same ${k} as ${said[k].get(v[0])}`)
+    said[k].set(v[0], f)
+  }
+  if (one(/<(h1)[ >]/g).length !== 1) problems.push(`${f}: needs one main heading`)
+  if (one(/<(script)[ >]/g).length !== 1) problems.push(`${f}: has code besides the analytics tag`)
+  if (!s.includes(`content="${PAGE_POLICY}"`)) problems.push(`${f}: policy is missing`)
+  if (/undefined|null|NaN|\[object/.test(s)) problems.push(`${f}: has an empty value in its text`)
+  if (zlib.gzipSync(s).length > 12 * 1024) problems.push(`${f}: too large`)
+  for (const h of one(/href="([^"]+)"/g)) {
+    if (h.startsWith('/')) {
+      const to = h.replace(/#.*/, '').slice(1)
+      if (!['', 'about'].includes(to) && !files.includes(to) && !files.includes(`${to}index.html`))
+        problems.push(`${f}: broken link ${h}`)
+    } else if (!h.startsWith(SITE) && !/^https:\/\/(www\.)?(cbse\.gov\.in|cbseacademic\.nic\.in)\//.test(h))
+      problems.push(`${f}: link to another site ${h}`)
+  }
+}
 
 // First load: the page, plus every script, style and font it names directly.
 const html = read('index.html')

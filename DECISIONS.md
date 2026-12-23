@@ -42,3 +42,13 @@ A short log of choices made while finishing the app, so they can be questioned l
 - **Night-before list:** Today shows it from two days before a paper, and Exams has it for every subject at any time. It opens chapters that were started first, because one evening is for what you already know, and keeps the others in a closed list.
 - **A right answer the night before ends that question.** Before, it was set for the exam day.
 - **Tapping the open tab** in the bar goes back to its first view.
+
+## Being found (December 2026)
+
+- **63 plain pages** at `/cbse/`: one list, one page per class and one per subject. They are made at build time from the syllabus data, so they cannot differ from the app. They have no app code, about 3 KB each, and work without JavaScript.
+- **They do not load the app.** "Track this syllabus" opens it with the class already chosen (`/#class-12`).
+- **The service worker leaves them alone:** it does not store them and does not answer for them. They need a connection.
+- **Their security policy is stricter** than the app's: only the statistics script may run. A visit is counted with the page's address, and the About page says so.
+- **Dates and marks come with a link** to the CBSE document. Where CBSE's marks are missing or do not add up, the page says so and gives none.
+- **`lastmod` in the sitemap** is the day the data was last checked against CBSE, not the day of the build.
+- **The preview build has none of this,** because it must not show up in searches.

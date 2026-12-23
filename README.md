@@ -4,10 +4,10 @@ A free study tracker and practice site for CBSE Classes 9 to 12. It shows each s
 
 **Unofficial. Not affiliated with CBSE or NCERT.**
 
-- **Today:** exam countdown, three suggested tasks with reasons, focus timer with a full-screen drive, and week planner
+- **Today:** exam countdown, three suggested tasks with reasons, focus timer with a full-screen drive, week planner, a list for the night before each exam, and calendar files
 - **Syllabus:** a Marks Map sized by real exam marks, chapter ticks, cards, project and practical checklists
 - **Practice:** generated numericals with marking steps, timed tests, challenge links, official paper links
-- **Progress:** mistake log, mock marks, marks calculator, backup
+- **Progress:** mistake log, mock marks, marks calculator, backup, and a progress picture to share
 - **AI help (optional, off by default):** copies a ready prompt for any AI app, or answers with the student's own API key
 - **AI tests (optional, own key):** a multiple choice, written or mixed test from the chapters the student picks, answered in the app or on paper with photos. Always labelled "AI generated, not reviewed"
 - **Check my answer sheet (optional, own key):** photos or a PDF of any paper, the student's answers and, if they have it, the marking scheme. The student confirms the questions and marks first. AI help can also mark one answer from a photo
@@ -33,6 +33,7 @@ SHOW_UNREVIEWED=1 npm run dev    # also shows questions and cards waiting for re
 
 - React and Vite, in plain JavaScript. The road on Today, on the first screen and in the full-screen focus drive is drawn in SVG, then upgraded to 3D with Three.js and GSAP, which load after the page is usable. Reduced motion, low-power mode and data saver keep the drawing. A device that cannot hold 25 frames a second goes back to the drawing and remembers it. The 3D code is not in the offline files. All other movement is CSS in `src/motion.css`.
 - **New releases** (`src/app/update.js`). The new version downloads and waits. "Update ready" shows a button, and nothing reloads by itself. While a test, a running timer, photos or an AI request are open in any tab (`src/app/busy.js`), it cannot start.
+- **Syllabus pages** (`scripts/vite-pages.js`). Each build writes a plain page per class and subject at `/cbse/`, and `sitemap.xml`, from the packs. They have no app code. `npm run check:dist` checks their links, titles and addresses.
 - **When something breaks** (`src/app/crash.jsx`), only that screen is replaced, with "Reload" and "Download my backup".
 - `packs/` holds syllabus data and `exams/` the date sheet, each with its CBSE source and the date it was checked. `reviews/` holds the files of people who checked questions, and decides what the public site shows.
 - `src/engine/` is pure, tested logic. `src/generators/` makes questions. `src/storage/` saves to the browser's private file system using two alternating files, so a crash cannot lose the last save.

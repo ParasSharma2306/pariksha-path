@@ -21,10 +21,22 @@ export default defineConfig({
   projects: [
     {
       name: 'site',
-      testMatch: ['site.spec.js', 'ai.spec.js', 'ai-test.spec.js', 'photos.spec.js', 'app.spec.js', 'extras.spec.js'],
+      testMatch: [
+        'site.spec.js',
+        'ai.spec.js',
+        'ai-test.spec.js',
+        'photos.spec.js',
+        'app.spec.js',
+        'extras.spec.js',
+        'pages.spec.js',
+      ],
       use: { ...phone, baseURL: `http://localhost:${PORT}` },
     },
-    { name: 'preview', testMatch: ['practice.spec.js', 'review.spec.js'], use: { ...phone, baseURL: `http://localhost:${PORT + 1}` } },
+    {
+      name: 'preview',
+      testMatch: ['practice.spec.js', 'review.spec.js'],
+      use: { ...phone, baseURL: `http://localhost:${PORT + 1}` },
+    },
   ],
   webServer: [
     { command: `npx vite preview --port ${PORT} --strictPort --bypass-lock`, port: PORT, reuseExistingServer: false },

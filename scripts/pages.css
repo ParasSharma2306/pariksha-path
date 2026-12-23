@@ -1,0 +1,154 @@
+@font-face {
+  font-family: Overpass;
+  src: url('FONT') format('woff2');
+  font-weight: 600 800;
+  font-display: swap;
+}
+:root {
+  color-scheme: light dark;
+  --bg: #f6f8f7;
+  --ink: #22272a;
+  --mute: #566065;
+  --line: #d3dad7;
+  --accent: #00573f;
+  --on: #fff;
+  --band: #00573f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14181a;
+    --ink: #eaeeec;
+    --mute: #a9b4b0;
+    --line: #363e41;
+    --accent: #7fd6b6;
+    --on: #10261e;
+    --band: #0c3b2d;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.55 system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Noto Sans',
+    sans-serif;
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+}
+header {
+  background: var(--band);
+  border-bottom: 5px solid #f7b500;
+}
+header a {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 56px;
+  color: #fff;
+  font:
+    700 1.1rem Overpass,
+    system-ui,
+    sans-serif;
+  text-decoration: none;
+}
+header > *,
+main,
+footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-inline: 16px;
+}
+header > * {
+  display: block;
+}
+main {
+  padding-block: 20px 40px;
+}
+h1,
+h2 {
+  font-family: Overpass, system-ui, sans-serif;
+  line-height: 1.2;
+}
+h1 {
+  font-size: 1.75rem;
+  margin: 10px 0 14px;
+}
+h2 {
+  font-size: 1.25rem;
+  margin: 34px 0 10px;
+}
+h3 {
+  font-size: 1rem;
+  margin: 18px 0 4px;
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+a:focus-visible {
+  outline: 3px solid #f7b500;
+  outline-offset: 2px;
+}
+.crumbs a,
+.links a {
+  display: inline-block;
+  padding: 10px 0;
+}
+.links {
+  list-style: none;
+  padding: 0;
+}
+.links li {
+  border-bottom: 1px solid var(--line);
+}
+.links small,
+.fine,
+footer {
+  color: var(--mute);
+}
+.open {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on);
+  font-weight: 700;
+  text-decoration: none;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 10px 8px 10px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+th:last-child,
+td:last-child {
+  padding-right: 0;
+  text-align: right;
+}
+td ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+td div + div {
+  margin-top: 10px;
+}
+td small {
+  color: var(--mute);
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding-block: 18px 40px;
+}

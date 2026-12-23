@@ -20,7 +20,8 @@ export default function About() {
       <p>
         Anonymous usage statistics are collected with Umami, on a server run by the maker of this site. They cover
         things like which of the four tabs was opened, the type of device and the country. Your subjects, marks and
-        study data are never sent. The app works the same if you block it.
+        study data are never sent. The app works the same if you block it. The syllabus pages at /cbse are ordinary web
+        pages, so a visit to one is counted with its address.
       </p>
       <h2>AI help</h2>
       <p>
