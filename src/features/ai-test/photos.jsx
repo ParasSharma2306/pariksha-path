@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react'
 import { toRead } from '../../ai/estimate'
-import { start, stop, useJob } from '../../ai/jobs'
+import { afterReading, start, stop, useJob } from '../../ai/jobs'
 import { useAI } from '../../ai/keys'
 import { PROBLEMS } from '../../ai/call'
 import { drawPage, NO_EDIT, takeIn, turn } from '../../ai/photos'
+import { roleOf, sheets } from '../../ai/own-paper'
+import { lookAtPDF, MOST_BYTES } from '../../ai/pdf'
 import { MOST_PAGES, toCheck } from '../../ai/read-pages'
 import { shelf } from '../../storage/tests'
 import { Dialog, Icon, Trip } from '../../ui/kit'
 import { toast } from '../../ui/toast'
+import { Pick } from '../pick'
 import { Cost, plural, setUpKey, Stopped, Used, using, Waiting } from './kit'
 
 const WHY = {
@@ -15,14 +18,14 @@ const WHY = {
   blurry: 'Too blurry, dark or cut off to read. Take it again in good light.',
   gone: 'This photo is no longer on this device. Take it again.',
 }
-const name = () => `${crypto.randomUUID().slice(0, 8)}.jpg`
+const name = (end) => `${crypto.randomUUID().slice(0, 8)}.${end}`
 const setPage = (id, page, x) =>
   shelf.change(id, (d) => ({
     ...d,
     pages: d.pages.map((p) => (p.id === page ? { ...p, ...(typeof x === 'function' ? x(p) : x) } : p)),
   }))
 /** A changed picture has to be read again. A reply about the old one is ignored, because `edit` is different. */
-const again = (p) => ({ edit: p.edit + 1, state: 'new', parts: undefined, why: undefined })
+const again = (p) => ({ edit: p.edit + 1, state: 'new', parts: undefined, why: undefined, rules: undefined })
 
 /** The photo of a page as it will be sent, drawn at the size it is shown. */
 function usePicture(id, page, long) {
@@ -48,63 +51,102 @@ function usePicture(id, page, long) {
   return url
 }
 
-/** A button that opens the camera or the photo picker. The input itself stays reachable by keyboard. */
-function Pick({ label, hidden, main, camera, many, disabled, onPick }) {
+/**
+ * Takes photos, and PDFs where they are allowed, into a test. `more` goes on each page: its `role` in a paper from
+ * outside, or `q`, the question it answers. Resolves to a sentence about what was left out, or null.
+ */
+export async function addPages(id, files, { more = {}, most = MOST_PAGES, pdf, onStep = () => {} } = {}) {
+  const mine = () => (shelf.get(id)?.pages ?? []).filter((x) => roleOf(x) === roleOf(more))
+  let bad = 0,
+    over = 0,
+    locked = false,
+    big = false
+  for (const [i, f] of files.entries()) {
+    onStep(`Adding ${files.length > 1 ? `file ${i + 1} of ${files.length}` : 'it'}`)
+    const room = most - sheets(mine())
+    if (room < 1) {
+      over++
+      continue
+    }
+    try {
+      const put = async (blob, x, end) => {
+        const file = name(end)
+        await shelf.putPhoto(id, file, blob)
+        shelf.change(id, (d) => ({
+          ...d,
+          pages: [...d.pages, { id: file.slice(0, 8), file, ...x, ...NO_EDIT, ...more, edit: 0, state: 'new' }],
+        }))
+      }
+      if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) {
+        if (!pdf) throw new Error('No PDFs here')
+        if (f.size > MOST_BYTES) {
+          big = true
+          continue
+        }
+        const { count, problem } = await lookAtPDF(new Uint8Array(await f.arrayBuffer()))
+        if (problem === 'locked') {
+          locked = true
+          continue
+        }
+        if (problem) throw new Error(problem)
+        if (count > room) over++
+        else await put(f, { pdf: true, count, title: f.name.slice(0, 60) }, 'pdf')
+      } else {
+        const { blob, w, h } = await takeIn(f)
+        await put(blob, { w, h }, 'jpg')
+      }
+    } catch {
+      bad++
+    }
+  }
+  onStep(null)
+  if (locked) return 'This PDF is locked, so it cannot be read. Take photos of its pages instead.'
+  if (big) return `A PDF can be at most ${MOST_BYTES / 1024 / 1024} MB. Take photos of its pages instead.`
+  if (bad) return `${plural(bad, 'file')} could not be opened as a photo. Use JPEG or PNG.`
+  if (over) return `${most} pages is the most. ${plural(over, pdf ? 'file' : 'photo')} left out.`
+  return null
+}
+/** The camera and the photo picker, for one place that takes pages. `ready` gives the id of the test, making it if needed. */
+export function Add({
+  ready,
+  more,
+  most,
+  room = 1,
+  pdf,
+  camera = 'Take a photo',
+  choose = 'Choose photos',
+  hidden,
+  main,
+}) {
+  const [step, setStep] = useState(null)
+  const add = async (files) => {
+    setStep('Adding it')
+    const id = await ready()
+    const problem = id && (await addPages(id, files, { more, most, pdf, onStep: setStep }))
+    setStep(null)
+    if (problem) toast(problem)
+  }
+  const off = !!step || room < 1
   return (
-    <label className={`pick${main ? ' main' : ''}`} data-off={disabled || undefined}>
-      <span>
-        {label}
-        {hidden && <span className="sr"> {hidden}</span>}
-      </span>
-      <input
-        type="file"
-        accept="image/*"
-        {...(camera && { capture: 'environment' })}
-        multiple={many}
-        disabled={disabled}
-        onChange={(e) => {
-          const files = [...e.target.files]
-          // So the same photo can be chosen again.
-          e.target.value = ''
-          if (files.length) onPick(files)
-        }}
-      />
-    </label>
+    <>
+      <div className="row">
+        <Pick label={camera} hidden={hidden} main={main} camera disabled={off} onPick={add} />
+        <Pick label={choose} hidden={hidden} many pdf={pdf} disabled={off} onPick={add} />
+      </div>
+      <p role="status" className={step ? '' : 'sr'}>
+        {step}
+      </p>
+    </>
   )
 }
 
-export function Photos({ doc, p }) {
-  const [adding, setAdding] = useState(null),
-    [cutting, setCutting] = useState(null),
-    pages = doc.pages,
-    left = MOST_PAGES - pages.length,
-    toDo = pages.filter((x) => x.state !== 'done')
-  const add = async (files) => {
-    const take = files.slice(0, left)
-    let bad = 0
-    for (const [i, f] of take.entries()) {
-      setAdding(`Adding photo ${i + 1} of ${take.length}`)
-      try {
-        const { blob, w, h } = await takeIn(f),
-          file = name()
-        await shelf.putPhoto(doc.id, file, blob)
-        shelf.change(doc.id, (d) => ({
-          ...d,
-          pages: [...d.pages, { id: file.slice(0, 8), file, w, h, ...NO_EDIT, edit: 0, state: 'new' }],
-        }))
-      } catch {
-        bad++
-      }
-    }
-    setAdding(null)
-    if (bad) toast(`${plural(bad, 'file')} could not be opened as a photo. Use JPEG or PNG.`)
-    else if (files.length > take.length)
-      toast(`${MOST_PAGES} pages is the most. ${plural(files.length - take.length, 'photo')} left out.`)
-  }
+/** The pages of one kind, in order, with everything that can be done to them. */
+export function PageList({ doc, pages, label = 'Pages' }) {
+  const [cutting, setCutting] = useState(null)
   const retake = async (page, [f]) => {
     try {
       const { blob, w, h } = await takeIn(f),
-        file = name()
+        file = name('jpg')
       await shelf.putPhoto(doc.id, file, blob)
       setPage(doc.id, page.id, (x) => ({ ...again(x), file, w, h, ...NO_EDIT }))
       void shelf.dropPhoto(doc.id, page.file)
@@ -112,83 +154,121 @@ export function Photos({ doc, p }) {
       toast('This file could not be opened as a photo. Use JPEG or PNG.')
     }
   }
-  const move = (i, by) =>
+  const swap = (a, b) =>
     shelf.change(doc.id, (d) => {
-      const list = [...d.pages]
-      ;[list[i], list[i + by]] = [list[i + by], list[i]]
-      return { ...d, pages: list }
+      const put = { [a.id]: b, [b.id]: a }
+      return { ...d, pages: d.pages.map((x) => d.pages.find((y) => y.id === put[x.id]?.id) ?? x) }
     })
   const remove = (page) => {
     shelf.change(doc.id, (d) => ({ ...d, pages: d.pages.filter((x) => x.id !== page.id) }))
     void shelf.dropPhoto(doc.id, page.file)
   }
-  const read = () => {
-    if (!toDo.length) return shelf.change(doc.id, toCheck)
-    shelf.change(doc.id, (d) => ({
-      ...d,
-      stage: 'photos',
-      pages: d.pages.map((x) => (x.state === 'done' ? x : { ...x, state: 'new', why: undefined })),
-    }))
-    void start(doc.id, 'read', p.id)
-  }
+  if (!pages.length) return null
+  const cut = pages.findIndex((x) => x.id === cutting)
   return (
-    <div className="stack">
-      <h3>Wrote on paper? Add photos</h3>
-      <p className="notice">
-        <b>Crop out your name, roll number and school.</b> The photos you add are sent to {p.name}.
-        {p.warning && ` ${p.warning}`}
-      </p>
-      <small>
-        Up to {MOST_PAGES} pages. Write the question number next to each answer. Lay the page flat, in good light.
-        Photos are deleted after marking and are never in a backup.
-      </small>
-      <div className="row">
-        <Pick label="Take a photo" camera disabled={!!adding || left < 1} onPick={add} />
-        <Pick label="Choose photos" many disabled={!!adding || left < 1} onPick={add} />
-      </div>
-      <p role="status" className={adding ? '' : 'sr'}>
-        {adding ?? plural(pages.length, 'page')}
-      </p>
-      {pages.length > 0 && (
-        <>
-          <ol className="pages" aria-label="Pages">
-            {pages.map((page, i) => (
-              <li key={page.id}>
-                <Thumb id={doc.id} page={page} n={i + 1} />
-                <div className="page-tools">
+    <>
+      <ol className="pages" aria-label={label}>
+        {pages.map((page, i) => (
+          <li key={page.id}>
+            <Thumb id={doc.id} page={page} n={i + 1} />
+            <div className="page-tools">
+              {pages.length > 1 && (
+                <>
                   <button
+                    type="button"
                     className="icon"
                     disabled={i === 0}
                     aria-label={`Move page ${i + 1} earlier`}
-                    onClick={() => move(i, -1)}
+                    onClick={() => swap(page, pages[i - 1])}
                   >
                     <Icon name="left" size={18} />
                   </button>
                   <button
+                    type="button"
                     className="icon"
                     disabled={i === pages.length - 1}
                     aria-label={`Move page ${i + 1} later`}
-                    onClick={() => move(i, 1)}
+                    onClick={() => swap(page, pages[i + 1])}
                   >
                     <Icon name="right" size={18} />
                   </button>
+                </>
+              )}
+              {!page.pdf && (
+                <>
                   <button
+                    type="button"
                     className="ghost"
                     onClick={() => setPage(doc.id, page.id, (x) => ({ ...again(x), ...turn(x) }))}
                   >
                     Turn<span className="sr"> page {i + 1}</span>
                   </button>
-                  <button className="ghost" onClick={() => setCutting(page.id)}>
+                  <button type="button" className="ghost" onClick={() => setCutting(page.id)}>
                     Crop<span className="sr"> page {i + 1}</span>
                   </button>
                   <Pick label="Retake" hidden={`page ${i + 1}`} camera onPick={(f) => retake(page, f)} />
-                  <button className="ghost" onClick={() => remove(page)}>
-                    Delete<span className="sr"> page {i + 1}</span>
-                  </button>
-                </div>
-              </li>
-            ))}
-          </ol>
+                </>
+              )}
+              <button type="button" className="ghost" onClick={() => remove(page)}>
+                Delete<span className="sr"> page {i + 1}</span>
+              </button>
+            </div>
+            {page.q && (
+              <label className="page-for">
+                <span className="sr">What is on page {i + 1}</span>
+                <select
+                  value={page.q}
+                  onChange={(e) =>
+                    setPage(doc.id, page.id, (x) => ({ ...again(x), q: Number(e.target.value) || undefined }))
+                  }
+                >
+                  <option value="0">Several questions</option>
+                  {doc.questions.map((q) => (
+                    <option key={q.n} value={q.n}>
+                      Question {q.n}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+          </li>
+        ))}
+      </ol>
+      {cut >= 0 && <Crop id={doc.id} page={pages[cut]} n={cut + 1} onClose={() => setCutting(null)} />}
+    </>
+  )
+}
+/** Starts reading what is not read yet. */
+export const readAll = (doc, p) => {
+  shelf.change(doc.id, (d) => ({
+    ...d,
+    stage: 'photos',
+    pages: d.pages.map((x) => (x.state === 'done' ? x : { ...x, state: 'new', why: undefined })),
+  }))
+  void start(doc.id, 'read', p.id)
+}
+export const Crops = ({ p }) => (
+  <p className="notice">
+    <b>Crop out your name, roll number and school.</b> The photos you add are sent to {p.name}.
+    {p.warning && ` ${p.warning}`}
+  </p>
+)
+
+export function Photos({ doc, p }) {
+  const pages = doc.pages,
+    toDo = pages.filter((x) => x.state !== 'done')
+  return (
+    <div className="stack">
+      <h3>Wrote on paper? Add photos</h3>
+      <Crops p={p} />
+      <small>
+        Up to {MOST_PAGES} pages. Write the question number next to each answer. Lay the page flat, in good light.
+        Photos are deleted after marking and are never in a backup.
+      </small>
+      <Add ready={() => doc.id} room={MOST_PAGES - pages.length} />
+      <PageList doc={doc} pages={pages} />
+      {pages.length > 0 && (
+        <>
           {toDo.length > 0 && (
             <Cost p={p} est={toRead(p, toDo)}>
               <small>
@@ -197,25 +277,36 @@ export function Photos({ doc, p }) {
             </Cost>
           )}
           <div className="row">
-            <button className="main" disabled={!!adding} onClick={read}>
+            <button className="main" onClick={() => (toDo.length ? readAll(doc, p) : shelf.change(doc.id, toCheck))}>
               {toDo.length ? `Read ${plural(toDo.length, 'page')}` : 'Check what was read'}
             </button>
           </div>
         </>
-      )}
-      {cutting && pages.some((x) => x.id === cutting) && (
-        <Crop
-          id={doc.id}
-          page={pages.find((x) => x.id === cutting)}
-          n={pages.findIndex((x) => x.id === cutting) + 1}
-          onClose={() => setCutting(null)}
-        />
       )}
     </div>
   )
 }
 const STATE = { new: '', done: 'Read', bad: 'Not read' }
 function Thumb({ id, page, n }) {
+  return page.pdf ? (
+    <>
+      <p className="row between">
+        <b>PDF</b>
+        <small>{STATE[page.state]}</small>
+      </p>
+      <div className="thumb">
+        <span className="file">
+          <b>{plural(page.count, 'page')}</b>
+          <small>{page.title}</small>
+        </span>
+      </div>
+      {page.why && <small>{WHY[page.why]}</small>}
+    </>
+  ) : (
+    <Shot id={id} page={page} n={n} />
+  )
+}
+function Shot({ id, page, n }) {
   const url = usePicture(id, page, 480)
   return (
     <>
@@ -230,7 +321,35 @@ function Thumb({ id, page, n }) {
     </>
   )
 }
-export function PageDialog({ doc, page, n, onClose }) {
+export const PageDialog = (props) => (props.page.pdf ? <PDFDialog {...props} /> : <PhotoDialog {...props} />)
+function PDFDialog({ doc, page, onClose }) {
+  const [url, setUrl] = useState(null)
+  useEffect(() => {
+    let live = true,
+      made
+    void shelf.photo(doc.id, page.file).then((blob) => {
+      if (!live) return
+      made = blob && URL.createObjectURL(blob)
+      setUrl(made || '')
+    })
+    return () => {
+      live = false
+      if (made) URL.revokeObjectURL(made)
+    }
+  }, [doc.id, page.file])
+  return (
+    <Dialog title="Your PDF" onClose={onClose}>
+      {url ? (
+        <a href={url} target="_blank" rel="noreferrer">
+          Open {page.title} in a new tab
+        </a>
+      ) : (
+        <p>{url === '' ? WHY.gone : 'Loading'}</p>
+      )}
+    </Dialog>
+  )
+}
+function PhotoDialog({ doc, page, n, onClose }) {
   const url = usePicture(doc.id, page, 1600)
   return (
     <Dialog title={`Page ${n}`} wide onClose={onClose}>
@@ -291,20 +410,25 @@ function Crop({ id, page, n, onClose }) {
   )
 }
 
+const PART = { question: 'Question paper', answer: 'Your answers', scheme: 'Marking scheme' }
 /** While the photos are read, and when some of them failed. */
 export function Reading({ doc }) {
   const job = useJob(doc.id),
     p = using(useAI()),
     done = doc.pages.filter((x) => x.state === 'done').length,
     left = doc.pages.filter((x) => x.state === 'new').length,
-    bad = doc.pages.map((x, i) => ({ ...x, n: i + 1 })).filter((x) => x.state === 'bad'),
+    bad = doc.pages
+      .map((x, i, all) => ({ ...x, n: all.slice(0, i + 1).filter((y) => roleOf(y) === roleOf(x)).length }))
+      .filter((x) => x.state === 'bad'),
     go = () => void start(doc.id, 'read', p.id),
     running = job && !job.problem
   const change = (
-    <button onClick={() => shelf.change(doc.id, (d) => ({ ...d, stage: 'hand-in' }))}>Change my photos</button>
+    <button onClick={() => shelf.change(doc.id, (d) => ({ ...d, stage: d.own ? 'gather' : 'hand-in' }))}>
+      Change my photos
+    </button>
   )
   const skip = done > 0 && (
-    <button onClick={() => shelf.change(doc.id, toCheck)}>
+    <button onClick={() => shelf.change(doc.id, afterReading)}>
       Go on without {bad.length + left === 1 ? 'it' : 'them'}
     </button>
   )
@@ -326,7 +450,8 @@ export function Reading({ doc }) {
           <ul className="plain">
             {bad.map((x) => (
               <li key={x.id}>
-                Page {x.n}. {WHY[x.why] ?? WHY.other}
+                {doc.own ? `${PART[roleOf(x)]}, ` : ''}
+                {x.pdf ? 'PDF' : `Page ${x.n}`}. {WHY[x.why] ?? WHY.other}
               </li>
             ))}
           </ul>

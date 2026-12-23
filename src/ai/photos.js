@@ -71,11 +71,15 @@ const base64 = (blob) =>
     r.onerror = no
     r.readAsDataURL(blob)
   })
+/** A photo that is sent once and never stored. */
+export const sendOnce = async ({ blob, w, h }) => base64(await drawPage(blob, { w, h, ...NO_EDIT }, LONG, 0.82))
 /** The page as it is sent: turned, cut and about 2,000 pixels long. Null if the photo is gone. */
 export async function photoToSend(id, page) {
   const blob = page && (await shelf.photo(id, page.file))
   if (!blob) return null
   try {
+    // A PDF cannot be drawn again here, so it goes as it is. The student is told.
+    if (page.pdf) return await base64(blob)
     return await base64(await drawPage(blob, page, LONG, 0.82))
   } catch {
     return null

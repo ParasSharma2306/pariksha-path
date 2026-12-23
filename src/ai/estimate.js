@@ -1,11 +1,12 @@
 import { abilities, imageTokens } from './abilities.js'
+import { PDF_AT_ONCE } from './pdf.js'
 import { cost } from './providers.js'
 
 /**
  * Rough sizes of our own requests, in tokens, on the high side. They were counted from the prompts and shapes
  * in test-prompts.js. The real use is shown as it happens.
  */
-const PROMPT = { make: 900, solve: 700, compare: 500, mark: 900, read: 700 }
+const PROMPT = { make: 900, solve: 700, compare: 500, mark: 900, read: 700, paper: 1100, plan: 700 }
 /** The run stops at this many times the usual number of requests. */
 export const MOST = 3
 /** Two pages in a request keeps each one small, so a failure costs little. */
@@ -65,6 +66,14 @@ export function toMark(p, questions, answers) {
     size = (q) => 250 + q.points.length * 40 + (answers[q.n].text ?? '').length / 3,
     out = (q) => 200 + q.points.length * 110
   return total(p, [
+    // Without a marking scheme, the points are written first.
+    ...split(
+      left.filter((q) => !q.points.length),
+      able.mark,
+    ).map((b) => [
+      PROMPT.plan + b.reduce((a, q) => a + q.question.length / 3, 0),
+      b.reduce((a, q) => a + 300 + q.marks * 150, 0),
+    ]),
     ...split(
       left.filter((q) => !drawn.includes(q)),
       able.mark,
@@ -75,11 +84,29 @@ export function toMark(p, questions, answers) {
     ]),
   ])
 }
-/** Reading photos. */
+/** Reading photos and PDFs. A PDF is sent whole for every few pages. */
 export const toRead = (p, pages) =>
   total(
     p,
-    split(pages, AT_ONCE).map((b) => [PROMPT.read + b.length * imageTokens(p, PHOTO.w, PHOTO.h), b.length * 700]),
+    ['question', 'answer', 'scheme'].flatMap((kind) => {
+      const mine = pages.filter((x) => (x.role ?? 'answer') === kind),
+        start = kind === 'answer' ? PROMPT.read : PROMPT.paper,
+        out = kind === 'answer' ? 700 : 1000
+      return [
+        ...split(
+          mine.filter((x) => !x.pdf),
+          AT_ONCE,
+        ).map((b) => [start + b.length * imageTokens(p, PHOTO.w, PHOTO.h), b.length * out]),
+        ...mine
+          .filter((x) => x.pdf)
+          .flatMap((x) =>
+            Array.from({ length: Math.ceil((x.count - (x.read ?? 0)) / PDF_AT_ONCE) }, () => [
+              start + x.count * abilities(p).pdf,
+              PDF_AT_ONCE * out,
+            ]),
+          ),
+      ]
+    }),
   )
 
 /** "less than $0.01", because more figures would look more exact than this is. */

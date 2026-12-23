@@ -3,6 +3,7 @@ import { abilities } from '../../ai/abilities'
 import { toMark } from '../../ai/estimate'
 import { useAI } from '../../ai/keys'
 import { giveUp, needsAI } from '../../ai/mark-test'
+import { pagesOf } from '../../ai/own-paper'
 import { acceptSheet, place, unclearIn } from '../../ai/read-pages'
 import { shelf } from '../../storage/tests'
 import { Dialog } from '../../ui/kit'
@@ -17,7 +18,9 @@ export function Check({ doc }) {
     [look, setLook] = useState(null),
     [back, setBack] = useState(false),
     { answers, loose } = doc.sheet,
-    unread = doc.pages.filter((x) => x.state !== 'done').length,
+    pages = pagesOf(doc, 'answer'),
+    unread = pages.filter((x) => x.state !== 'done').length,
+    missed = pages.reduce((a, x) => a + (x.missed?.length ?? 0), 0),
     unclear = doc.questions.reduce((a, q) => a + (q.options ? 0 : unclearIn(answers[q.n]?.text)), 0),
     drawn = doc.questions.some((q) => q.points?.some((x) => x.diagram) && answers[q.n]?.drawn?.length),
     next = acceptSheet(doc)
@@ -30,7 +33,7 @@ export function Check({ doc }) {
   const Pages = ({ list }) =>
     list.map((n) => (
       <button key={n} className="ghost" onClick={() => setLook(n)}>
-        See page {n}
+        {pages[n - 1]?.pdf ? 'See the PDF' : `See page ${n}`}
       </button>
     ))
   return (
@@ -46,9 +49,19 @@ export function Check({ doc }) {
             Type what you wrote there.
           </p>
         )}
+        {missed > 0 && (
+          <p className="notice">
+            {plural(missed, 'page')} of your PDF could not be read. Add a photo of it, or type it here.
+          </p>
+        )}
         {unread > 0 && <p className="notice">{plural(unread, 'page')} left out, because it was not read.</p>}
         <div className="row">
           <button onClick={() => setBack(true)}>Back to my photos</button>
+          {doc.own && (
+            <button onClick={() => shelf.change(doc.id, (d) => ({ ...d, stage: 'confirm', sheet: undefined }))}>
+              Back to the questions
+            </button>
+          )}
         </div>
       </section>
       {loose.length > 0 && (
@@ -170,8 +183,8 @@ export function Check({ doc }) {
           </div>
         )}
       </section>
-      {look && doc.pages[look - 1] && (
-        <PageDialog doc={doc} page={doc.pages[look - 1]} n={look} onClose={() => setLook(null)} />
+      {look && pages[look - 1] && (
+        <PageDialog doc={doc} page={pages[look - 1]} n={look} onClose={() => setLook(null)} />
       )}
       {back && (
         <Dialog title="Go back to your photos?" onClose={() => setBack(false)}>
@@ -179,7 +192,9 @@ export function Check({ doc }) {
           <div className="row">
             <button
               className="main"
-              onClick={() => shelf.change(doc.id, (d) => ({ ...d, stage: 'hand-in', sheet: undefined }))}
+              onClick={() =>
+                shelf.change(doc.id, (d) => ({ ...d, stage: d.own ? 'gather' : 'hand-in', sheet: undefined }))
+              }
             >
               Go back
             </button>

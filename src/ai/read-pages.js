@@ -1,47 +1,108 @@
 import { AT_ONCE } from './estimate.js'
 import { STOPS } from './make-test.js'
-import { readJob } from './test-prompts.js'
+import { PDF_AT_ONCE } from './pdf.js'
+import { paperJob, readJob, schemeJob } from './test-prompts.js'
 
 export const MOST_PAGES = 20
+
+const role = (p) => p.role ?? 'answer'
+const filled = {
+  answer: (x) => x.text.trim() || x.drawing.trim(),
+  question: (x) => x.text.trim(),
+  scheme: (x) => x.points.some((p) => p.text.trim()),
+}
+/** What the next request reads: up to two photos of one kind, or a few pages of one PDF. */
+function nextToRead(pages) {
+  const left = pages.map((p, i) => ({ ...p, no: i + 1 })).filter((p) => p.state === 'new'),
+    [first] = left
+  if (!first) return null
+  if (first.pdf) {
+    const from = (first.read ?? 0) + 1
+    return {
+      pages: [first],
+      numbers: Array.from({ length: Math.min(PDF_AT_ONCE, first.count - from + 1) }, (_, i) => from + i),
+    }
+  }
+  const batch = left.filter((p) => !p.pdf && role(p) === role(first)).slice(0, AT_ONCE)
+  return { pages: batch, numbers: batch.map((p) => p.no) }
+}
 
 /** Reads the pages that are not read yet. A page that fails is marked, and the rest go on. */
 export async function readPages({ doc, change, ask, picture }) {
   const set = (id, x) => change((d) => ({ ...d, pages: d.pages.map((p) => (p.id === id ? { ...p, ...x } : p)) }))
+  const same = (p) => {
+    // The page was changed or deleted while it was being read, so this reply is about an old picture.
+    const now = doc().pages.find((x) => x.id === p.id)
+    return now && now.state === 'new' && now.edit === p.edit
+  }
   for (;;) {
-    const batch = doc()
-      .pages.map((p, i) => ({ ...p, no: i + 1 }))
-      .filter((p) => p.state === 'new')
-      .slice(0, AT_ONCE)
-    if (!batch.length) return null
+    const next = nextToRead(doc().pages)
+    if (!next) return null
     const images = [],
       sent = []
-    for (const p of batch) {
+    for (const p of next.pages) {
       const data = await picture(p.id)
       if (data) {
-        images.push({ label: `Page ${p.no}:`, data })
+        images.push(p.pdf ? { label: 'PDF:', data, pdf: true } : { label: `Page ${p.no}:`, data })
         sent.push(p)
       } else set(p.id, { state: 'bad', why: 'gone' })
     }
     if (!sent.length) continue
-    const got = await ask(
-      readJob(
-        sent.map((p) => p.no),
-        images,
-      ),
-    )
+    const kind = role(sent[0]),
+      numbers = sent[0].pdf ? next.numbers : sent.map((p) => p.no),
+      job =
+        kind === 'question'
+          ? paperJob(doc(), numbers, images, rulesSoFar(doc()))
+          : kind === 'scheme'
+            ? schemeJob(doc(), numbers, images)
+            : readJob(numbers, images),
+      got = await ask(job)
     if (STOPS.includes(got.problem)) return got.problem
+    const reply = (no) => got.data?.pages.find((x) => x.page === no),
+      partsOf = (r) => (r?.readable ? r.parts.filter(filled[kind]) : [])
+    if (sent[0].pdf) {
+      const [p] = sent,
+        found = numbers.map(reply)
+      if (!same(p)) continue
+      if (!found.some(Boolean)) {
+        set(p.id, { state: 'bad', why: got.problem ?? 'shape' })
+        continue
+      }
+      const read = numbers.at(-1),
+        rules = [p.rules, ...found.map((r) => r?.rules)].filter(Boolean).join('\n')
+      set(p.id, {
+        read,
+        state: read >= p.count ? 'done' : 'new',
+        parts: [...(p.parts ?? []), ...found.flatMap(partsOf)],
+        // Pages the model could not read, so the student can be told.
+        missed: [...(p.missed ?? []), ...numbers.filter((n, i) => !found[i]?.readable)],
+        why: undefined,
+        ...(rules && { rules }),
+      })
+      continue
+    }
     for (const p of sent) {
-      // The page was changed or deleted while it was being read, so this reply is about an old picture.
-      const now = doc().pages.find((x) => x.id === p.id)
-      if (!now || now.state !== 'new' || now.edit !== p.edit) continue
-      const r = got.data?.pages.find((x) => x.page === p.no),
-        parts = (r?.parts ?? []).filter((x) => x.text.trim() || x.drawing.trim())
+      if (!same(p)) continue
+      const r = reply(p.no)
       if (!r) set(p.id, { state: 'bad', why: got.problem ?? 'shape' })
       else if (!r.readable) set(p.id, { state: 'bad', why: 'blurry' })
-      else set(p.id, { state: 'done', parts, why: undefined })
+      else
+        set(p.id, {
+          state: 'done',
+          parts: partsOf(r),
+          why: undefined,
+          ...(r.rules?.trim() && { rules: r.rules.trim() }),
+        })
     }
   }
 }
+/** Page 1 often says how many marks each section carries. Later pages need to know. */
+const rulesSoFar = (doc) =>
+  doc.pages
+    .filter((p) => p.role === 'question' && p.rules)
+    .map((p) => p.rules)
+    .join('\n')
+    .slice(0, 2000)
 
 /** The question number a student wrote, such as "3", "Q.3" or "Ans 3 (b)". */
 export const numberIn = (s) => {
@@ -54,8 +115,8 @@ const letterIn = (s) => {
 }
 
 /**
- * Puts the pages together by question number. It joins only what the student numbered,
- * or what runs on from the page before. Everything else is left loose for the student to place.
+ * Puts the pages together by question number. It joins only what the student numbered, what runs on from the page before,
+ * or what is on a photo added to one question (`page.q`). Everything else is left loose for the student to place.
  */
 export function stitch(pages, questions, typed = {}) {
   const known = new Map(questions.map((q) => [q.n, q])),
@@ -69,8 +130,8 @@ export function stitch(pages, questions, typed = {}) {
     }
     page.parts.forEach((part, k) => {
       const written = numberIn(part.question),
-        runsOn = !part.question.trim() && part.continues && k === 0 && last !== null,
-        n = runsOn ? last : written
+        runsOn = !part.question.trim() && part.continues && (k === 0 || page.pdf) && last !== null && !page.q,
+        n = runsOn ? last : known.has(written) ? written : (page.q ?? written)
       if (n === null || !known.has(n)) {
         loose.push({
           id: `${page.id}-${k}`,
@@ -103,7 +164,15 @@ export function stitch(pages, questions, typed = {}) {
   return { answers, loose }
 }
 /** Every page that could be read is put together, ready for the student to check. */
-export const toCheck = (doc) => ({ ...doc, stage: 'check', sheet: stitch(doc.pages, doc.questions, doc.answers) })
+export const toCheck = (doc) => ({
+  ...doc,
+  stage: 'check',
+  sheet: stitch(
+    doc.pages.filter((p) => role(p) === 'answer'),
+    doc.questions,
+    doc.answers,
+  ),
+})
 /** What the student checked becomes the answers. */
 export const acceptSheet = (doc) => ({
   ...doc,

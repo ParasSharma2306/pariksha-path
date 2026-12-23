@@ -35,7 +35,7 @@ export function Results({ doc }) {
             </small>
           </span>
         </p>
-        <h3>By chapter</h3>
+        {chapters.length > 0 && <h3>By chapter</h3>}
         <ul className="bars">
           {chapters.map((c) => (
             <li key={c.id}>
@@ -68,7 +68,9 @@ function AddToMap({ doc, chapters }) {
     here = chapters.filter((c) => s?.chapters.some((x) => x.id === c.id))
   if (doc.added) return <p className="notice">Added to your Marks Map.</p>
   if (!here.length)
-    return <small>These chapters are not in your subjects, so there is nothing to add to your Marks Map.</small>
+    return doc.own && !chapters.length ? null : (
+      <small>These chapters are not in your subjects, so there is nothing to add to your Marks Map.</small>
+    )
   const ids = new Set(here.map((c) => c.id)),
     missed = doc.questions
       .map((q) => ({ q, lost: q.marks - gotIn(doc.marks[q.n]) }))
@@ -86,7 +88,7 @@ function AddToMap({ doc, chapters }) {
           chapterId: q.chapter,
           reason: doc.reasons?.[q.n] ?? 'other',
           marks: lost,
-          note: `AI test: ${q.question.slice(0, 80)}`,
+          note: `${doc.own ? 'Checked paper' : 'AI test'}: ${q.question.slice(0, 80)}`,
         })),
         (id) => exam(id)?.date ?? null,
       )
@@ -180,41 +182,43 @@ function Marked({ doc, q, m }) {
               The AI did not mark this. Compare it with the model answer and give your own marks.
             </p>
           )}
-          <div>
-            <h4>Marks for each point</h4>
-            <ul className="plain points">
-              {q.points.map((pt, i) => {
-                const p = m.points[i]
-                return (
-                  <li key={i}>
-                    <div className="row between">
-                      <span>
-                        <Maths code={doc.code}>{pt.text}</Maths>
-                      </span>
-                      <b>
-                        {show(p.yours ?? p.got)} of {pt.marks}
-                      </b>
-                    </div>
-                    {p.rough && <small className="rough">Rough estimate, because it is judged from a drawing.</small>}
-                    {p.reason && (
-                      <p>
-                        <Maths code={doc.code}>{p.reason}</Maths>
-                      </p>
-                    )}
-                    {p.doubt && p.reason && (
-                      <small>No mark, because the AI could not show this in your answer. Check it yourself.</small>
-                    )}
-                    <Disagree
-                      what={`point ${i + 1} of question ${q.n}`}
-                      max={pt.marks}
-                      p={p}
-                      onChange={(yours) => setPoint(i, yours)}
-                    />
-                  </li>
-                )
-              })}
-            </ul>
-          </div>
+          {q.points.length > 0 && (
+            <div>
+              <h4>Marks for each point</h4>
+              <ul className="plain points">
+                {q.points.map((pt, i) => {
+                  const p = m.points[i]
+                  return (
+                    <li key={i}>
+                      <div className="row between">
+                        <span>
+                          <Maths code={doc.code}>{pt.text}</Maths>
+                        </span>
+                        <b>
+                          {show(p.yours ?? p.got)} of {pt.marks}
+                        </b>
+                      </div>
+                      {p.rough && <small className="rough">Rough estimate, because it is judged from a drawing.</small>}
+                      {p.reason && (
+                        <p>
+                          <Maths code={doc.code}>{p.reason}</Maths>
+                        </p>
+                      )}
+                      {p.doubt && p.reason && (
+                        <small>No mark, because the AI could not show this in your answer. Check it yourself.</small>
+                      )}
+                      <Disagree
+                        what={`point ${i + 1} of question ${q.n}`}
+                        max={pt.marks}
+                        p={p}
+                        onChange={(yours) => setPoint(i, yours)}
+                      />
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          )}
           {m.missing && (
             <div>
               <h4>What was missing</h4>
@@ -223,12 +227,14 @@ function Marked({ doc, q, m }) {
               </p>
             </div>
           )}
-          <details>
-            <summary>Model answer</summary>
-            <p className="said">
-              <Maths code={doc.code}>{q.answer}</Maths>
-            </p>
-          </details>
+          {q.answer && (
+            <details>
+              <summary>{doc.own && !q.drafted ? 'From the marking scheme' : 'Model answer'}</summary>
+              <p className="said">
+                <Maths code={doc.code}>{q.answer}</Maths>
+              </p>
+            </details>
+          )}
         </>
       )}
       {got < q.marks && !doc.added && (

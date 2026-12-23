@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { giveUp, needsAI } from '../../ai/mark-test'
+import { MOST_PAGES } from '../../ai/read-pages'
 import { shelf } from '../../storage/tests'
 import { Dialog, Icon } from '../../ui/kit'
+import { CannotSee, useSight } from '../see'
 import { Maths } from './maths'
 import { plural, Report } from './kit'
+import { Add, PageList } from './photos'
 
-const answered = (q, a) => (q.options ? a?.pick !== undefined : !!a?.text?.trim())
+const answered = (q, a, doc) =>
+  q.options ? a?.pick !== undefined : !!a?.text?.trim() || !!a?.paper || doc.pages.some((p) => p.q === q.n)
 /** Ends the answering. A test with nothing for the AI to mark goes straight to its results. */
 export const submit = (id, late) =>
   shelf.change(id, (d) => {
@@ -42,6 +46,54 @@ function Timer({ doc }) {
   )
 }
 
+/** A written answer: typed, on paper, or both. A photo can be added now or after the test. */
+function Written({ doc, q, a, put }) {
+  const sight = useSight(),
+    pages = doc.pages.filter((p) => p.q === q.n),
+    [typing, setTyping] = useState(!doc.onPaper || !!a?.text)
+  return (
+    <>
+      {doc.onPaper && (
+        <>
+          <p>
+            <b>Answer on paper.</b> Write “{q.n}” next to your answer. Add a photo now, or all of them after the test.
+          </p>
+          <label className="tick-row">
+            <input type="checkbox" checked={!!a?.paper} onChange={(e) => put({ paper: e.target.checked })} />
+            <span>I wrote this on paper</span>
+          </label>
+        </>
+      )}
+      {typing ? (
+        <label className="field">
+          <span>Your answer</span>
+          <textarea rows={8} maxLength={5000} value={a?.text ?? ''} onChange={(e) => put({ text: e.target.value })} />
+          <small>Write maths like x^2, sqrt(3) or 3/4. Show your steps.</small>
+        </label>
+      ) : (
+        <button className="ghost start" onClick={() => setTyping(true)}>
+          Type it instead
+        </button>
+      )}
+      <div className="stack photo-now">
+        {sight.why ? (
+          <CannotSee sight={sight} label="Add photo" />
+        ) : (
+          <Add
+            ready={() => doc.id}
+            more={{ q: q.n }}
+            room={MOST_PAGES - doc.pages.length}
+            camera="Add photo"
+            choose="From my phone"
+            hidden={`of question ${q.n}`}
+          />
+        )}
+        <PageList doc={doc} pages={pages} label={`Photos for question ${q.n}`} />
+      </div>
+    </>
+  )
+}
+
 export function Run({ doc }) {
   const [asking, setAsking] = useState(false),
     head = useRef(null),
@@ -49,7 +101,7 @@ export function Run({ doc }) {
   const n = Math.min(Math.max(1, doc.on ?? 1), doc.questions.length),
     q = doc.questions[n - 1],
     a = doc.answers[n],
-    done = doc.questions.filter((x) => answered(x, doc.answers[x.n])).length,
+    done = doc.questions.filter((x) => answered(x, doc.answers[x.n], doc)).length,
     toReview = doc.questions.filter((x) => doc.review[x.n]).length
   const change = (fn) => shelf.change(doc.id, (d) => (d.stage === 'running' ? fn(d) : d)),
     go = (on) => {
@@ -92,11 +144,7 @@ export function Run({ doc }) {
             ))}
           </div>
         ) : (
-          <label className="field">
-            <span>Your answer</span>
-            <textarea rows={8} maxLength={5000} value={a?.text ?? ''} onChange={(e) => put({ text: e.target.value })} />
-            <small>Write maths like x^2, sqrt(3) or 3/4. Show your steps.</small>
-          </label>
+          <Written key={n} doc={doc} q={q} a={a} put={put} />
         )}
         <div className="row">
           <button
@@ -131,7 +179,7 @@ export function Run({ doc }) {
         <h3>All questions</h3>
         <ol>
           {doc.questions.map((x) => {
-            const has = answered(x, doc.answers[x.n]),
+            const has = answered(x, doc.answers[x.n], doc),
               again = !!doc.review[x.n]
             return (
               <li key={x.n}>
@@ -160,7 +208,7 @@ export function Run({ doc }) {
               ? 'You answered every question.'
               : `${plural(doc.questions.length - done, 'question')} not answered here.`}
             {toReview > 0 && ` ${toReview} marked for review.`} You cannot change answers here after this.
-            {doc.questions.some((x) => x.points) && ' If you wrote on paper, you add your photos next.'}
+            {doc.questions.some((x) => x.points) && ' If you wrote on paper, you can add photos next.'}
           </p>
           <div className="row">
             <button className="main" onClick={() => submit(doc.id, false)}>

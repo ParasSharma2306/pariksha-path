@@ -7,7 +7,7 @@ export const MAX_OUTPUT = 1000
 /**
  * How to talk to each provider with plain fetch. `effort` is the lowest reasoning setting each model takes.
  * The key goes only in a header, never in an address.
- * A job is { system, text, max, effort } and maybe `images`, as base64 JPEGs with a label, and a JSON `schema`.
+ * A job is { system, text, max, effort } and maybe `images`, as base64 JPEGs or PDFs with a label, and a JSON `schema`.
  */
 const API = {
   anthropic: {
@@ -29,7 +29,9 @@ const API = {
             ? [
                 ...images.flatMap((x) => [
                   { type: 'text', text: x.label },
-                  { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: x.data } },
+                  x.pdf
+                    ? { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: x.data } }
+                    : { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: x.data } },
                 ]),
                 { type: 'text', text },
               ]
@@ -67,7 +69,13 @@ const API = {
               content: [
                 ...images.flatMap((x) => [
                   { type: 'input_text', text: x.label },
-                  { type: 'input_image', image_url: `data:image/jpeg;base64,${x.data}`, detail: 'auto' },
+                  x.pdf
+                    ? {
+                        type: 'input_file',
+                        filename: 'pages.pdf',
+                        file_data: `data:application/pdf;base64,${x.data}`,
+                      }
+                    : { type: 'input_image', image_url: `data:image/jpeg;base64,${x.data}`, detail: 'auto' },
                 ]),
                 { type: 'input_text', text },
               ],
@@ -103,7 +111,10 @@ const API = {
         {
           role: 'user',
           parts: [
-            ...images.flatMap((x) => [{ text: x.label }, { inlineData: { mimeType: 'image/jpeg', data: x.data } }]),
+            ...images.flatMap((x) => [
+              { text: x.label },
+              { inlineData: { mimeType: x.pdf ? 'application/pdf' : 'image/jpeg', data: x.data } },
+            ]),
             { text },
           ],
         },
@@ -176,8 +187,8 @@ export function build(p, key, job) {
     },
   }
 }
-export const request = (p, key, action, ask, effort = API[p.id].effort) =>
-  build(p, key, { system: SYSTEM, text: prompt(action, ask), effort })
+export const request = (p, key, action, ask, effort = API[p.id].effort, images = []) =>
+  build(p, key, { system: SYSTEM, text: prompt(action, ask), effort, ...(images.length && { images }) })
 export const read = (p, json) => API[p.id].read(json)
 
 /** What went wrong, in one of a few kinds the app has words for. */
@@ -273,8 +284,8 @@ async function send(p, { url, init }, { signal, wait }) {
 }
 
 /** Resolves to { text, cut } or { problem }. */
-export async function askAI(p, key, action, ask, { signal, wait = 60_000 } = {}) {
-  const r = await send(p, request(p, key, action, ask), { signal, wait })
+export async function askAI(p, key, action, ask, { signal, wait = 60_000, images } = {}) {
+  const r = await send(p, request(p, key, action, ask, undefined, images), { signal, wait })
   if (r.problem) return { problem: r.problem }
   const text = plain(r.got.text)
   return text ? { text, cut: r.got.cut } : { problem: 'empty' }

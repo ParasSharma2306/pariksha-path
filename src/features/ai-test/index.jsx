@@ -14,30 +14,43 @@ import { Reading } from './photos'
 import { Check } from './check'
 import { Results } from './results'
 import { Run } from './run'
+import { Confirm, Gather, NewSheet } from './sheet'
 import { gotIn } from '../../ai/mark-test'
 import './ai-test.css'
 
-/** Where the student is. It stays while they look at another tab of the app. "new" is the form. */
-const desk = { at: null }
+/** Where the student is. It stays while they look at another tab of the app. "new" and "sheet" are the forms. */
+const desk = { at: null, direct: false }
 
-export default function AITests({ onExit }) {
+/** `first` opens a form at once, for example from the card on Practice. Back then leads out again. */
+export default function AITests({ onExit, first, onStarted }) {
   const { status, tests, unsaved } = useShelf(),
-    [at, setAt] = useState(desk.at)
+    [at, setAt] = useState(() => {
+      if (first) Object.assign(desk, { at: first, direct: true })
+      return desk.at
+    }),
+    direct = at === 'sheet' && desk.direct
+  const leave = () => {
+    Object.assign(desk, { at: null, direct: false })
+    onExit()
+  }
   const open = (to) => {
-    if (desk.at && desk.at !== 'new') letGo(desk.at)
-    desk.at = to
+    if (desk.at && !['new', 'sheet'].includes(desk.at)) letGo(desk.at)
+    Object.assign(desk, { at: to, direct: false })
     setAt(to)
     scrollTo(0, 0)
   }
-  useEffect(() => void shelf.start(), [])
-  useBack(true, onExit)
-  useBack(!!at, () => open(null))
+  useEffect(() => {
+    void shelf.start()
+    onStarted?.()
+  }, [])
+  useBack(true, leave)
+  useBack(!!at && !direct, () => open(null))
   const doc = tests.find((d) => d.id === at),
     // Closing now would lose answers, so the browser asks first.
     risky =
       unsaved > 0 ||
       (['off', 'error'].includes(status) &&
-        tests.some((d) => ['running', 'hand-in', 'photos', 'check', 'marking'].includes(d.stage)))
+        tests.some((d) => ['running', 'hand-in', 'gather', 'photos', 'confirm', 'check', 'marking'].includes(d.stage)))
   useEffect(() => {
     if (!risky) return
     const ask = (e) => e.preventDefault()
@@ -47,8 +60,8 @@ export default function AITests({ onExit }) {
   return (
     <div className="ai-tests stack">
       <div className="row between no-print">
-        <button onClick={() => (at ? open(null) : onExit())}>
-          <Icon name="left" size={18} /> {at ? 'All AI tests' : 'Practice'}
+        <button onClick={() => (at && !direct ? open(null) : leave())}>
+          <Icon name="left" size={18} /> {at && !direct ? 'All AI tests' : 'Practice'}
         </button>
       </div>
       <Trouble status={status} unsaved={unsaved} />
@@ -59,6 +72,11 @@ export default function AITests({ onExit }) {
           <h2 className="title">Make a test with AI</h2>
           <Label />
           <Make onMade={open} />
+        </>
+      ) : at === 'sheet' ? (
+        <>
+          <h2 className="title">Check my answer sheet</h2>
+          <NewSheet tests={tests} onMade={open} onOpen={open} />
         </>
       ) : doc ? (
         <Open key={doc.id} doc={doc} />
@@ -97,6 +115,8 @@ const STATE = {
   ready: (d) => `Ready, ${plural(d.questions.length, 'question')}`,
   running: (d) => `Started, on question ${d.on ?? 1} of ${d.questions.length}`,
   'hand-in': () => 'Waiting to be marked',
+  gather: (d) => `Adding pages, ${d.pages.length} so far`,
+  confirm: () => 'Waiting for you to check the questions',
   photos: (d) =>
     `Reading photos, ${d.pages.filter((p) => p.state === 'done').length} of ${plural(d.pages.length, 'page')}`,
   check: () => 'Waiting for you to check what was read',
@@ -117,6 +137,7 @@ function List({ tests, onOpen }) {
         <button className="main" onClick={() => onOpen('new')}>
           Make a new test
         </button>
+        <button onClick={() => onOpen('sheet')}>Check my answer sheet</button>
       </div>
       {tests.length > 0 && (
         <ul className="plain rows">
@@ -127,7 +148,7 @@ function List({ tests, onOpen }) {
                 <small>
                   {STATE[d.stage](d)}. {nice(iso(new Date(d.at)))}
                 </small>
-                <small>{d.chapters.map((c) => c.name).join(', ')}</small>
+                {!d.own && <small>{d.chapters.map((c) => c.name).join(', ')}</small>}
               </button>
               <button className="icon" aria-label={`Delete the test in ${titleOf(d)}`} onClick={() => remove(d)}>
                 <Icon name="close" />
@@ -145,7 +166,9 @@ const VIEW = {
   ready: Ready,
   running: Run,
   'hand-in': HandIn,
+  gather: Gather,
   photos: Reading,
+  confirm: Confirm,
   check: Check,
   marking: Marking,
   done: Results,
@@ -170,7 +193,7 @@ function Open({ doc }) {
   return (
     <>
       <h2 className="title">{titleOf(doc)}</h2>
-      <Label />
+      <Label doc={doc} />
       <View doc={doc} />
     </>
   )

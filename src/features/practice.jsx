@@ -34,7 +34,7 @@ const TYPE = {
 }
 
 /** The paper being answered. It stays here while you look at another tab, until you leave it. */
-const desk = { paper: null, parts: {}, ai: false }
+const desk = { paper: null, parts: {}, ai: false, first: null }
 function useDesk(name, first) {
   const [v, set] = useState(() => (name in desk.parts ? desk.parts[name] : (desk.parts[name] = first())))
   return [
@@ -53,8 +53,9 @@ export default function Practice() {
     [bad, setBad] = useState(false),
     [open, setOpen] = useState(null),
     [ai, putAI] = useState(desk.ai)
-  const setAI = (on) => {
+  const setAI = (on, first = null) => {
     desk.ai = on
+    desk.first = first
     putAI(on)
     scrollTo(0, 0)
   }
@@ -79,7 +80,7 @@ export default function Practice() {
   if (ai)
     return (
       <Suspense fallback={<Empty>Loading</Empty>}>
-        <AITests onExit={() => setAI(false)} />
+        <AITests onExit={() => setAI(false)} first={desk.first} onStarted={() => (desk.first = null)} />
       </Suspense>
     )
   if (paper)
@@ -89,6 +90,7 @@ export default function Practice() {
     s = subjects.find((x) => x.id === nav.subject) ?? ready[0]
   return (
     <>
+      <SheetCard onOpen={() => setAI(true, 'sheet')} />
       {bad && (
         <p className="notice">
           This challenge link cannot be opened. It may be cut short, or its questions are not available yet.
@@ -204,6 +206,16 @@ function NothingYet({ subjects, onAI }) {
     </>
   )
 }
+/** Opens the screen that also says what is missing, when photos cannot be read yet. */
+const SheetCard = ({ onOpen }) => (
+  <section className="card sheet-card">
+    <div>
+      <h2>Check my answer sheet</h2>
+      <p>Photograph any paper and your answers. AI marks each step.</p>
+    </div>
+    <button onClick={onOpen}>Add photos</button>
+  </section>
+)
 const WithAI = ({ onOpen }) => (
   <section className="later stuck">
     <h2>Make a test with AI</h2>
@@ -592,6 +604,7 @@ function PaperView({ paper, onExit }) {
                 <Steps q={q} />
                 <AIButtons
                   about={`question ${i + 1}`}
+                  photo={!q.options}
                   action={q.options && pick[i] && pick[i] !== q.answer ? 'mistake' : 'explain'}
                   ask={() => fromQuestion(q, q.options ? pick[i] : '')}
                 />

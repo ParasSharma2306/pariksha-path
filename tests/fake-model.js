@@ -5,9 +5,14 @@
 const kindOf = (schema) => {
   const [list] = Object.keys(schema.properties),
     item = Object.keys(schema.properties[list].items.properties)
-  if (list === 'questions') return item.includes('wrong1') ? 'make-mcq' : 'make-written'
+  if (list === 'questions')
+    return item.includes('wrong1') ? 'make-mcq' : item.includes('chapter') ? 'make-written' : 'plan'
   if (list === 'answers') return item.includes('pick') ? 'solve-mcq' : 'solve-written'
-  return { results: item.includes('same') ? 'compare' : 'mark', pages: 'read' }[list]
+  if (list === 'pages') {
+    const part = Object.keys(schema.properties.pages.items.properties.parts.items.properties)
+    return part.includes('points') ? 'scheme' : part.includes('marks') ? 'paper' : 'read'
+  }
+  return item.includes('same') ? 'compare' : 'mark'
 }
 const sumIn = (s) => {
   const m = /(\d+) \+ (\d+)/.exec(s)
@@ -16,7 +21,7 @@ const sumIn = (s) => {
 const inTag = (tag, s) => [...s.matchAll(new RegExp(`<${tag}>\\n([\\s\\S]*?)\\n</${tag}>`, 'g'))].map((m) => m[1])
 
 /** `twist(kind, reply, text, call)` may change or replace a reply, or return { problem }. */
-export function fakeModel({ twist = (_, r) => r, pages = [] } = {}) {
+export function fakeModel({ twist = (_, r) => r, pages = [], paper = [], scheme = [] } = {}) {
   let seed = 10,
     call = 0
   const calls = []
@@ -100,12 +105,16 @@ export function fakeModel({ twist = (_, r) => r, pages = [] } = {}) {
           }
         }),
     }),
-    read: (text) => ({
-      pages: [...text.matchAll(/\d+/g)].map((m) => ({
-        page: Number(m[0]),
-        readable: true,
-        parts: [],
-        ...pages[m[0] - 1],
+    read: (text) => ({ pages: seen(text, pages) }),
+    paper: (text) => ({ pages: seen(text, paper).map((p) => ({ rules: '', ...p })) }),
+    scheme: (text) => ({ pages: seen(text, scheme) }),
+    plan: (text) => ({
+      questions: asked(text).map(({ number, body }) => ({
+        number,
+        answer: `The sum is ${sumIn(body)}.`,
+        points: [
+          { text: `States the sum ${sumIn(body)}`, marks: Number(/\. (\d+) marks/.exec(body)[1]), diagram: false },
+        ],
       })),
     }),
   }
@@ -125,6 +134,14 @@ export function fakeModel({ twist = (_, r) => r, pages = [] } = {}) {
     },
   }
 }
+/** The pages the prompt asks for, by number. */
+const seen = (text, pages) =>
+  [.../Copy out pages? ([\d, and]+)/.exec(text)[1].matchAll(/\d+/g)].map((m) => ({
+    page: Number(m[0]),
+    readable: true,
+    parts: [],
+    ...pages[m[0] - 1],
+  }))
 const wanted = (text) =>
   inTag('wanted', text)[0]
     .split('\n')
@@ -142,7 +159,7 @@ export function jobFrom(id, body) {
       system: b.system,
       schema: b.output_config.format?.schema,
       text: typeof c === 'string' ? c : c.at(-1).text,
-      images: typeof c === 'string' ? [] : c.filter((x) => x.type === 'image').map((x) => x.source.data),
+      images: typeof c === 'string' ? [] : c.filter((x) => x.source).map((x) => x.source.data),
     }
   }
   if (id === 'openai') {
@@ -151,7 +168,7 @@ export function jobFrom(id, body) {
       system: b.instructions,
       schema: b.text?.format.schema,
       text: c ? c.at(-1).text : b.input,
-      images: c ? c.filter((x) => x.type === 'input_image').map((x) => x.image_url.split(',')[1]) : [],
+      images: c ? c.filter((x) => x.type !== 'input_text').map((x) => (x.image_url ?? x.file_data).split(',')[1]) : [],
     }
   }
   if (id === 'google') {

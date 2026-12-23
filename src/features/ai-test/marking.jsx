@@ -1,12 +1,13 @@
-import { abilities } from '../../ai/abilities'
 import { start, stop, useJob } from '../../ai/jobs'
 import { toMark } from '../../ai/estimate'
 import { useAI } from '../../ai/keys'
 import { giveUp, needsAI } from '../../ai/mark-test'
 import { shelf } from '../../storage/tests'
-import { Trip } from '../../ui/kit'
+import { Icon, Trip } from '../../ui/kit'
+import { CannotSee, useSight } from '../see'
 import { Cost, plural, setUpKey, Stopped, Used, using, Waiting } from './kit'
-import { Photos } from './photos'
+import { Add, Photos } from './photos'
+import { MOST_PAGES } from '../../ai/read-pages'
 
 const written = (doc) => doc.questions.filter((q) => q.points)
 const has = (a) => !!a?.text?.trim() || !!a?.drawn?.length
@@ -17,10 +18,11 @@ export const startMarking = (doc, p, before = (d) => d) => {
 
 /** After answering, and before anything is sent. */
 export function HandIn({ doc }) {
-  const p = using(useAI()),
+  const sight = useSight(),
+    p = sight.p,
     all = written(doc),
     here = all.filter((q) => has(doc.answers[q.n])).length,
-    photos = p && abilities(p).images,
+    photos = !sight.why,
     n = doc.pages.length
   return (
     <section className="card stack">
@@ -32,19 +34,23 @@ export function HandIn({ doc }) {
       <p>
         <b>Your answers are saved.</b> {here} of {plural(all.length, 'written answer')} typed.
       </p>
-      {photos && <Photos doc={doc} p={p} />}
-      {p && !photos && (
-        <p>
-          <small>
-            {p.name} reads only text. To send photos of written answers, choose another provider.
-            {n > 0 && ` ${plural(n, 'photo')} ${n === 1 ? 'is' : 'are'} kept here until then.`}
-          </small>{' '}
-          <button className="ghost" onClick={setUpKey}>
-            Change
-          </button>
+      <EachAnswer doc={doc} all={all} sight={sight} />
+      {photos ? (
+        <Photos doc={doc} p={p} />
+      ) : (
+        <div className="stack">
+          <h3>Wrote on paper? Add photos</h3>
+          <CannotSee sight={sight} label="Add photos">
+            {n > 0 && (
+              <small>
+                {' '}
+                {plural(n, 'photo')} {n === 1 ? 'is' : 'are'} kept here until then.
+              </small>
+            )}
+          </CannotSee>
           {n > 0 && (
             <button
-              className="ghost"
+              className="ghost start"
               onClick={() => {
                 shelf.change(doc.id, (d) => ({ ...d, pages: [] }))
                 void shelf.dropPhotos(doc.id)
@@ -53,7 +59,7 @@ export function HandIn({ doc }) {
               Delete the photos
             </button>
           )}
-        </p>
+        </div>
       )}
       {!n &&
         (needsAI(doc) ? (
@@ -70,6 +76,53 @@ export function HandIn({ doc }) {
           </>
         ))}
     </section>
+  )
+}
+/** Each written question, with what there is for it and a place to add its photo. */
+function EachAnswer({ doc, all, sight }) {
+  return (
+    <details className="each" open={!!doc.onPaper && !sight.why}>
+      <summary>Add a photo to one question</summary>
+      <ul className="plain rows">
+        {all.map((q) => {
+          const photos = doc.pages.filter((x) => x.q === q.n).length,
+            typed = !!doc.answers[q.n]?.text?.trim(),
+            has = [typed && 'typed', photos > 0 && plural(photos, 'photo')].filter(Boolean).join(', ')
+          return (
+            <li key={q.n} className="row between">
+              <span>
+                <b>Question {q.n}</b>
+                <small>
+                  {has ? (
+                    <>
+                      <Icon name="check" size={14} /> {has}
+                    </>
+                  ) : doc.answers[q.n]?.paper ? (
+                    'On paper, no photo yet'
+                  ) : (
+                    'Nothing yet'
+                  )}
+                </small>
+              </span>
+              {sight.why ? (
+                <button disabled>
+                  Add photo<span className="sr"> of question {q.n}</span>
+                </button>
+              ) : (
+                <Add
+                  ready={() => doc.id}
+                  more={{ q: q.n }}
+                  room={MOST_PAGES - doc.pages.length}
+                  camera="Add photo"
+                  choose="Choose"
+                  hidden={`of question ${q.n}`}
+                />
+              )}
+            </li>
+          )
+        })}
+      </ul>
+    </details>
   )
 }
 export function GetMarks({ doc, p, est, disabled, before, children }) {

@@ -19,7 +19,16 @@ const goodQuestion = (q) =>
   (list(q.options)
     ? q.options.every(str) && Number.isInteger(q.answer)
     : str(q.answer) && list(q.points) && q.points.every((p) => map(p) && str(p.text) && Number.isFinite(p.marks)))
-const STAGES = ['making', 'ready', 'running', 'hand-in', 'photos', 'check', 'marking', 'done']
+/** A question of a paper from outside, before the student has confirmed it. */
+const goodAsked = (q) =>
+  map(q) &&
+  Number.isInteger(q.n) &&
+  str(q.question) &&
+  str(q.chapter) &&
+  (q.marks === null || Number.isFinite(q.marks)) &&
+  list(q.points) &&
+  q.points.every((p) => map(p) && str(p.text) && Number.isFinite(p.marks))
+const STAGES = ['making', 'ready', 'running', 'hand-in', 'gather', 'photos', 'confirm', 'check', 'marking', 'done']
 /** A saved or restored test in full, or null if it is damaged or from a newer version. */
 export function readTest(x) {
   if (!map(x) || x.v !== VERSION || !str(x.id) || !/^[a-z0-9-]{4,40}$/i.test(x.id)) return null
@@ -35,14 +44,15 @@ export function readTest(x) {
     answers: map(x.answers) ? x.answers : {},
     review: map(x.review) ? x.review : {},
     pages: list(x.pages) ? x.pages : [],
+    ...(x.asked !== undefined && { asked: list(x.asked) && x.asked.every(goodAsked) ? x.asked : [] }),
     used: { requests: 0, dollars: 0, ...(map(x.used) && x.used) },
   }
 }
 /** What a backup holds: the questions, answers and marks. No photos, and no trace of them. */
-export const forBackup = ({ pages: _, sheet: __, ...doc }) => ({
+export const forBackup = ({ pages: _, sheet: __, from: ____, ...doc }) => ({
   ...doc,
   // A test that was waiting for its photos goes back to the step before them.
-  stage: ['photos', 'check'].includes(doc.stage) ? 'hand-in' : doc.stage,
+  stage: ['photos', 'confirm', 'check'].includes(doc.stage) ? (doc.own ? 'gather' : 'hand-in') : doc.stage,
   answers: Object.fromEntries(Object.entries(doc.answers).map(([n, { drawn: ___, ...a }]) => [n, a])),
 })
 
@@ -221,7 +231,7 @@ export class Shelf {
     const here = this.spare.get(`${id}/${name}`)
     if (here || !this.ask) return here ?? null
     const bytes = await this.ask({ op: 'getPhoto', folder: id, name }).catch(() => null)
-    return bytes?.length ? new Blob([bytes], { type: 'image/jpeg' }) : null
+    return bytes?.length ? new Blob([bytes], { type: name.endsWith('.pdf') ? 'application/pdf' : 'image/jpeg' }) : null
   }
   /** The test is saved first. If the app closes in between, no page points to a photo that is gone. */
   async dropPhoto(id, name) {

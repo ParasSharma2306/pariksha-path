@@ -143,10 +143,11 @@ export function Seg({ value, onChange, options, label, views }) {
   return (
     <div className={views ? 'seg views' : 'seg'} role="group" aria-label={label} ref={ref}>
       {at && <i className="marker" style={at} />}
-      {options.map(([id, text]) => (
+      {options.map(([id, text, off]) => (
         <button
           key={id}
           type="button"
+          disabled={off}
           aria-pressed={value === id}
           onClick={(e) => {
             if (views) {

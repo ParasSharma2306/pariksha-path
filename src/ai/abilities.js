@@ -2,7 +2,8 @@
  * What each model can take, for tests and photos. Money, age rules and keys stay in providers.js.
  * Read on the pages in `source` on 22 December 2026.
  *
- * `images`  the model reads photos
+ * `images`  the model reads photos and PDFs
+ * `pdf`     the most tokens one page of a PDF costs
  * `think`   the reasoning setting for solving and marking, one step above the lowest
  * `mcq`, `written`, `mark`   how many questions go in one request
  * `gap`     the shortest time between two requests, in milliseconds
@@ -11,6 +12,8 @@
 export const ABILITIES = {
   anthropic: {
     images: true,
+    // Up to 3,000 for the text and 1,568 for the picture of a page: docs/en/build-with-claude/pdf-support
+    pdf: 4568,
     think: 'low',
     mcq: 5,
     written: 3,
@@ -22,6 +25,8 @@ export const ABILITIES = {
   },
   openai: {
     images: true,
+    // Their file guide gives no number, so this is the highest of the others.
+    pdf: 4568,
     think: 'low',
     mcq: 5,
     written: 3,
@@ -35,6 +40,8 @@ export const ABILITIES = {
   },
   google: {
     images: true,
+    // 560 at the normal size and 1,120 at the largest: aistudio.google.com/docs/document-processing
+    pdf: 1120,
     think: 'low',
     mcq: 5,
     written: 3,
@@ -47,6 +54,7 @@ export const ABILITIES = {
   },
   groq: {
     images: false,
+    pdf: 0,
     think: 'medium',
     mcq: 3,
     written: 2,

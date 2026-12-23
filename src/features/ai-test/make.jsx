@@ -11,6 +11,7 @@ import { places } from '../../ai/make-test'
 import { shelf } from '../../storage/tests'
 import { useAppState } from '../../storage/store'
 import { Empty, Field, Seg, Switch } from '../../ui/kit'
+import { useSight } from '../see'
 import { Cost, plural, setUpKey, using } from './kit'
 
 const KINDS = [
@@ -22,13 +23,44 @@ const LEVELS = [...['easy', 'moderate', 'difficult'].map((d) => [d, DIFFICULTY_L
 const COUNTS = [5, 10, 15, 20, 30]
 const TIMES = [10, 15, 20, 30, 45, 60, 90, 120, 180]
 /** Names from our syllabus data, not the student's own edits, so only real chapters can be asked for. */
-const chaptersOf = (pack) =>
+export const chaptersOf = (pack) =>
   pack.units.flatMap((u) =>
     u.chapters
       .filter((c) => c.assessed !== 'none')
       .map((c) => ({ id: c.id, name: c.name, unit: u.name, ...(c.note && { note: c.note }) })),
   )
 const COMPUTING = /Computer|Informatics|Information Tech|Artificial/
+
+export function Which({ cls, id, onChange }) {
+  return (
+    <div className="grid2">
+      <Field label="Class">
+        <select
+          value={cls}
+          onChange={(e) => {
+            const cls = Number(e.target.value)
+            onChange({ cls, id: PACKS.find((x) => x.class === cls).id })
+          }}
+        >
+          {[9, 10, 11, 12].map((c) => (
+            <option key={c} value={c}>
+              Class {c}
+            </option>
+          ))}
+        </select>
+      </Field>
+      <Field label="Subject">
+        <select value={id} onChange={(e) => onChange({ id: e.target.value })}>
+          {PACKS.filter((x) => x.class === cls).map((x) => (
+            <option key={x.id} value={x.id}>
+              {x.name}
+            </option>
+          ))}
+        </select>
+      </Field>
+    </div>
+  )
+}
 
 /** What was chosen, kept while the student looks at something else. */
 let last = null
@@ -50,6 +82,7 @@ export function Make({ onMade }) {
           count: 10,
           minutes: 0,
           diagrams: false,
+          paper: false,
         },
     ),
     [pack, setPack] = useState(undefined)
@@ -65,7 +98,9 @@ export function Make({ onMade }) {
   const list = useMemo(() => (pack ? chaptersOf(pack) : []), [pack]),
     chosen = list.filter((c) => f.picked.includes(c.id)),
     hindi = !!pack?.name.startsWith('Hindi'),
-    draw = f.kind !== 'mcq' && !!p && abilities(p).images,
+    sight = useSight(),
+    paper = f.kind !== 'mcq' && f.paper && !sight.why,
+    draw = paper,
     ask = { chapters: chosen, kind: f.kind, level: f.level, count: f.count },
     est = p && chosen.length ? toMake(p, places(ask, 1), hindi) : null
 
@@ -88,6 +123,7 @@ export function Make({ onMade }) {
       level: f.level,
       minutes: f.minutes,
       diagrams: draw && f.diagrams,
+      ...(paper && { onPaper: true }),
       wanted: f.count,
       most: toMake(p, slots, hindi).requests * MOST,
       slots,
@@ -113,32 +149,7 @@ export function Make({ onMade }) {
       }}
     >
       <section className="stack">
-        <div className="grid2">
-          <Field label="Class">
-            <select
-              value={f.cls}
-              onChange={(e) => {
-                const cls = Number(e.target.value)
-                set({ cls, id: PACKS.find((x) => x.class === cls).id, picked: [] })
-              }}
-            >
-              {[9, 10, 11, 12].map((c) => (
-                <option key={c} value={c}>
-                  Class {c}
-                </option>
-              ))}
-            </select>
-          </Field>
-          <Field label="Subject">
-            <select value={f.id} onChange={(e) => set({ id: e.target.value, picked: [] })}>
-              {PACKS.filter((x) => x.class === f.cls).map((x) => (
-                <option key={x.id} value={x.id}>
-                  {x.name}
-                </option>
-              ))}
-            </select>
-          </Field>
-        </div>
+        <Which cls={f.cls} id={f.id} onChange={(x) => set({ ...x, picked: [] })} />
         <div className="row between">
           <h2>Chapters</h2>
           {list.length > 0 && (
@@ -199,10 +210,40 @@ export function Make({ onMade }) {
             ))}
           </select>
         </Field>
+        {f.kind !== 'mcq' && (
+          <fieldset>
+            <legend>How will you answer?</legend>
+            <Seg
+              label="How will you answer?"
+              value={paper ? 'paper' : 'type'}
+              onChange={(x) => set({ paper: x === 'paper' })}
+              options={[
+                ['type', 'Type answers'],
+                ['paper', 'Write on paper', !!sight.why],
+              ]}
+            />
+            {sight.why ? (
+              <p className="why">
+                <small>To write on paper: {sight.why}</small>{' '}
+                {p && (
+                  <button type="button" className="ghost" onClick={setUpKey}>
+                    {sight.fix}
+                  </button>
+                )}
+              </p>
+            ) : (
+              <small>
+                {paper
+                  ? 'You take photos of your pages, during the test or after it.'
+                  : 'You can still add photos later.'}
+              </small>
+            )}
+          </fieldset>
+        )}
         {draw && (
           <Switch
             label="Include diagrams"
-            hint="For answers on paper. You upload photos of them after the test."
+            hint="Some questions may ask you to draw. Drawings are marked from your photos."
             on={f.diagrams}
             set={(diagrams) => set({ diagrams })}
           />

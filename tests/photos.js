@@ -57,3 +57,22 @@ export function sizeOf(base64) {
   }
   return null
 }
+/** A small real PDF with this many pages. `locked` gives it the mark of a password. */
+export function makePDF(count = 1, { name = 'paper.pdf', locked = false } = {}) {
+  const ids = Array.from({ length: count }, (_, i) => i + 3),
+    parts = [
+      '<< /Type /Catalog /Pages 2 0 R >>',
+      `<< /Type /Pages /Kids [${ids.map((i) => `${i} 0 R`).join(' ')}] /Count ${count} >>`,
+      ...ids.map(() => '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 400] >>'),
+    ]
+  let out = '%PDF-1.4\n'
+  const at = parts.map((x, i) => {
+    const from = out.length
+    out += `${i + 1} 0 obj\n${x}\nendobj\n`
+    return from
+  })
+  const xref = out.length
+  out += `xref\n0 ${parts.length + 1}\n0000000000 65535 f \n${at.map((n) => `${String(n).padStart(10, '0')} 00000 n \n`).join('')}`
+  out += `trailer\n<< /Size ${parts.length + 1} /Root 1 0 R${locked ? ' /Encrypt 9 0 R' : ''} >>\nstartxref\n${xref}\n%%EOF\n`
+  return { name, mimeType: 'application/pdf', buffer: Buffer.from(out, 'latin1') }
+}

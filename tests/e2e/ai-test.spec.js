@@ -64,7 +64,8 @@ async function make(
   await page.getByLabel('Number of questions').getByRole('button', { name: count, exact: true }).click()
   if (time) await page.getByLabel('Time limit').selectOption(time)
   if (await page.getByRole('button', { name: 'Set up a key' }).isVisible()) await addKey(page)
-  // Shown only with a model that reads photos.
+  if (draw) await page.getByRole('button', { name: 'Write on paper' }).click()
+  // Drawings need paper.
   if (draw) await page.getByRole('switch', { name: /Include diagrams/ }).check()
   await page.getByRole('button', { name: 'Make the test' }).click()
 }
@@ -530,7 +531,10 @@ test('if photos cannot be saved the student is told, and can still get marks', a
   await expect(page.getByText('could not be saved')).toHaveCount(0)
   expect(seen.calls.filter((c) => c.kind === 'read')).toHaveLength(1)
 })
-test('a model that reads only text has no photo upload, and is never asked to read one', async ({ page, context }) => {
+test('a model that reads only text shows photo upload in grey with the reason, and is never asked to read one', async ({
+  page,
+  context,
+}) => {
   let failing = true
   const seen = await mock(context, {
     twist: (kind, r) => (kind === 'read' && failing ? { status: 402, json: { error: { type: 'billing_error' } } } : r),
@@ -559,7 +563,10 @@ test('a model that reads only text has no photo upload, and is never asked to re
   await page.getByRole('button', { name: 'Continue' }).click()
   await expect(page.getByRole('alert')).toContainText('This provider reads only text, so it cannot read photos.')
   await page.getByRole('button', { name: 'Change my photos' }).click()
-  await expect(page.getByText('Groq reads only text.')).toContainText('1 photo is kept here until then.')
+  await expect(page.getByText('Groq reads only text, so it cannot read photos.')).toBeVisible()
+  await expect(page.getByText('1 photo is kept here until then.')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Add photos', exact: true })).toBeDisabled()
+  await expect(page.getByRole('button', { name: 'Change provider' })).toBeVisible()
   await expect(page.locator('.ai-tests input[type="file"]')).toHaveCount(0)
   expect(seen.calls).toHaveLength(before)
   await page.getByRole('button', { name: 'Delete the photos' }).click()

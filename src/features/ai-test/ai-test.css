@@ -131,35 +131,6 @@
 }
 
 /* Photos of written answers */
-.pick {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0 16px;
-  border: 1.5px solid var(--field-line);
-  border-radius: var(--r);
-  font-weight: 600;
-  cursor: pointer;
-}
-.pick input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  padding: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-.pick:focus-within {
-  outline: 3px solid var(--warm);
-  outline-offset: 2px;
-}
-.pick[data-off] {
-  opacity: 0.55;
-}
 .pages {
   list-style: none;
   display: grid;
@@ -185,6 +156,12 @@
 .thumb img {
   max-width: 100%;
   max-height: 178px;
+}
+.thumb .file {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .page-tools {
   display: grid;
@@ -228,6 +205,67 @@
 }
 .crop-sides input {
   accent-color: var(--accent);
+}
+
+.page-for select {
+  width: 100%;
+}
+.photo-now:empty {
+  display: none;
+}
+.each > ul > li {
+  align-items: center;
+}
+.each > ul > li > span > small {
+  display: block;
+}
+.each .pick {
+  padding: 0 12px;
+}
+
+/* The questions of a paper from outside */
+.asked {
+  list-style: none;
+}
+.asked > li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.asked .between {
+  flex-wrap: nowrap;
+  align-items: start;
+}
+.asked .ask {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  justify-content: start;
+  padding: 10px 0;
+  border: 0;
+  font-weight: 400;
+  text-align: left;
+}
+.asked .ask span {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+.asked .out-of {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+.asked .out-of input {
+  width: 68px;
+}
+.asked [data-off='true'] .out-of input {
+  border-color: var(--warm);
+  border-width: 2.5px;
 }
 
 /* Results */

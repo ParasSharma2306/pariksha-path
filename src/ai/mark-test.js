@@ -76,8 +76,9 @@ export async function markTest({ doc, change, ask, able, picture }) {
           : [],
       images = []
     for (const id of drawn.slice(0, 3)) {
-      const data = await picture(id)
-      if (data) images.push({ label: `Photo with the drawing for number ${batch[0].n}:`, data })
+      const data = await picture(id),
+        pdf = !!doc().pages?.find((x) => x.id === id)?.pdf
+      if (data) images.push({ label: `Photo with the drawing for number ${batch[0].n}:`, data, ...(pdf && { pdf }) })
     }
     const got = await ask(markJob(doc(), batch, images, able.think))
     if (STOPS.includes(got.problem)) return got.problem
@@ -93,18 +94,30 @@ export async function markTest({ doc, change, ask, able, picture }) {
   }
 }
 
-/** For answers the AI would not or could not mark. The student gives these marks. */
-export const giveUp = (doc) => ({
+/** A question without marking points gets one for the whole answer, so the student can still give it a mark. */
+export const onePoint = (doc, which = () => true) => ({
   ...doc,
-  stage: 'done',
-  marks: Object.fromEntries(
-    doc.questions.map((q) => [
-      q.n,
-      doc.marks[q.n] ??
-        markHere(q, doc.answers[q.n]) ?? { unmarked: true, points: (q.points ?? [0]).map(() => ({ got: 0 })) },
-    ]),
+  questions: doc.questions.map((q) =>
+    q.points && !q.points.length && which(q)
+      ? { ...q, points: [{ text: 'The full answer', marks: q.marks }], drafted: true }
+      : q,
   ),
 })
+/** For answers the AI would not or could not mark. The student gives these marks. */
+export const giveUp = (d) => {
+  const doc = onePoint(d)
+  return {
+    ...doc,
+    stage: 'done',
+    marks: Object.fromEntries(
+      doc.questions.map((q) => [
+        q.n,
+        doc.marks[q.n] ??
+          markHere(q, doc.answers[q.n]) ?? { unmarked: true, points: (q.points ?? [0]).map(() => ({ got: 0 })) },
+      ]),
+    ),
+  }
+}
 /** A test without written answers to mark needs no AI at all. */
 export const needsAI = (doc) => doc.questions.some((q) => !doc.marks[q.n] && !markHere(q, doc.answers[q.n]))
 

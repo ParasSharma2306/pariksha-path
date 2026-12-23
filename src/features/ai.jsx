@@ -4,6 +4,8 @@ import { CONSENT, countOne, deleteKey, forgetAI, keyOf, saveKey, setAdult, use, 
 import { ACTIONS, copyText, LIMITS, missing } from '../ai/prompts'
 import { allowed, answersFor, provider, PROVIDERS, TYPICAL } from '../ai/providers'
 import { nice } from '../engine/dates'
+import { CannotSee, useSight } from './see'
+import AnswerPhoto from './answer-photo'
 import { setNav, still, useBack, useNav } from '../app/nav'
 import { Dialog, Field, NumberInput } from '../ui/kit'
 import { copyForAI } from './ai-buttons'
@@ -70,10 +72,20 @@ export default function AI() {
   )
 }
 
+const CHOICES = ACTIONS.flatMap((a) =>
+  a.id === 'mark'
+    ? [a, { id: 'photo', label: 'Mark from a photo', hint: 'Take a photo of your answer on paper.' }]
+    : [a],
+)
 function Ask({ start, say, onSetup }) {
   const ai = useAI(),
     p = ai.using && provider(ai.using)
-  const [action, setAction] = useState(start.action ?? 'explain'),
+  const sight = useSight(),
+    [choice, setChoice] = useState(start.action ?? 'explain'),
+    // A photo is read first. Then it is marked like any other answer.
+    [shots, setShots] = useState(null),
+    photo = choice === 'photo',
+    action = photo ? 'mark' : choice,
     [ask, setAsk] = useState({ question: '', answer: '', marks: null, scheme: '', ...start.ask }),
     [reply, setReply] = useState(null),
     [tried, setTried] = useState(false)
@@ -83,7 +95,7 @@ function Ask({ start, say, onSetup }) {
   const set = (x) => setAsk({ ...ask, ...x })
   // A marking scheme belongs to the question it came with, so it goes when the question is changed.
   const change = (question) => set({ question, scheme: '', topic: false })
-  const stop = missing(action, ask)
+  const stop = photo && !shots ? 'Read your photo first.' : missing(action, ask)
 
   const send = async () => {
     setTried(true)
@@ -91,7 +103,10 @@ function Ask({ start, say, onSetup }) {
     const c = new AbortController()
     busy.current = c
     setReply({ wait: true })
-    const got = await askAI(p, keyOf(p.id), action, ask, { signal: c.signal })
+    const got = await askAI(p, keyOf(p.id), action, ask, {
+      signal: c.signal,
+      images: photo && !sight.why ? shots?.drawn : undefined,
+    })
     if (got.problem !== 'offline') countOne()
     if (busy.current !== c) return
     busy.current = null
@@ -122,9 +137,9 @@ function Ask({ start, say, onSetup }) {
       </Field>
       <fieldset className="choices">
         <legend>What do you need?</legend>
-        {ACTIONS.map((a) => (
+        {CHOICES.map((a) => (
           <label key={a.id}>
-            <input type="radio" name="ai-action" checked={action === a.id} onChange={() => setAction(a.id)} />
+            <input type="radio" name="ai-action" checked={choice === a.id} onChange={() => setChoice(a.id)} />
             <span>
               {a.label}
               <small>{a.hint}</small>
@@ -132,10 +147,29 @@ function Ask({ start, say, onSetup }) {
           </label>
         ))}
       </fieldset>
-      {action !== 'explain' && (
+      {photo &&
+        (sight.why ? (
+          <CannotSee sight={sight} label="Take a photo" onFix={onSetup} />
+        ) : (
+          <AnswerPhoto
+            p={p}
+            onSetup={onSetup}
+            onRead={(text, drawn) => {
+              setShots({ drawn })
+              set({ answer: text.slice(0, LIMITS.answer) })
+            }}
+          />
+        ))}
+      {action !== 'explain' && (!photo || shots) && (
         <Field
           label="Your answer"
-          hint={action === 'mistake' ? 'You can leave this empty. Then you get the usual mistakes.' : undefined}
+          hint={
+            photo
+              ? 'This was read from your photo. Fix any word that was copied wrongly.'
+              : action === 'mistake'
+                ? 'You can leave this empty. Then you get the usual mistakes.'
+                : undefined
+          }
         >
           <textarea
             rows={4}
@@ -169,6 +203,12 @@ function Ask({ start, say, onSetup }) {
       </div>
       <details>
         <summary>See exactly what is {p ? 'sent' : 'copied'}</summary>
+        {photo && p && (
+          <p>
+            First your photo, to read it.{' '}
+            {shots?.drawn?.length > 0 && 'Then your photo again, for the drawing, with this:'}
+          </p>
+        )}
         <pre className="sent">{copyText(action, ask)}</pre>
       </details>
       <div aria-live="polite" ref={out}>

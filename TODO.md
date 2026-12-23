@@ -46,6 +46,7 @@ The automatic tests use a stand-in for the models. No real key was used, so thes
 
 - [ ] Make, answer and mark one test with each provider. Google's JSON setting is `responseFormat`, as its guide shows, but we could not check a real reply.
 - [ ] Mark 10 handwritten answers, and compare the marks with a teacher's.
+- [ ] Check one paper with "Check my answer sheet", as photos and as a PDF, with Claude, ChatGPT and Gemini. OpenAI's file guide does not name `gpt-6-luna`, and gives no price for a PDF page, so the cost shown uses the highest number of the others.
 - [ ] OpenAI's image guide does not list `gpt-6-luna` yet, so the cost shown for photos uses the number for the model before it (`guess` in `abilities.js`).
 - [ ] Our data has chapter names, not their contents, so a question can fall outside the CBSE syllabus. Decide if chapters need a list of topics.
 
@@ -72,6 +73,7 @@ The automatic tests use a stand-in for the models. No real key was used, so thes
 Phase shows when each was planned. Ticked means built and tested.
 
 ### Today
+
 - [x] (1) Stats, greeting, shortcuts, countdown, three suggestions with reasons
 - [x] (1) Exam timetable with editable dates
 - [x] (1) Week planner: add, edit, tick, drag, move by touch or keyboard, start the timer from a task
@@ -80,6 +82,7 @@ Phase shows when each was planned. Ticked means built and tested.
 - [x] (1) Timer: 15/3, 25/5, 45/10, 60/10, custom, Space shortcut, logs to a chapter
 
 ### Syllabus
+
 - [x] (1) Marks Map with list view
 - [x] (1) Study, PYQs and Revision ticks, all done, confidence
 - [x] (1) Add, rename and remove chapters, units and subjects. Paste a syllabus. Restore the original.
@@ -87,6 +90,7 @@ Phase shows when each was planned. Ticked means built and tested.
 - [x] (2) Cards, including the student's own
 
 ### Practice
+
 - [x] (2) Generators for Maths 10 and 12, Physics 11 and 12, Science 10
 - [x] (2) Practice, chapter test, by section, exact totals, four difficulties
 - [x] (2) Copy, print, answer key, marking yourself by steps
@@ -95,12 +99,14 @@ Phase shows when each was planned. Ticked means built and tested.
 - [ ] (4) More subjects, each with a named reviewer
 
 ### Progress
+
 - [x] (2) Mistake log, mark-leak tracker, revision after 1, 3, 7 and 21 days
 - [x] (2) Mock marks in named groups, averages
 - [x] (1) Marks calculator, backup and restore
 - [x] (3) Second-exam planner
 
 ### Everywhere
+
 - [x] (1) Command palette, theme studio, low-power mode, saved indicator, offline, installable
 - [ ] (1) Try the 3D road and full-screen drive on real, cheaper Android phones: smoothness and battery
 - [ ] (3) Class 9 and 11 refresh for the next session, April 2027

@@ -4,7 +4,8 @@ import { abilities } from './abilities'
 import { cost, provider } from './providers'
 import { MOST, toMake } from './estimate'
 import { fillTest, finished } from './make-test'
-import { markTest } from './mark-test'
+import { markTest, onePoint } from './mark-test'
+import { planPoints, toConfirm } from './own-paper'
 import { photoToSend } from './photos'
 import { readPages, toCheck } from './read-pages'
 import { steady } from './steady'
@@ -59,7 +60,20 @@ export const letGo = (id) => {
   held.delete(id)
 }
 
-const WORK = { make: fillTest, mark: markTest, read: readPages }
+const WORK = {
+  make: fillTest,
+  // Only a paper that came without a marking scheme has questions with no points.
+  mark: async (x) => {
+    const problem = await planPoints(x)
+    if (problem) return problem
+    // What is left without points was not answered.
+    x.change((d) => onePoint(d))
+    return markTest(x)
+  },
+  read: readPages,
+}
+/** What follows once every page is read. A paper from outside has its questions confirmed first. */
+export const afterReading = (doc) => (doc.own ? toConfirm(doc) : toCheck(doc))
 
 /** Resolves to true when the work is finished. What was done before a problem is already saved. */
 export async function start(id, kind, using) {
@@ -120,7 +134,7 @@ export async function start(id, kind, using) {
   if (problem === 'cap' && doc().questions.length) problem = null
   if (kind === 'make' && !problem) change(finished)
   // With a failed page the student decides: try it again, take it again or go on without it.
-  if (kind === 'read' && !problem) change((d) => (d.pages.every((x) => x.state === 'done') ? toCheck(d) : d))
+  if (kind === 'read' && !problem) change((d) => (d.pages.every((x) => x.state === 'done') ? afterReading(d) : d))
   if (kind === 'mark' && !problem) change((d) => ({ ...d, stage: 'done' }))
   await shelf.flush()
   put(id, problem ? { kind, problem } : null)
