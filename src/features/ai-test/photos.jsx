@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { hold as busy } from '../../app/busy'
 import { toRead } from '../../ai/estimate'
 import { afterReading, start, stop, useJob } from '../../ai/jobs'
 import { useAI } from '../../ai/keys'
@@ -55,7 +56,16 @@ function usePicture(id, page, long) {
  * Takes photos, and PDFs where they are allowed, into a test. `more` goes on each page: its `role` in a paper from
  * outside, or `q`, the question it answers. Resolves to a sentence about what was left out, or null.
  */
-export async function addPages(id, files, { more = {}, most = MOST_PAGES, pdf, onStep = () => {} } = {}) {
+let adding = 0
+export async function addPages(...all) {
+  busy('photos', ++adding > 0)
+  try {
+    return await addEach(...all)
+  } finally {
+    busy('photos', --adding > 0)
+  }
+}
+async function addEach(id, files, { more = {}, most = MOST_PAGES, pdf, onStep = () => {} } = {}) {
   const mine = () => (shelf.get(id)?.pages ?? []).filter((x) => roleOf(x) === roleOf(more))
   let bad = 0,
     over = 0,

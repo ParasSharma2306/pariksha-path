@@ -877,8 +877,32 @@ export function createRoad(box, first, { onShow, onFail }) {
     slow = 0,
     owed = 0
   const busy = () => [car, sway, goal, camera.position].some((x) => gsap.isTweening(x))
+  // Measured here, because GSAP reports a very long frame as a short one.
+  let last = 0,
+    frames = 0,
+    spent = -1500
+  const keepsUp = () => {
+    const at = performance.now(),
+      ms = last && at - last
+    last = at
+    spent += ms
+    // The first second and a half is start-up.
+    if (spent <= 0) return
+    frames++
+    if (spent < 1500) return
+    const each = spent / frames
+    frames = spent = 0
+    // Twice in a row, so one busy moment does not count. Far too slow is clear the first time.
+    slow = each > 250 ? 2 : each > 40 ? slow + 1 : 0
+    // A device that cannot keep up first gets fewer pixels, then goes back to the drawing.
+    if (slow === 1) renderer.setPixelRatio(1)
+    else if (slow > 1) onFail('slow')
+  }
   const frame = (_, delta) => {
-    if (!seen || document.hidden) return
+    if (!seen || document.hidden) {
+      last = 0
+      return
+    }
     owed += Math.min(delta, 100)
     // Behind the focus timer half the frames are enough, and the battery lasts longer.
     if (now.view?.calm && owed < 30) return
@@ -895,13 +919,8 @@ export function createRoad(box, first, { onShow, onFail }) {
       shown = true
       onShow()
     }
-    // A device that cannot keep up first gets fewer pixels, then goes back to the drawing.
-    if (moving) slow = delta > 45 ? slow + 1 : Math.max(0, slow - 1)
-    if (slow > 45) {
-      slow = 0
-      if (renderer.getPixelRatio() > 1) renderer.setPixelRatio(1)
-      else onFail()
-    }
+    if (moving) keepsUp()
+    else last = 0
   }
   camera.position.set(0, EYE, 0)
   const intro = moving && !arrived && !first.view
@@ -909,6 +928,9 @@ export function createRoad(box, first, { onShow, onFail }) {
   if (intro) arrive()
   gsap.ticker.add(frame)
 
+  // The time in a hidden tab is not a slow frame.
+  const back = () => (last = 0)
+  document.addEventListener('visibilitychange', back)
   const watch = new IntersectionObserver(([e]) => {
     seen = e.isIntersecting
     dirty = true
@@ -934,7 +956,8 @@ export function createRoad(box, first, { onShow, onFail }) {
   const rest = () => lean(0)
   host.addEventListener('pointermove', point)
   host.addEventListener('pointerleave', rest)
-  renderer.domElement.addEventListener('webglcontextlost', onFail)
+  const lost = () => onFail('lost')
+  renderer.domElement.addEventListener('webglcontextlost', lost)
 
   return {
     update(next) {
@@ -951,11 +974,12 @@ export function createRoad(box, first, { onShow, onFail }) {
     destroy() {
       gsap.ticker.remove(frame)
       gsap.killTweensOf([car, sway, goal, camera.position])
+      document.removeEventListener('visibilitychange', back)
       watch.disconnect()
       repaint.disconnect()
       host.removeEventListener('pointermove', point)
       host.removeEventListener('pointerleave', rest)
-      renderer.domElement.removeEventListener('webglcontextlost', onFail)
+      renderer.domElement.removeEventListener('webglcontextlost', lost)
       clear(world)
       renderer.dispose()
       renderer.forceContextLoss()

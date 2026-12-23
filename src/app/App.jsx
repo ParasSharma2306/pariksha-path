@@ -1,14 +1,18 @@
-import { Suspense, useEffect } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { carryOver } from '../engine/planner'
 import { store, update, useAppState, useSaveStatus } from '../storage/store'
 import { endPhase, pauseTimer, startTimer } from './actions'
+import { useBusy, useIsBusy } from './busy'
+import { Crash } from './crash'
 import { useData } from './data'
 import { go, setNav, TABS, useNav } from './nav'
 import { ready } from './ready'
 import { applyTheme } from './theme'
+import { updateNow, useUpdate } from './update'
 import { AutoSide } from '../ui/auto'
 import { Bar, Icon, useMarker } from '../ui/kit'
-import { Toaster } from '../ui/toast'
+import { toast, Toaster } from '../ui/toast'
+import { downloadBackup } from '../features/backup'
 import { subjectProgress } from '../engine/subject'
 import { Setup } from '../features/setup'
 import { Today } from '../features/today'
@@ -42,7 +46,7 @@ function Tabs({ page }) {
     <nav className="tabs" aria-label="Main" ref={ref}>
       {at && (
         <i className="marker" style={at}>
-          <AutoSide size={34} />
+          <AutoSide size={28} />
         </i>
       )}
       {TABS.map((t) => (
@@ -66,22 +70,55 @@ function SaveBadge() {
     </span>
   )
 }
+/** While something is going on this is only a short message, so the page does not jump or reload. */
+function UpdateReady() {
+  const { ready } = useUpdate(),
+    busy = useIsBusy(),
+    [late, setLate] = useState(false)
+  const told = useRef(false)
+  useEffect(() => {
+    if (!ready || told.current) return
+    // A moment later, when a page that has just opened knows if a timer is running.
+    const t = setTimeout(() => {
+      told.current = true
+      if (busy) toast('Update ready. It waits until you finish.')
+    }, 400)
+    return () => clearTimeout(t)
+  }, [ready, busy])
+  if (!ready || busy) return null
+  return (
+    <div className="notice row between update">
+      <p role="status">
+        <b>Update ready.</b>{' '}
+        {late ? 'A test or timer is open in another tab. Finish it first.' : 'Your progress stays.'}
+      </p>
+      <button onClick={async () => setLate(!(await updateNow()))}>Update now</button>
+    </div>
+  )
+}
+const Save = () => <button onClick={() => void downloadBackup()}>Download my backup</button>
 function StorageNotice() {
   const s = useSaveStatus()
   if (s === 'off')
     return (
-      <p className="notice bad" role="alert">
-        <b>Your progress is not being saved.</b>{' '}
-        {store.problem ||
-          'This browser is blocking storage. Private windows and old browsers do this. Open the site in a normal, up-to-date browser window, or download a backup from Progress before you close this page.'}
-      </p>
+      <div className="notice bad stack" role="alert">
+        <p>
+          <b>Your progress is not being saved.</b>{' '}
+          {store.problem ||
+            'This browser is blocking storage. Private windows and old browsers do this. Open the site in a normal, up-to-date browser window, or download a backup before you close this page.'}
+        </p>
+        {!store.problem && <Save />}
+      </div>
     )
   if (s === 'error')
     return (
-      <p className="notice bad" role="alert">
-        <b>The last change could not be saved.</b> We will keep trying. If your phone is full, free some space and keep
-        this page open.
-      </p>
+      <div className="notice bad stack" role="alert">
+        <p>
+          <b>The last change could not be saved.</b> Your phone may be full. Free some space and keep this page open. We
+          will keep trying.
+        </p>
+        <Save />
+      </div>
     )
   if (store.repaired)
     return (
@@ -119,6 +156,16 @@ export function App() {
     scrollTo(0, 0)
   }, [started])
   const timer = state.timer
+  useBusy('timer', !!timer?.endsAt)
+  // Asks the browser not to clear the data when space runs low. Some browsers ask the student, so it waits for real use.
+  const used = Object.keys(state.activity).length > 1
+  useEffect(() => {
+    if (used)
+      void navigator.storage
+        ?.persisted?.()
+        .then((yes) => yes || navigator.storage.persist())
+        .catch(() => {})
+  }, [used])
   useEffect(() => {
     if (!timer?.endsAt) return
     const t = setInterval(() => {
@@ -223,19 +270,22 @@ export function App() {
       </div>
       <main id="main" tabIndex={-1}>
         <StorageNotice />
+        <UpdateReady />
         {missing.length > 0 && (
           <p className="notice">
             Some chapter lists have not loaded yet. Connect to the internet once and they will be kept for offline use.
           </p>
         )}
         <div className="page" key={nav.page}>
-          {nav.page === 'today' && <Today />}
-          {nav.page === 'syllabus' && <Syllabus />}
-          <Suspense fallback={wait}>
-            {nav.page === 'practice' && <Practice />}
-            {nav.page === 'progress' && <Progress />}
-            {nav.page === 'about' && <About />}
-          </Suspense>
+          <Crash>
+            {nav.page === 'today' && <Today />}
+            {nav.page === 'syllabus' && <Syllabus />}
+            <Suspense fallback={wait}>
+              {nav.page === 'practice' && <Practice />}
+              {nav.page === 'progress' && <Progress />}
+              {nav.page === 'about' && <About />}
+            </Suspense>
+          </Crash>
         </div>
       </main>
       <footer>
@@ -244,12 +294,16 @@ export function App() {
           About and privacy
         </button>
       </footer>
-      <Suspense fallback={null}>
-        {nav.dialog === 'palette' && <Palette />}
-        {nav.dialog === 'settings' && <Settings />}
-        {nav.dialog === 'drive' && <Drive />}
-        {nav.dialog === 'ai' && <AI />}
-      </Suspense>
+      <div className="over" key={nav.dialog}>
+        <Crash onClose={() => setNav({ dialog: null })}>
+          <Suspense fallback={null}>
+            {nav.dialog === 'palette' && <Palette />}
+            {nav.dialog === 'settings' && <Settings />}
+            {nav.dialog === 'drive' && <Drive />}
+            {nav.dialog === 'ai' && <AI />}
+          </Suspense>
+        </Crash>
+      </div>
       <Toaster />
     </div>
   )

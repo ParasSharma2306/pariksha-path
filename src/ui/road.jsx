@@ -1,5 +1,6 @@
 import { memo, useEffect, useId, useRef, useState } from 'react'
 import { Auto } from './auto'
+import { note, setNote } from '../app/device'
 import { Icon } from './kit'
 import { useFonts, useSize } from './measure'
 import { goalSpot } from './road-goal'
@@ -167,7 +168,7 @@ export function Road({ stops = [], near, moving, rich, onToggle, onPick, view, g
 }
 /** Small phones, data savers and browsers without WebGL keep the drawing, and never fetch the 3D code. */
 const canSolid = () => {
-  if (navigator.connection?.saveData || navigator.deviceMemory <= 2) return false
+  if (note('flat') || navigator.connection?.saveData || navigator.deviceMemory <= 2) return false
   const gl = document.createElement('canvas').getContext('webgl2')
   gl?.getExtension('WEBGL_lose_context')?.loseContext()
   return !!gl
@@ -187,7 +188,9 @@ function Solid({ W, stops, near, view, goal, moving, onShow }) {
         if (!live) return
         road.current = createRoad(box.current, latest.current, {
           onShow: () => live && onShow(true),
-          onFail: () => {
+          onFail: (why) => {
+            // Remembered on this device, so the road does not stutter again tomorrow. Settings can undo it.
+            if (why === 'slow') setNote('flat', true)
             road.current?.destroy()
             road.current = null
             if (live) onShow(false)

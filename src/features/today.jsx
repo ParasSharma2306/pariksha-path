@@ -1,9 +1,10 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { addTask, active, patch } from '../app/actions'
 import { useData } from '../app/data'
+import { note, setNote } from '../app/device'
 import { install, installed, isApple, useInstall } from '../app/install'
 import { go, setNav, still, useNav, useSeg } from '../app/nav'
-import { daysBetween, inDays, mins, nice, timeRange } from '../engine/dates'
+import { addDays, daysBetween, inDays, mins, nice, timeRange } from '../engine/dates'
 import { streak } from '../engine/planner'
 import { answerReview } from '../engine/revision'
 import { suggestions, topThree } from '../engine/score'
@@ -65,16 +66,20 @@ function Reminders() {
   const s = useAppState(),
     { day } = useData(),
     prompt = useInstall(),
-    [hide, setHide] = useState(false)
-  const work = Object.keys(s.activity).length
-  const old = work >= 3 && (!s.lastBackup || daysBetween(s.lastBackup, day) >= 14)
+    [hide, setHide] = useState(() => note('later') > day)
+  const work = Object.keys(s.activity).length,
+    // What would be lost: everything done since the last backup.
+    since = Object.entries(s.activity).filter(([d]) => !s.lastBackup || d > s.lastBackup),
+    done = since.reduce((a, [, n]) => a + n, 0),
+    old = (since.length >= 3 || done >= 15) && (!s.lastBackup || daysBetween(s.lastBackup, day) >= 7)
   if (hide || (!old && !(prompt && work >= 2) && !(isApple() && !installed() && work >= 2))) return null
   return (
     <section className="notice">
       {old ? (
         <p>
-          <b>Keep a copy of your progress.</b> It lives only on this device, and {isApple() ? 'Safari' : 'a browser'}{' '}
-          can clear it.
+          <b>Keep a copy of your progress.</b> {done} {done === 1 ? 'thing' : 'things'} you did{' '}
+          {s.lastBackup ? 'since your last backup' : 'so far'} are only on this device, and{' '}
+          {isApple() ? 'Safari' : 'a browser'} can clear them.
         </p>
       ) : (
         <p>
@@ -94,7 +99,14 @@ function Reminders() {
             Download backup
           </button>
         )}
-        <button onClick={() => setHide(true)}>Not now</button>
+        <button
+          onClick={() => {
+            setNote('later', addDays(day, 3))
+            setHide(true)
+          }}
+        >
+          Not now
+        </button>
       </div>
     </section>
   )

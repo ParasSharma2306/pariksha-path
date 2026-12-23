@@ -3,6 +3,7 @@ import { iso, nice } from '../../engine/dates'
 import { forget, hold, letGo, start, stop, useJob } from '../../ai/jobs'
 import { useAI } from '../../ai/keys'
 import { finished } from '../../ai/make-test'
+import { hold as busy } from '../../app/busy'
 import { useBack } from '../../app/nav'
 import { forBackup, shelf, useShelf } from '../../storage/tests'
 import { Icon, Trip } from '../../ui/kit'
@@ -51,6 +52,10 @@ export default function AITests({ onExit, first, onStarted }) {
       unsaved > 0 ||
       (['off', 'error'].includes(status) &&
         tests.some((d) => ['running', 'hand-in', 'gather', 'photos', 'confirm', 'check', 'marking'].includes(d.stage)))
+  // The test stays open while the student looks at another tab of the app, so this is not undone there.
+  useEffect(() => {
+    if (status !== 'loading') busy('ai-test', !!doc && !['making', 'ready', 'done'].includes(doc.stage))
+  }, [doc?.stage, status])
   useEffect(() => {
     if (!risky) return
     const ask = (e) => e.preventDefault()

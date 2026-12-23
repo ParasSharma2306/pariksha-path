@@ -31,7 +31,9 @@ SHOW_UNREVIEWED=1 npm run dev    # also shows questions and cards waiting for re
 
 ## How it fits together
 
-- React and Vite, in plain JavaScript. The road on Today, on the first screen and in the full-screen focus drive is drawn in SVG, then upgraded to 3D with Three.js and GSAP, which load after the page is usable. Reduced motion, low-power mode and data saver keep the drawing. All other movement is CSS in `src/motion.css`.
+- React and Vite, in plain JavaScript. The road on Today, on the first screen and in the full-screen focus drive is drawn in SVG, then upgraded to 3D with Three.js and GSAP, which load after the page is usable. Reduced motion, low-power mode and data saver keep the drawing. A device that cannot hold 25 frames a second goes back to the drawing and remembers it. The 3D code is not in the offline files. All other movement is CSS in `src/motion.css`.
+- **New releases** (`src/app/update.js`). The new version downloads and waits. "Update ready" shows a button, and nothing reloads by itself. While a test, a running timer, photos or an AI request are open in any tab (`src/app/busy.js`), it cannot start.
+- **When something breaks** (`src/app/crash.jsx`), only that screen is replaced, with "Reload" and "Download my backup".
 - `packs/` holds syllabus data and `exams/` the date sheet, each with its CBSE source and the date it was checked.
 - `src/engine/` is pure, tested logic. `src/generators/` makes questions. `src/storage/` saves to the browser's private file system using two alternating files, so a crash cannot lose the last save.
 

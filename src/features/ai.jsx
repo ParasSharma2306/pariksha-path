@@ -6,6 +6,7 @@ import { allowed, answersFor, provider, PROVIDERS, TYPICAL } from '../ai/provide
 import { nice } from '../engine/dates'
 import { CannotSee, useSight } from './see'
 import AnswerPhoto from './answer-photo'
+import { useBusy } from '../app/busy'
 import { setNav, still, useBack, useNav } from '../app/nav'
 import { Dialog, Field, NumberInput } from '../ui/kit'
 import { copyForAI } from './ai-buttons'
@@ -31,6 +32,7 @@ export default function AI() {
     setLesson(null)
     requestAnimationFrame(() => box.current?.querySelector('.tuts')?.scrollIntoView({ block: 'center' }))
   }
+  useBusy('ai')
   useBack(view === 'setup' && start.view !== 'setup', () => setView('ask'))
   useBack(!!lesson, endLesson)
   useEffect(() => {

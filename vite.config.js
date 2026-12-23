@@ -15,7 +15,8 @@ export default defineConfig({
     packsPlugin(showUnreviewed),
     cspPlugin(),
     VitePWA({
-      registerType: 'autoUpdate',
+      // A new version waits until the student starts it: see src/app/update.js. It must never reload a test.
+      registerType: 'prompt',
       injectRegister: null,
       manifestFilename: 'manifest.webmanifest',
       includeAssets: ['icon.svg', 'icon-180.png'],
@@ -50,11 +51,11 @@ export default defineConfig({
         // Packs are cached by the app itself, only for the subjects a student picks.
         // No runtimeCaching: requests to other origins, such as the analytics script, are never touched.
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
-        globIgnores: ['screen-*.png', 'share.png'],
+        // The 3D road is large and only decoration. Offline, the drawn road is there.
+        globIgnores: ['screen-*.png', 'share.png', '**/road3d-*.js'],
         navigateFallback: '/index.html',
         cleanupOutdatedCaches: true,
         clientsClaim: true,
-        skipWaiting: true,
       },
     }),
   ],

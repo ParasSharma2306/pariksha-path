@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { patch } from '../app/actions'
+import { note, setNote } from '../app/device'
 import { install, installed, isApple, useInstall } from '../app/install'
 import { reveal, setNav } from '../app/nav'
 import { resolveTheme, THEMES } from '../app/theme'
@@ -36,6 +38,7 @@ export default function Settings() {
   const p = useAppState().prefs,
     ai = useAI(),
     prompt = useInstall(),
+    [flat, setFlat] = useState(() => note('flat')),
     set = (x) => patch({ prefs: { ...store.state.prefs, ...x } })
   return (
     <Dialog title="Theme and settings" onClose={() => setNav({ dialog: null })}>
@@ -82,6 +85,19 @@ export default function Settings() {
           set={(lowPower) => set({ lowPower })}
           hint="Turns off all movement, 3D and shadows."
         />
+        {flat && !p.lowPower && (
+          <div className="row between">
+            <p>The 3D road is off, because it was too slow on this device.</p>
+            <button
+              onClick={() => {
+                setNote('flat', undefined)
+                setFlat(false)
+              }}
+            >
+              Try 3D again
+            </button>
+          </div>
+        )}
         <button onClick={() => set(emptyState().prefs)}>Reset theme</button>
         <button onClick={() => openAI({ view: 'setup' })}>
           AI help: {ai.using ? `on, with ${provider(ai.using).name}` : 'off'}

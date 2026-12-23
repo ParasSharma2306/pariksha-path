@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useMemo, useState } from 'react'
 import { active, logMistakes } from '../app/actions'
+import { hold } from '../app/busy'
 import { useData } from '../app/data'
 import { setNav, useBack, useNav } from '../app/nav'
 import { buildPaper, buildSections, decodeChallenge, paperMinutes, sectionSources, sources } from '../engine/paper'
@@ -60,6 +61,7 @@ export default function Practice() {
     scrollTo(0, 0)
   }
   const setPaper = (p) => {
+    hold('paper', !!p)
     desk.paper = p
     desk.parts = {}
     putPaper(p)
@@ -90,7 +92,6 @@ export default function Practice() {
     s = subjects.find((x) => x.id === nav.subject) ?? ready[0]
   return (
     <>
-      <SheetCard onOpen={() => setAI(true, 'sheet')} />
       {bad && (
         <p className="notice">
           This challenge link cannot be opened. It may be cut short, or its questions are not available yet.
@@ -117,10 +118,11 @@ export default function Practice() {
           </div>
         </section>
       )}
+      <Now onAI={(first) => setAI(true, first)} all={!ready.length} />
       {!subjects.length ? (
         <Empty>Add a subject in Syllabus first.</Empty>
       ) : !ready.length ? (
-        <NothingYet subjects={subjects} onAI={() => setAI(true)} />
+        <NothingYet subjects={subjects} />
       ) : (
         <>
           <div className="picker">
@@ -139,7 +141,10 @@ export default function Practice() {
             <>
               <Waiting ids={s.chapters.map((c) => c.id)} />
               <Papers list={[s]} />
-              <WithAI onOpen={() => setAI(true)} />
+              <ul className="now">
+                <WithAI onOpen={() => setAI(true)} />
+                <Stuck />
+              </ul>
             </>
           )}
           {rest.length > 0 && (
@@ -186,16 +191,10 @@ function Waiting({ ids }) {
   )
 }
 /** The public site before any question has been checked: lead with what works today. */
-function NothingYet({ subjects, onAI }) {
+function NothingYet({ subjects }) {
   return (
     <>
-      <div className="prose">
-        <h2 className="title">Start with the official papers</h2>
-        <p>These open as PDFs on the CBSE site. Time yourself, mark it with the scheme, then log what you missed.</p>
-      </div>
       <Papers list={subjects} />
-      <WithAI onOpen={onAI} />
-      <Stuck />
       <section className="later">
         <h2>Practice questions</h2>
         <Waiting ids={subjects.flatMap((s) => s.chapters.map((c) => c.id))} />
@@ -206,57 +205,75 @@ function NothingYet({ subjects, onAI }) {
     </>
   )
 }
-/** Opens the screen that also says what is missing, when photos cannot be read yet. */
-const SheetCard = ({ onOpen }) => (
-  <section className="card sheet-card">
-    <div>
-      <h2>Check my answer sheet</h2>
-      <p>Photograph any paper and your answers. AI marks each step.</p>
-    </div>
-    <button onClick={onOpen}>Add photos</button>
-  </section>
+/** Each opens a screen that also says what is missing, for example a key. `all` adds the two that make or explain questions. */
+const Now = ({ onAI, all }) => (
+  <ul className="now">
+    <li className="sheet-card">
+      <div>
+        <h2>Check my answer sheet</h2>
+        <p>Photograph any paper and your answers. AI marks each step.</p>
+      </div>
+      <button onClick={() => onAI('sheet')}>Add photos</button>
+    </li>
+    {all && <WithAI onOpen={() => onAI()} />}
+    {all && <Stuck />}
+  </ul>
 )
 const WithAI = ({ onOpen }) => (
-  <section className="later stuck">
-    <h2>Make a test with AI</h2>
-    <p>
-      Pick your chapters and get a multiple choice or written test, with your own API key. Nobody has reviewed these
-      questions, so some can be wrong.
-    </p>
+  <li>
+    <div>
+      <h2>Make a test with AI</h2>
+      <p>From your chapters. Nobody has reviewed its questions.</p>
+    </div>
     <button onClick={onOpen}>Open AI tests</button>
-  </section>
+  </li>
 )
 const Stuck = () => (
-  <section className="later stuck">
-    <h2>Stuck on a question?</h2>
-    <p>
-      Paste it with your answer. Copy a ready prompt for any AI app, or get the answer here with your own key. AI can be
-      wrong, so check it.
-    </p>
+  <li>
+    <div>
+      <h2>Stuck on a question?</h2>
+      <p>Get it explained, or your answer marked. AI can be wrong.</p>
+    </div>
     <button onClick={() => openAI()}>Get AI help</button>
-  </section>
+  </li>
 )
-const LAST = ' (last session)'
+const SESSION = /^(.*?) (20\d\d-\d\d)(?: \(last session\))?$/
+/** One line for each subject. The session is said once at the top, and again only where it differs. */
 function Papers({ list }) {
   const have = list.filter((s) => s.pack?.papers.length)
   if (!have.length) return <Empty>No official links are stored for this subject.</Empty>
+  const of = (s) => s.pack.papers.map((p) => ({ ...p, bits: SESSION.exec(p.label) ?? [null, p.label, ''] })),
+    newest = have
+      .flatMap(of)
+      .map((p) => p.bits[2])
+      .sort()
+      .at(-1)
   return (
     <section aria-label="Official papers" className="papers">
+      <header className="papers-top">
+        <h2>Official CBSE papers{newest && ` ${newest}`}</h2>
+        <p>PDFs on the CBSE site. Time yourself, mark with the scheme, then log what you missed.</p>
+      </header>
       {have.map((s) => {
-        // Said once under the name when it is true of every paper in the row
-        const old = s.pack.papers.every((p) => p.label.endsWith(LAST))
+        const papers = of(s),
+          old = papers.every((p) => p.bits[2] !== newest) && papers[0].bits[2]
         return (
           <div key={s.id}>
             <h3>
-              {list.length > 1 ? s.name : 'Official papers'}
-              {list.length === 1 && <small>PDFs on the CBSE site</small>}
-              {old && <small>From last session</small>}
+              {s.name}
+              {old && <small>From {old}</small>}
             </h3>
-            {s.pack.papers.map((p) => (
-              <a key={p.url} href={p.url} target="_blank" rel="noreferrer">
-                {old ? p.label.slice(0, -LAST.length) : p.label}
-              </a>
-            ))}
+            <span className="row">
+              {papers.map((p) => (
+                <a key={p.url} href={p.url} target="_blank" rel="noreferrer">
+                  {p.bits[1]}
+                  <span className="sr">
+                    {' '}
+                    {p.bits[2]}, {s.name}
+                  </span>
+                </a>
+              ))}
+            </span>
           </div>
         )
       })}
@@ -426,8 +443,10 @@ function Builder({ s, onPaper, onAI }) {
         </Empty>
       )}
       <Papers list={[s]} />
-      <WithAI onOpen={onAI} />
-      <Stuck />
+      <ul className="now">
+        <WithAI onOpen={onAI} />
+        <Stuck />
+      </ul>
     </>
   )
 }

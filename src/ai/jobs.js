@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { hold as busy } from '../app/busy'
 import { countOne, keyOf } from './keys'
 import { abilities } from './abilities'
 import { cost, provider } from './providers'
@@ -20,6 +21,10 @@ const ls = new Set(),
   stops = new Map()
 const put = (id, x) => {
   jobs = { ...jobs, [id]: x }
+  busy(
+    'ai-job',
+    Object.values(jobs).some((j) => j && !('problem' in j)),
+  )
   for (const l of ls) l()
 }
 export const useJob = (id) =>

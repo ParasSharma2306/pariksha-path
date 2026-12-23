@@ -20,6 +20,8 @@ for (const f of pages)
 
 const sw = read('sw.js')
 if (sw.includes('umami')) problems.push('Service worker mentions the analytics host')
+if (!sw.includes('SKIP_WAITING')) problems.push('A new version would start by itself, and could reload a test')
+if (sw.includes('road3d')) problems.push('The 3D road is in the offline files. It is large and only decoration.')
 
 for (const f of files.filter((f) => /assets\/pack-.*\.json$/.test(f))) {
   const p = JSON.parse(read(f))
