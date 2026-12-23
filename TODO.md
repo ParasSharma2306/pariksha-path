@@ -2,8 +2,9 @@
 
 ## Needs people first
 
-- [ ] **Review the 22 generators.** All have `reviewers: []`, so the public Practice tab says "not available yet". One named reviewer each. See CONTRIBUTING.md.
-- [ ] Review the draft cards in `10-041`, `10-241`, `10-086`, `12-041` and `12-042`. Two reviewers each.
+- [ ] **Review the 34 generators.** None has a reviewer, so the public Practice tab says "not available yet". One named reviewer each. [docs/REVIEWING.md](docs/REVIEWING.md) has the steps and a post for Reddit.
+- [ ] Review the draft cards in `9-041`, `10-041`, `10-241`, `10-086`, `11-041`, `12-041` and `12-042`. Two reviewers each.
+- [ ] Host the preview build at an address that is not linked from the site, so that teachers can open the review page.
 - [ ] Write and review case-study questions. The full whole-paper mode needs them.
 
 ## AI help
@@ -52,6 +53,8 @@ The automatic tests use a stand-in for the models. No real key was used, so thes
 
 ## Not verified with an official source
 
+- [ ] Past papers: CBSE has no 2024 marking scheme for `10-417`, `12-843`, and none for `12-241` in 2025. Its links were checked on 23 December 2026.
+
 - [ ] `9-087` Social Science: CBSE says the course structure "will be provided shortly", so unit marks are empty.
 - [ ] `12-048` Physical Education: the CBSE table adds up to 80 but states 70, so unit marks are empty.
 - [ ] `2027-second`: dates of the second Class 10 board exam are not published. The rules shown are from the 2026 notification and may change.
@@ -91,7 +94,9 @@ Phase shows when each was planned. Ticked means built and tested.
 
 ### Practice
 
-- [x] (2) Generators for Maths 10 and 12, Physics 11 and 12, Science 10
+- [x] (2) Generators for Maths 9 to 12, Physics 11 and 12, Chemistry 11 and 12, Science 10, Accountancy and Economics
+- [x] Board papers and marking schemes, 2024 to 2026, for every Class 10 and 12 subject
+- [x] Review page in the preview build, and `reviews/` files that the build reads
 - [x] (2) Practice, chapter test, by section, exact totals, four difficulties
 - [x] (2) Copy, print, answer key, marking yourself by steps
 - [x] (3) Challenge links and timed mode

@@ -556,6 +556,386 @@ const check = {
   },
 }
 
+/* ---------- Helpers for the checks below ---------- */
+const SUBS = '₀₁₂₃₄₅₆₇₈₉'
+/** Reads a formula such as Na₂CO₃ into [['Na', 2], ['C', 1], ['O', 3]]. */
+const atoms = (f) =>
+  [...f.matchAll(/([A-Z][a-z]?)([₀-₉]*)/gu)].map((m) => [
+    m[1],
+    Number([...m[2]].map((c) => SUBS.indexOf(c)).join('') || 1),
+  ])
+/** Atomic masses exactly as the question prints them. */
+const masses = (q) =>
+  Object.fromEntries([...q.matchAll(/([A-Z][a-z]?) = ([\d.]+) u/g)].map((m) => [m[1], Number(m[2])]))
+const molarOf = (q, f) => atoms(f).reduce((s, [e, k]) => s + masses(q)[e] * k, 0)
+const formula = (q) => / g of ([A-Z][A-Za-z₀-₉]*)/u.exec(q)[1]
+const sciNum = (s) => {
+  const m = /([\d.]+) × 10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/.exec(s)
+  return Number(m[1]) * 10 ** Number([...m[2]].map((k) => (k === '⁻' ? '-' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(k))).join(''))
+}
+const money = (s) => [...s.matchAll(/(−?)₹(\d+(?:\.\d+)?)/g)].map((m) => Number(m[2]) * (m[1] ? -1 : 1))
+const two = (v) => [v.slice(0, 2), v.slice(2, 4)]
+const cell = (A, B, i, j) => A[i][0] * B[0][j] + A[i][1] * B[1][j]
+const prod = (A, B) => [cell(A, B, 0, 0), cell(A, B, 0, 1), cell(A, B, 1, 0), cell(A, B, 1, 1)]
+const same = (a, b) => a.length === b.length && a.every((x, i) => close(x, b[i]))
+const inner = (s) => nums(s.replace(/[A-Z]²/g, ''))
+/** Every arrangement of the letters, counted by placing each letter in turn. */
+const arrange = (() => {
+  const seen = new Map()
+  const go = (counts) => {
+    const key = counts.join()
+    if (!counts.some(Boolean)) return 1
+    if (!seen.has(key))
+      seen.set(
+        key,
+        counts.reduce(
+          (s, k, i) =>
+            k
+              ? s +
+                go(
+                  counts
+                    .with(i, k - 1)
+                    .filter(Boolean)
+                    .sort(),
+                )
+              : s,
+          0,
+        ),
+      )
+    return seen.get(key)
+  }
+  return (w) => go(Object.values([...w].reduce((o, c) => ({ ...o, [c]: (o[c] ?? 0) + 1 }), {})).sort())
+})()
+const pick = (list, k) => (k === 0 ? 1 : list < k ? 0 : pick(list - 1, k - 1) + pick(list - 1, k))
+const SQ = {
+  sin: { 30: 0.25, 45: 0.5, 60: 0.75 },
+  cos: { 30: 0.75, 45: 0.5, 60: 0.25 },
+  tan: { 30: 1 / 3, 45: 1, 60: 3 },
+}
+
+Object.assign(check, {
+  'algebraic-identities': {
+    easy: (q, a) => Number(/find (\d+)²/.exec(q)[1]) ** 2 === nums(a)[0],
+    moderate: (q, a) => nums(q)[0] * nums(q)[1] === nums(a)[0],
+    difficult: (q, a) => {
+      // Looks for whole numbers that fit, then works out ab + bc + ca from them.
+      const [s, t] = [Number(/c = (\d+)/.exec(q)[1]), Number(/c² = (\d+)/.exec(q)[1])]
+      for (let x = 1; x < s; x++)
+        for (let y = x; x + y < s; y++) {
+          const z = s - x - y
+          if (x * x + y * y + z * z === t) return x * y + y * z + z * x === nums(a)[0]
+        }
+      return false
+    },
+    boss: (q, a) => {
+      const [per, ar] = nums(q),
+        [d2, diff, l, b] = nums(a)
+      return 2 * (l + b) === per && l * b === ar && l * l + b * b === d2 && l - b === diff && diff > 0
+    },
+  },
+  'trigonometric-ratios': {
+    easy: (q, a) => {
+      const [ab, bc, ac] = nums(q)
+      return ab ** 2 + bc ** 2 === ac ** 2 && close(vals(a)[0], bc / ac)
+    },
+    moderate: (q, a) => {
+      const A = Math.atan(vals(q)[0]),
+        [s, c] = vals(a)
+      return close(s, Math.sin(A)) && close(c, Math.cos(A))
+    },
+    difficult: (q, a) => {
+      const m = [...q.matchAll(/(\d*) ?(sin|cos|tan)² (\d+)°/g)].map((x) => Number(x[1] || 1) * SQ[x[2]][x[3]])
+      return m.length === 3 && close(m[0] + m[1] - m[2], vals(a)[0])
+    },
+    boss: (q, a) => {
+      const A = Math.atan(vals(/tan A = ([\d/]+)/.exec(q)[1])[0]),
+        [m, k] = nums(/of \((.*?)\)/.exec(q)[1]),
+        [s, c] = [Math.sin(A), Math.cos(A)],
+        v = vals(a)
+      return close(v[0], s) && close(v[1], c) && close(v[2], (m * s + k * c) / (m * s - k * c), 1e-6)
+    },
+  },
+  'sectors-segments': {
+    easy: (q, a) => {
+      const [deg, R] = nums(q)
+      return close((((2 * 22) / 7) * R * deg) / 360, nums(a)[0], 1e-6)
+    },
+    moderate: (q, a) => {
+      const [R, deg] = nums(q)
+      return close(((22 / 7) * R * R * deg) / 360, nums(a)[0], 1e-6)
+    },
+    difficult: (q, a) => {
+      const [R, min] = nums(q)
+      return min < 60 && close(((22 / 7) * R * R * min) / 60, nums(a)[0], 1e-6)
+    },
+    boss: (q, a) => {
+      const [R] = nums(q),
+        c = (22 / 7) * R * R,
+        [s, seg, big] = nums(a.replace(/cm²/g, ''))
+      return close(s, c / 4) && close(seg, c / 4 - R ** 2 / 2) && close(seg + big, c)
+    },
+  },
+  'permutations-combinations': {
+    easy: (q, a) => {
+      const [b, k] = nums(q)
+      return pick(k, b) === nums(a)[0]
+    },
+    moderate: (q, a) => {
+      // Goes through the numbers one by one.
+      const [k, , m] = nums(q)
+      let c = 0
+      const go = (used, last, left) => {
+        if (!left) return void (c += last % 2 === 0)
+        for (let d = 1; d <= m; d++) if (!(used & (1 << d))) go(used | (1 << d), d, left - 1)
+      }
+      go(0, 0, k)
+      return c === nums(a)[0]
+    },
+    difficult: (q, a) => {
+      const [t, b, w, least] = nums(q)
+      // All committees, less those with too few girls.
+      let c = pick(b + w, t)
+      for (let i = 0; i < least; i++) c -= pick(w, i) * pick(b, t - i)
+      return c === nums(a)[0]
+    },
+    boss: (q, a) => {
+      const w = /word ([A-Z]+)/.exec(q)[1],
+        v = w.replace(/[^AEIOU]/g, ''),
+        [all, tog, apart] = nums(a)
+      return all === arrange(w) && tog === arrange(`${w.replace(/[AEIOU]/g, '')}*`) * arrange(v) && all - tog === apart
+    },
+  },
+  'geometric-progressions': {
+    easy: (q, a) => {
+      const [k, x, y] = nums(q)
+      let t = x
+      for (let i = 1; i < k; i++) t *= y / x
+      return close(t, nums(a)[0])
+    },
+    moderate: (q, a) => {
+      const [x, y, , t] = nums(q)
+      let v = x,
+        i = 1
+      while (v < t) {
+        v *= y / x
+        i++
+      }
+      return close(v, t) && i === nums(a)[0]
+    },
+    difficult: (q, a) => {
+      const [k, x, y] = nums(q)
+      let s = 0,
+        t = x
+      for (let i = 0; i < k; i++) {
+        s += t
+        t *= y / x
+      }
+      return close(s, nums(a)[0], 1e-9)
+    },
+    boss: (q, a) => {
+      const [i, X, j, Y, k] = nums(q),
+        [f, c, s] = nums(a)
+      let sum = 0
+      for (let e = 0; e < k; e++) sum += f * c ** e
+      return c > 0 && f * c ** (i - 1) === X && f * c ** (j - 1) === Y && sum === s
+    },
+  },
+  'straight-lines': {
+    easy: (q, a) => {
+      const [x, y, u, v] = nums(q)
+      return close((v - y) / (u - x), vals(a)[0])
+    },
+    moderate: (q, a) => {
+      const [x, y, m] = nums(q),
+        [l, r] = a.split(' = '),
+        [A, B] = coefs(l, ['x', 'y'])
+      return A * x + B * y === nums(r)[0] && close(-A / B, m)
+    },
+    difficult: (q, a) => {
+      const [x, y] = nums(q),
+        m = /line (.*) = (.*)\.$/.exec(q),
+        [A, B] = coefs(m[1], ['x', 'y']),
+        c = nums(m[2])[0],
+        // The foot of the perpendicular, then the distance to it.
+        k = (A * x + B * y - c) / (A * A + B * B)
+      return vals(a)[0] > 0 && close(Math.hypot(k * A, k * B), vals(a)[0])
+    },
+    boss: (q, a) => {
+      const [ax, ay, bx, by, cx, cy] = nums(q),
+        [eq, rest] = a.split(', altitude '),
+        [l, r] = eq.split(' = '),
+        [A, B] = coefs(l, ['x', 'y']),
+        c = nums(r)[0],
+        [h, S] = nums(rest),
+        area = Math.abs(ax * (by - cy) + bx * (cy - ay) + cx * (ay - by)) / 2
+      return (
+        area > 0 &&
+        A * bx + B * by === c &&
+        A * cx + B * cy === c &&
+        close(S, area) &&
+        close(h, (2 * area) / Math.hypot(cx - bx, cy - by))
+      )
+    },
+  },
+  matrices: {
+    easy: (q, a) => {
+      const v = nums(q),
+        [i, j] = v.slice(8)
+      return cell(two(v), two(v.slice(4)), i - 1, j - 1) === nums(a)[0]
+    },
+    moderate: (q, a) => {
+      const v = nums(q.split('find')[0]),
+        [p, k] = nums(q.split('find')[1].replace(' − ', ' '))
+      return same(
+        v.slice(0, 4).map((x, i) => p * x - k * v[i + 4]),
+        nums(a),
+      )
+    },
+    difficult: (q, a) => {
+      const v = nums(q),
+        [A, B] = [two(v), two(v.slice(4))]
+      return same([...prod(A, B), ...prod(B, A)], nums(a)) && !same(prod(A, B), prod(B, A))
+    },
+    boss: (q, a) => {
+      const v = nums(q.split('(rows')[0]),
+        A = two(v),
+        w = inner(a),
+        [p, k] = w.slice(4)
+      return (
+        same(prod(A, A), w.slice(0, 4)) &&
+        same(
+          v.map((x, i) => p * x + (i % 3 ? 0 : k)),
+          w.slice(0, 4),
+        )
+      )
+    },
+  },
+  'mole-concept': {
+    easy: (q, a) => close(nums(q)[0] / molarOf(q, formula(q)), nums(a)[0]),
+    moderate: (q, a) => Math.abs(((nums(q)[0] / molarOf(q, formula(q))) * 6.022e23) / sciNum(a) - 1) < 1e-5,
+    difficult: (q, a) => {
+      const f = /element in ([A-Z][A-Za-z₀-₉]*)/u.exec(q)[1],
+        M = molarOf(q, f)
+      return (
+        a ===
+        atoms(f)
+          .map(([e, k]) => `${e} ${((masses(q)[e] * k * 100) / M).toFixed(2)}%`)
+          .join(', ')
+      )
+    },
+    boss: (q, a) => {
+      const [gN, gH] = [Number(/(\d+) g of nitrogen/.exec(q)[1]), Number(/(\d+) g of hydrogen/.exec(q)[1])],
+        [made, left] = nums(a),
+        // Runs the reaction until one reactant is used up. Mass is conserved.
+        turns = Math.min(gN / 28, gH / 6),
+        lim = gN / 28 < gH / 6 ? 'Nitrogen' : 'Hydrogen'
+      return a.startsWith(lim) && left > 0 && close(made, turns * 34, 0.006) && close(made + left, gN + gH, 0.011)
+    },
+  },
+  solutions: {
+    easy: (q, a) => {
+      const [m, M, V] = nums(q)
+      return close(m / M / (V / 1000), nums(a)[0])
+    },
+    moderate: (q, a) => {
+      const [m, M, W] = nums(q)
+      return close(m / M / (W / 1000), nums(a)[0])
+    },
+    difficult: (q, a) => {
+      const [m, W, dT, Kf] = nums(q)
+      return close((Kf * m * 1000) / (dT * W), nums(a)[0])
+    },
+    boss: (q, a) => {
+      const [p, r, x, y] = nums(q),
+        [T, f] = nums(a),
+        pa = (p * x) / (x + y),
+        pb = (r * y) / (x + y)
+      return close(pa + pb, T) && Math.abs(pa / (pa + pb) - f) < 6e-4
+    },
+  },
+  'chemical-kinetics': {
+    // 0.693 is log 2 rounded, so allow for that and no more.
+    easy: (q, a) => Math.abs((nums(a)[0] * nums(q)[0]) / Math.LN2 - 1) < 1e-3,
+    moderate: (q, a) => {
+      const [T, m, t] = nums(q)
+      return close(m * Math.exp((-Math.LN2 * t) / T), nums(a)[0])
+    },
+    difficult: (q, a) => {
+      const [k, pc] = nums(q)
+      return Math.abs(-Math.log(1 - pc / 100) / k / nums(a)[0] - 1) < 1e-2
+    },
+    boss: (q, a) => {
+      const v = [...q.matchAll(/\[A\] = ([\d.]+) M and \[B\] = ([\d.]+) M,? (?:and|it) was ([\d.]+)/g)].map((m) =>
+          m.slice(1).map(Number),
+        ),
+        word = ['zero', 'first', 'second'],
+        m = /^(\w+) order in A, (\w+) order in B, k = (\d+) (.*)$/.exec(a),
+        [x, y] = [word.indexOf(m[1]), word.indexOf(m[2])]
+      return (
+        v.length === 3 &&
+        v.every(([A, B, rate]) => Math.abs((Number(m[3]) * A ** x * B ** y) / rate - 1) < 1e-4) &&
+        m[4] === [, 'min⁻¹', 'L mol⁻¹ min⁻¹', 'L² mol⁻² min⁻¹'][x + y]
+      )
+    },
+  },
+  'national-income': {
+    easy: (q, a) => money(q)[0] - money(q)[1] === money(a)[0],
+    moderate: (q, a) => {
+      const [G, d, t] = money(q)
+      return G === money(a)[0] + d + t
+    },
+    difficult: (q, a) => {
+      const [G, d, t, s, f] = money(q)
+      return G + f - d + s - t === money(a)[0]
+    },
+    boss: (q, a) => {
+      const [c, gov, i, x, m, d, t, f] = money(q),
+        [G, N] = money(a)
+      return G === c + gov + i + x - m && N === G + f - t - d
+    },
+  },
+  'accounting-ratios': {
+    easy: (q, a) => close(money(q)[0] / money(q)[1], nums(a)[0]),
+    moderate: (q, a) => {
+      const [A, i, p, L] = money(q)
+      return close((A - i - p) / L, nums(a)[0])
+    },
+    difficult: (q, a) => {
+      const [S, o, c] = money(q),
+        pc = Number(/(\d+)% of it/.exec(q)[1])
+      return close((S * (100 - pc)) / 100 / ((o + c) / 2), nums(a)[0])
+    },
+    boss: (q, a) => {
+      const [cap, res, debt, cl] = money(q),
+        [d, t, p] = [...a.matchAll(/([\d.]+) : 1/g)].map((m) => Number(m[1])),
+        E = cap + res,
+        off = (x, y) => Math.abs(x - y) < 0.00501
+      return off(debt / E, d) && off((E + debt + cl) / debt, t) && off(E / (E + debt + cl), p)
+    },
+  },
+  depreciation: {
+    easy: (q, a) => {
+      const [c, s] = money(q),
+        y = Number(/after (\d+) years/.exec(q)[1])
+      return money(a)[0] * y + s === c
+    },
+    moderate: (q, a) => {
+      const [c, i] = money(q),
+        p = Number(/(\d+)% a year/.exec(q)[1]),
+        y = Number(/after (\d+) years/.exec(q)[1])
+      return close((c + i) * (1 - (p * y) / 100), money(a)[0])
+    },
+    difficult: (q, a) => close(money(q)[0] * (1 - Number(/(\d+)%/.exec(q)[1]) / 100) ** 3, money(a)[0]),
+    boss: (q, a) => {
+      const [c, S] = money(q),
+        [b, d] = money(a)
+      return (
+        close(c * (1 - Number(/(\d+)%/.exec(q)[1]) / 100) ** 3, b) && close(a.includes('profit') ? b + d : b - d, S)
+      )
+    },
+  },
+})
+
 describe.each(ALL.map((x) => [`${x.id}@${x.version}`, x]))('%s', (_, gen) => {
   test.each(gen.levels)(`%s: ${SEEDS} seeds`, (d) => {
     const verify = check[gen.id]?.[d]

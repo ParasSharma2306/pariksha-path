@@ -315,5 +315,55 @@
    "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Sociology-MS.pdf"
   }
  ],
+ "past": [
+  {
+   "year": 2026,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2026/XII/Sociology.zip",
+   "file": "zip",
+   "mb": 0.8,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2026,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/marking-scheme/2026/XII/Sociology.zip",
+   "file": "zip",
+   "mb": 1.9,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2025,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2025/XII/62_Sociology.pdf",
+   "file": "pdf",
+   "mb": 0.5,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2025,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/Marking-Scheme/2025/XII/XII_039_Sociology_English_Version.pdf",
+   "file": "pdf",
+   "mb": 1.0,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2024,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2024/XII/Sociology.zip",
+   "file": "zip",
+   "mb": 1.0,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2024,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/Marking-Scheme/2024/XII/SOCIOLOGY.zip",
+   "file": "zip",
+   "mb": 6.6,
+   "checkedOn": "2026-12-23"
+  }
+ ],
  "reviewers": []
 }

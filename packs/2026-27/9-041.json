@@ -248,7 +248,48 @@
   }
  ],
  "checklists": [],
- "cards": [],
+ "cards": [
+  {
+   "id": "9-041.card-1",
+   "chapterId": "9-041.exploring-algebraic-identities",
+   "kind": "formula",
+   "front": "(a + b)²",
+   "back": "a² + 2ab + b²",
+   "reviewers": []
+  },
+  {
+   "id": "9-041.card-2",
+   "chapterId": "9-041.exploring-algebraic-identities",
+   "kind": "formula",
+   "front": "(a − b)²",
+   "back": "a² − 2ab + b²",
+   "reviewers": []
+  },
+  {
+   "id": "9-041.card-3",
+   "chapterId": "9-041.exploring-algebraic-identities",
+   "kind": "formula",
+   "front": "a² − b²",
+   "back": "(a + b)(a − b)",
+   "reviewers": []
+  },
+  {
+   "id": "9-041.card-4",
+   "chapterId": "9-041.exploring-algebraic-identities",
+   "kind": "formula",
+   "front": "(x + a)(x + b)",
+   "back": "x² + (a + b)x + ab",
+   "reviewers": []
+  },
+  {
+   "id": "9-041.card-5",
+   "chapterId": "9-041.exploring-algebraic-identities",
+   "kind": "formula",
+   "front": "(a + b + c)²",
+   "back": "a² + b² + c² + 2ab + 2bc + 2ca",
+   "reviewers": []
+  }
+ ],
  "papers": [],
  "reviewers": []
 }

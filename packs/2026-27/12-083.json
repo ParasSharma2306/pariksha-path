@@ -227,5 +227,55 @@
    "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/ComputerScience-MS.pdf"
   }
  ],
+ "past": [
+  {
+   "year": 2026,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2026/XII/Computer_Science.zip",
+   "file": "zip",
+   "mb": 1.3,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2026,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/marking-scheme/2026/XII/Computer_Science.zip",
+   "file": "zip",
+   "mb": 1.0,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2025,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2025/XII/91_COMPUTER_SCIENCE.pdf",
+   "file": "pdf",
+   "mb": 5.2,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2025,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/Marking-Scheme/2025/XII/XII_083_MS_Computer_Science.pdf",
+   "file": "pdf",
+   "mb": 0.7,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2024,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2024/XII/Computer_Science.zip",
+   "file": "zip",
+   "mb": 2.3,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2024,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/Marking-Scheme/2024/XII/Computer_Science.zip",
+   "file": "zip",
+   "mb": 0.3,
+   "checkedOn": "2026-12-23"
+  }
+ ],
  "reviewers": []
 }

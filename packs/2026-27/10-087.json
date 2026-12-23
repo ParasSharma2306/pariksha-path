@@ -269,5 +269,55 @@
    "url": "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/SocialScience-MS.pdf"
   }
  ],
+ "past": [
+  {
+   "year": 2026,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2026/X/Social_Science.zip",
+   "file": "zip",
+   "mb": 54.9,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2026,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/marking-scheme/2026/X/087_SOCIAL_SCIENCE.zip",
+   "file": "zip",
+   "mb": 36.7,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2025,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2025/X/087_Social_Science.zip",
+   "file": "zip",
+   "mb": 54.7,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2025,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/Marking-Scheme/2025/X/Social%20Science.zip",
+   "file": "zip",
+   "mb": 38.3,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2024,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2024/X/SOCIAL_SCIENCE.zip",
+   "file": "zip",
+   "mb": 40.5,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2024,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/Marking-Scheme/2024/X/Social_Science.zip",
+   "file": "zip",
+   "mb": 29.6,
+   "checkedOn": "2026-12-23"
+  }
+ ],
  "reviewers": []
 }

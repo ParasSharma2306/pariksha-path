@@ -414,5 +414,55 @@
    "url": "https://cbseacademic.nic.in/web_material/Curriculum26/SQP_MS_X/402_Information_Tech_MS.pdf"
   }
  ],
+ "past": [
+  {
+   "year": 2026,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2026/X/Information_Technology.zip",
+   "file": "zip",
+   "mb": 0.6,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2026,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/marking-scheme/2026/X/402_INFORMATION_TECHNOLOGY.zip",
+   "file": "zip",
+   "mb": 0.5,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2025,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2025/X/89_Information_Technology.pdf",
+   "file": "pdf",
+   "mb": 0.5,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2025,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/Marking-Scheme/2025/X/X_402_MS_Information_Technology.pdf",
+   "file": "pdf",
+   "mb": 0.6,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2024,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2024/X/Information_Technology.zip",
+   "file": "zip",
+   "mb": 0.4,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2024,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/Marking-Scheme/2024/X/Information_Technology.zip",
+   "file": "zip",
+   "mb": 0.5,
+   "checkedOn": "2026-12-23"
+  }
+ ],
  "reviewers": []
 }

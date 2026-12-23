@@ -242,7 +242,184 @@
    }
   }
  ],
- "cards": [],
+ "cards": [
+  {
+   "id": "11-041.card-1",
+   "chapterId": "11-041.trigonometric-functions",
+   "kind": "formula",
+   "front": "sin(x + y)",
+   "back": "sin x cos y + cos x sin y",
+   "reviewers": []
+  },
+  {
+   "id": "11-041.card-2",
+   "chapterId": "11-041.trigonometric-functions",
+   "kind": "formula",
+   "front": "sin(x − y)",
+   "back": "sin x cos y − cos x sin y",
+   "reviewers": []
+  },
+  {
+   "id": "11-041.card-3",
+   "chapterId": "11-041.trigonometric-functions",
+   "kind": "formula",
+   "front": "cos(x + y)",
+   "back": "cos x cos y − sin x sin y",
+   "reviewers": []
+  },
+  {
+   "id": "11-041.card-4",
+   "chapterId": "11-041.trigonometric-functions",
+   "kind": "formula",
+   "front": "cos(x − y)",
+   "back": "cos x cos y + sin x sin y",
+   "reviewers": []
+  },
+  {
+   "id": "11-041.card-5",
+   "chapterId": "11-041.trigonometric-functions",
+   "kind": "formula",
+   "front": "tan(x + y)",
+   "back": "(tan x + tan y)/(1 − tan x tan y)",
+   "reviewers": []
+  },
+  {
+   "id": "11-041.card-6",
+   "chapterId": "11-041.trigonometric-functions",
+   "kind": "formula",
+   "front": "tan(x − y)",
+   "back": "(tan x − tan y)/(1 + tan x tan y)",
+   "reviewers": []
+  },
+  {
+   "id": "11-041.card-7",
+   "chapterId": "11-041.trigonometric-functions",
+   "kind": "formula",
+   "front": "cot(x + y)",
+   "back": "(cot x cot y − 1)/(cot y + cot x)",
+   "reviewers": []
+  },
+  {
+   "id": "11-041.card-8",
+   "chapterId": "11-041.trigonometric-functions",
+   "kind": "formula",
+   "front": "sin 2x",
+   "back": "2 sin x cos x",
+   "reviewers": []
+  },
+  {
+   "id": "11-041.card-9",
+   "chapterId": "11-041.trigonometric-functions",
+   "kind": "formula",
+   "front": "cos 2x, using only cos x",
+   "back": "2 cos² x − 1",
+   "reviewers": []
+  },
+  {
+   "id": "11-041.card-10",
+   "chapterId": "11-041.trigonometric-functions",
+   "kind": "formula",
+   "front": "cos 2x, using only sin x",
+   "back": "1 − 2 sin² x",
+   "reviewers": []
+  },
+  {
+   "id": "11-041.card-11",
+   "chapterId": "11-041.trigonometric-functions",
+   "kind": "formula",
+   "front": "tan 2x",
+   "back": "2 tan x/(1 − tan² x)",
+   "reviewers": []
+  },
+  {
+   "id": "11-041.card-12",
+   "chapterId": "11-041.trigonometric-functions",
+   "kind": "formula",
+   "front": "sin 3x",
+   "back": "3 sin x − 4 sin³ x",
+   "reviewers": []
+  },
+  {
+   "id": "11-041.card-13",
+   "chapterId": "11-041.trigonometric-functions",
+   "kind": "formula",
+   "front": "cos 3x",
+   "back": "4 cos³ x − 3 cos x",
+   "reviewers": []
+  },
+  {
+   "id": "11-041.card-14",
+   "chapterId": "11-041.trigonometric-functions",
+   "kind": "formula",
+   "front": "tan 3x",
+   "back": "(3 tan x − tan³ x)/(1 − 3 tan² x)",
+   "reviewers": []
+  },
+  {
+   "id": "11-041.card-15",
+   "chapterId": "11-041.trigonometric-functions",
+   "kind": "formula",
+   "front": "sin x + sin y",
+   "back": "2 sin((x + y)/2) cos((x − y)/2)",
+   "reviewers": []
+  },
+  {
+   "id": "11-041.card-16",
+   "chapterId": "11-041.trigonometric-functions",
+   "kind": "formula",
+   "front": "sin x − sin y",
+   "back": "2 cos((x + y)/2) sin((x − y)/2)",
+   "reviewers": []
+  },
+  {
+   "id": "11-041.card-17",
+   "chapterId": "11-041.trigonometric-functions",
+   "kind": "formula",
+   "front": "cos x + cos y",
+   "back": "2 cos((x + y)/2) cos((x − y)/2)",
+   "reviewers": []
+  },
+  {
+   "id": "11-041.card-18",
+   "chapterId": "11-041.trigonometric-functions",
+   "kind": "formula",
+   "front": "cos x − cos y",
+   "back": "−2 sin((x + y)/2) sin((x − y)/2)",
+   "reviewers": []
+  },
+  {
+   "id": "11-041.card-19",
+   "chapterId": "11-041.limits-and-derivatives",
+   "kind": "formula",
+   "front": "Derivative of xⁿ",
+   "back": "n xⁿ⁻¹",
+   "reviewers": []
+  },
+  {
+   "id": "11-041.card-20",
+   "chapterId": "11-041.limits-and-derivatives",
+   "kind": "formula",
+   "front": "Derivative of sin x",
+   "back": "cos x",
+   "reviewers": []
+  },
+  {
+   "id": "11-041.card-21",
+   "chapterId": "11-041.limits-and-derivatives",
+   "kind": "formula",
+   "front": "Derivative of cos x",
+   "back": "−sin x",
+   "reviewers": []
+  },
+  {
+   "id": "11-041.card-22",
+   "chapterId": "11-041.limits-and-derivatives",
+   "kind": "formula",
+   "front": "Derivative of tan x",
+   "back": "sec² x",
+   "reviewers": []
+  }
+ ],
  "papers": [],
  "reviewers": []
 }

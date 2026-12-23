@@ -333,5 +333,55 @@
    "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Economics-MS.pdf"
   }
  ],
+ "past": [
+  {
+   "year": 2026,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2026/XII/Economics.zip",
+   "file": "zip",
+   "mb": 14.7,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2026,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/marking-scheme/2026/XII/Economics.zip",
+   "file": "zip",
+   "mb": 19.3,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2025,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2025/XII/ECONOMICS.zip",
+   "file": "zip",
+   "mb": 56.0,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2025,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/Marking-Scheme/2025/XII/Economics.zip",
+   "file": "zip",
+   "mb": 20.9,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2024,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2024/XII/ECONOMICS.zip",
+   "file": "zip",
+   "mb": 41.7,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2024,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/Marking-Scheme/2024/XII/Economics.zip",
+   "file": "zip",
+   "mb": 16.1,
+   "checkedOn": "2026-12-23"
+  }
+ ],
  "reviewers": []
 }

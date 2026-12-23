@@ -4,7 +4,7 @@ import { flushSync } from 'react-dom'
 export const TABS = ['today', 'syllabus', 'practice', 'progress']
 const read = () => {
   const p = location.pathname.split('/')[1]
-  return p === 'about' || TABS.includes(p) ? p : 'today'
+  return p === 'about' || (__SHOW_UNREVIEWED__ && p === 'review') || TABS.includes(p) ? p : 'today'
 }
 const root = document.documentElement
 

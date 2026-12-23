@@ -24,7 +24,7 @@ export default defineConfig({
       testMatch: ['site.spec.js', 'ai.spec.js', 'ai-test.spec.js', 'photos.spec.js', 'app.spec.js'],
       use: { ...phone, baseURL: `http://localhost:${PORT}` },
     },
-    { name: 'preview', testMatch: 'practice.spec.js', use: { ...phone, baseURL: `http://localhost:${PORT + 1}` } },
+    { name: 'preview', testMatch: ['practice.spec.js', 'review.spec.js'], use: { ...phone, baseURL: `http://localhost:${PORT + 1}` } },
   ],
   webServer: [
     { command: `npx vite preview --port ${PORT} --strictPort --bypass-lock`, port: PORT, reuseExistingServer: false },

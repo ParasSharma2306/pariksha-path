@@ -2,7 +2,7 @@ import { Suspense, useEffect, useMemo, useState } from 'react'
 import { active, logMistakes } from '../app/actions'
 import { hold } from '../app/busy'
 import { useData } from '../app/data'
-import { setNav, useBack, useNav } from '../app/nav'
+import { go, setNav, useBack, useNav } from '../app/nav'
 import { buildPaper, buildSections, decodeChallenge, paperMinutes, sectionSources, sources } from '../engine/paper'
 import { uid } from '../engine/planner'
 import { newSeed } from '../engine/rng'
@@ -117,6 +117,12 @@ export default function Practice() {
             <button onClick={() => setOpen(null)}>Not now</button>
           </div>
         </section>
+      )}
+      {__SHOW_UNREVIEWED__ && (
+        <div className="notice bad row between">
+          <p>This preview shows questions that nobody has checked yet.</p>
+          <button onClick={() => go('review')}>Check questions</button>
+        </div>
       )}
       <Now onAI={(first) => setAI(true, first)} all={!ready.length} />
       {!subjects.length ? (
@@ -277,7 +283,54 @@ function Papers({ list }) {
           </div>
         )
       })}
+      <Past list={have} />
     </section>
+  )
+}
+const KIND = { paper: 'Question papers', scheme: 'Marking schemes' }
+/** The board papers of earlier years. Closed at first, because each subject has six files. */
+function Past({ list }) {
+  const have = list.filter((s) => s.pack.past?.length)
+  if (!have.length) return null
+  const years = have.flatMap((s) => s.pack.past.map((p) => p.year))
+  return (
+    <details className="past">
+      <summary>
+        Board exam papers, {Math.min(...years)} to {Math.max(...years)}
+      </summary>
+      <p>
+        From CBSE’s site. A ZIP holds every set for that year and can be large, so use Wi-Fi. The syllabus may have
+        changed since then.
+      </p>
+      {have.map((s) => (
+        <section key={s.id} aria-label={`${s.name}, past papers`}>
+          <h3>{s.name}</h3>
+          <ul>
+            {[...new Set(s.pack.past.map((p) => p.year))].map((year) => (
+              <li key={year}>
+                <b>{year}</b>
+                <span>
+                  {s.pack.past
+                    .filter((p) => p.year === year)
+                    .map((p) => (
+                      <a key={p.kind} href={p.url} target="_blank" rel="noreferrer">
+                        {KIND[p.kind]}
+                        <span className="sr">
+                          {' '}
+                          for {s.name} {year}
+                        </span>
+                        <small>
+                          {p.file.toUpperCase()}, {p.mb < 10 ? p.mb : Math.round(p.mb)} MB
+                        </small>
+                      </a>
+                    ))}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </details>
   )
 }
 

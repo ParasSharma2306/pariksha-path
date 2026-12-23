@@ -9,20 +9,15 @@ You do not need to code to help. The most useful thing right now is **checking q
 - No accounts, ads or extra trackers.
 - AI is optional, off by default and uses the student's own key. It has fixed jobs and no open chat. Questions made by AI are never added to `questions/`, `packs/` or the generators, and always say "AI generated, not reviewed".
 
-## Check a question set (generator)
+## Check questions and cards
 
-Generators make number questions. The public site hides each one until a person signs it off.
+Follow [docs/REVIEWING.md](docs/REVIEWING.md). You step through samples on the review page, approve or report each, and download a file. The file goes in `reviews/`, and the build reads it from there.
 
-1. Run the preview, which shows unreviewed questions: `npm ci`, then `SHOW_UNREVIEWED=1 npm run dev`.
-2. Open Practice, pick the chapter and make papers at every difficulty.
-3. Work out at least 10 questions by hand. Check the wording, the answer, each step, the marks and whether it fits the CBSE syllabus.
-4. Open a **Review** issue, or add your public username to `reviewers: []` for that generator in `src/generators/`.
+- **Question sets (generators)** need one reviewer. Tests already check 5,000 papers per level against a separate calculation, so you check the wording, marks and syllabus.
+- **Cards and written questions** need two reviewers who are not the author.
+- An approval counts only for the version or the words that person saw. A report keeps the content hidden until it is changed.
 
-One reviewer is enough here, because tests already check 5,000 papers per level against a separate calculation.
-
-## Check a card or written question
-
-These need **two** reviewers who are not the author. Add your username to its `reviewers` list in `packs/` or `questions/`. The build leaves out anything with fewer than two.
+Never add a review for someone else, or for work you did not do.
 
 ## Write questions
 
@@ -40,9 +35,17 @@ Chapter ids must never change, because students' progress is stored against them
 
 ## Add a generator
 
-Look at `src/generators/maths10.js`. A generator takes a seed and a difficulty and returns a question, answer, steps and marks. Add an independent check for each level in `tests/unit/generators.test.js`. It must work the answer out from the question text, not reuse your code.
+Look at `src/generators/maths10.js`. A generator takes a seed and a difficulty and returns a question, answer, steps and marks. Add an independent check for each level in `tests/unit/generators.test.js`. It must work the answer out from the question text, not reuse your code. Then run `UPDATE_GOLDEN=1 npx vitest run tests/unit/generators.test.js` once, which freezes the new questions. No older line in `golden.json` may change.
 
 Once released, a generator never changes, or old challenge links would show different papers. To fix one, add a copy with a higher `version`.
+
+## Add a card
+
+Cards are in `cards` in each pack. If a card is an identity, a derivative or an integral, `tests/unit/cards.test.js` reads both sides and compares them for several numbers. Write new formulas so that it can read them. Other cards need an official source.
+
+## Past papers
+
+`past` in each Class 10 and 12 pack holds the board papers and marking schemes from cbse.gov.in. Add a link only after opening the file and looking at what is inside, because CBSE sometimes puts two subjects in one file.
 
 ## Before a pull request
 

@@ -387,3 +387,88 @@ export const probability12 = define(
     },
   },
 )
+
+const mul = (A, B) => A.map((row) => B[0].map((_, j) => row.reduce((s, x, k) => s + x * B[k][j], 0)))
+const square = (r, k) => [
+  [nz(r, k), nz(r, k)],
+  [nz(r, k), nz(r, k)],
+]
+export const matrices = define(
+  { id: 'matrices', version: 1, title: 'Matrices', chapters: ['12-041.matrices', '12-241.matrices'] },
+  {
+    easy(r) {
+      const A = square(r, 6),
+        B = square(r, 6),
+        i = r.int(1, 2),
+        j = r.int(1, 2),
+        [p, q] = A[i - 1],
+        [s, t] = [B[0][j - 1], B[1][j - 1]],
+        v = p * s + q * t
+      return {
+        q: `If A = ${matrix(A)} and B = ${matrix(B)} (rows in order), find the element in row ${i} and column ${j} of AB.`,
+        a: n(v),
+        wrong: near(v, [
+          A[i - 1][j - 1] * B[i - 1][j - 1],
+          p * s - q * t,
+          B[i - 1][0] * A[0][j - 1] + B[i - 1][1] * A[1][j - 1],
+        ]),
+        steps: [[`Row ${i} of A times column ${j} of B: (${n(p)})(${n(s)}) + (${n(q)})(${n(t)}) = ${n(v)}.`, 1]],
+      }
+    },
+    moderate(r) {
+      const A = square(r, 7),
+        B = square(r, 7),
+        p = r.int(2, 5),
+        q = r.int(2, 5),
+        R = A.map((row, i) => row.map((x, j) => p * x - q * B[i][j]))
+      return {
+        q: `If A = ${matrix(A)} and B = ${matrix(B)} (rows in order), find ${p}A − ${q}B.`,
+        a: matrix(R),
+        steps: [
+          [
+            `${p}A = ${matrix(A.map((x) => x.map((y) => p * y)))} and ${q}B = ${matrix(B.map((x) => x.map((y) => q * y)))}`,
+            1,
+          ],
+          [`${p}A − ${q}B = ${matrix(R)}`, 1],
+        ],
+      }
+    },
+    difficult(r) {
+      let A, B, X, Y
+      do {
+        A = square(r, 5)
+        B = square(r, 5)
+        X = mul(A, B)
+        Y = mul(B, A)
+      } while (String(X) === String(Y))
+      return {
+        q: `If A = ${matrix(A)} and B = ${matrix(B)} (rows in order), find AB and BA. Are they equal?`,
+        a: `AB = ${matrix(X)}, BA = ${matrix(Y)}, so they are not equal`,
+        steps: [
+          [`AB = ${matrix(X)}`, 1],
+          [`BA = ${matrix(Y)}`, 1],
+          ['The elements differ, so AB and BA are not equal. Multiplication of matrices is not commutative.', 1],
+        ],
+      }
+    },
+    boss(r) {
+      let A
+      do A = square(r, 5)
+      while (A[0][0] + A[1][1] === 0 || A[0][0] * A[1][1] === A[0][1] * A[1][0])
+      const [[a, b], [c, d]] = A,
+        S = mul(A, A),
+        p = a + d,
+        q = b * c - a * d
+      return {
+        q: `If A = ${matrix(A)} (rows in order), find A². Then find the numbers p and q for which A² = pA + qI, where I is the identity matrix of order 2.`,
+        a: `A² = ${matrix(S)}, p = ${n(p)}, q = ${n(q)}`,
+        steps: [
+          [`A² = A × A = ${matrix(S)}`, 2],
+          [`Compare row 1, column 2: ${n(S[0][1])} = ${n(b)}p, so p = ${n(p)}`, 1],
+          [`Compare row 1, column 1: ${n(S[0][0])} = ${n(a)}p + q, so q = ${n(q)}`, 1],
+          [`Check row 2: ${n(c)}p = ${n(S[1][0])} and ${n(d)}p + q = ${n(S[1][1])}, so both hold`, 1],
+        ],
+      }
+    },
+  },
+)

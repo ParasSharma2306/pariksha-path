@@ -246,5 +246,55 @@
    "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/History-MS.pdf"
   }
  ],
+ "past": [
+  {
+   "year": 2026,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2026/XII/History.zip",
+   "file": "zip",
+   "mb": 15.2,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2026,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/marking-scheme/2026/XII/HISTORY.zip",
+   "file": "zip",
+   "mb": 32.9,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2025,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2025/XII/HISTORY.zip",
+   "file": "zip",
+   "mb": 23.6,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2025,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/Marking-Scheme/2025/XII/History.zip",
+   "file": "zip",
+   "mb": 40.6,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2024,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2024/XII/HISTORY.zip",
+   "file": "zip",
+   "mb": 32.6,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2024,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/Marking-Scheme/2024/XII/History.zip",
+   "file": "zip",
+   "mb": 25.2,
+   "checkedOn": "2026-12-23"
+  }
+ ],
  "reviewers": []
 }

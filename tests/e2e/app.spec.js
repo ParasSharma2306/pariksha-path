@@ -225,3 +225,23 @@ test.describe('with movement allowed', () => {
     await expect(page.getByText('The 3D road is off')).toHaveCount(0)
   })
 })
+
+test('past board papers are listed by year, with their size, on official links only', async ({ page }) => {
+  await setup(page)
+  await tab(page, 'Practice')
+  const link = page.getByRole('link', { name: /^Marking schemes for Science 2026/ })
+  await expect(link).toBeHidden()
+  await page.getByText(/^Board exam papers, 2024 to 2026$/).click()
+  await expect(link).toBeVisible()
+  await expect(link).toContainText(/ZIP, \d+ MB/)
+  for (const a of await page.locator('.past a').all())
+    expect(await a.getAttribute('href')).toMatch(
+      /^https:\/\/www\.cbse\.gov\.in\/cbsenew\/(question-paper|marking-scheme)\//i,
+    )
+  await clean(page, 'past papers')
+})
+test('the public build has no review page', async ({ page }) => {
+  await page.goto('/review')
+  await expect(page.getByRole('button', { name: 'Choose subjects' })).toBeVisible()
+  await expect(page.getByText('Check questions for students')).toHaveCount(0)
+})

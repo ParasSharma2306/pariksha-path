@@ -2,6 +2,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import Ajv from 'ajv'
+import { print, readReviews } from './reviews.js'
 
 const root = path.resolve(import.meta.dirname, '..')
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'))
@@ -45,6 +46,9 @@ for (const session of fs.readdirSync(path.join(root, 'packs'))) {
     }
     for (const g of groups) if (!used.has(g)) fail(where, `group ${g} has no unit`)
     for (const c of p.cards) if (!chapterIds.has(c.chapterId)) fail(where, `card ${c.id} has unknown chapter`)
+    const past = (p.past ?? []).map((x) => `${x.year} ${x.kind}`)
+    if (new Set(past).size !== past.length) fail(where, 'the same past paper is listed twice')
+    for (const x of p.past ?? []) if (!x.url.endsWith(`.${x.file}`)) fail(where, `${x.url} is not a ${x.file} file`)
     const sources = [p.theory, ...p.other, ...p.weightGroups, ...p.units, ...p.checklists].map((x) => x.source)
     for (const s of sources) {
       if (s.status === 'verified' && (!s.url || !s.verifiedOn)) fail(where, 'a verified source needs a url and a date')
@@ -115,8 +119,26 @@ if (process.argv.includes('--update-ids'))
   fs.writeFileSync(lockPath, JSON.stringify([...locked, ...fresh].sort(), null, 1) + '\n')
 else if (fresh.length) fail('schema/ids.lock.json', `${fresh.length} new ids. Run: npm run validate -- --update-ids`)
 
+// Reviews that people sent. An old one is not a mistake: it only stops counting.
+let reviews = []
+try {
+  reviews = readReviews()
+} catch (e) {
+  fail('reviews', e.message)
+}
+const now = new Set()
+for (const p of packs.values()) for (const c of p.cards) now.add(print(c))
+const cardsIn = (list) => list.filter((x) => x.front !== undefined)
+const old = reviews.flatMap((r) => cardsIn([...r.approved, ...r.reports])).filter((x) => !now.has(print(x)))
+const open = reviews.flatMap((r) => r.reports.map((x) => ({ ...x, by: r.reviewer })))
+
 if (errors.length) {
   console.error(errors.join('\n'))
   process.exit(1)
 }
 console.log(`${packs.size} packs, ${ids.length} chapters: all valid`)
+if (reviews.length) {
+  console.log(`${reviews.length} review files, ${open.length} reports`)
+  for (const x of open) console.log(`  ${x.id} (${x.by}): ${x.note}`)
+  if (old.length) console.log(`${old.length} reviews are for cards that have changed since, so they do not count.`)
+}

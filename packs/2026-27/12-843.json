@@ -502,5 +502,47 @@
    "url": "https://cbseacademic.nic.in/web_material/Curriculum26/SQP_MS_XII/843_AI_MS.pdf"
   }
  ],
+ "past": [
+  {
+   "year": 2026,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2026/XII/Artificial_Intelligence.zip",
+   "file": "zip",
+   "mb": 0.3,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2026,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/marking-scheme/2026/XII/Artificial_Intellligence.zip",
+   "file": "zip",
+   "mb": 1.0,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2025,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2025/XII/367_Artificial_Intelligence.pdf",
+   "file": "pdf",
+   "mb": 4.6,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2025,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/Marking-Scheme/2025/XII/XII_843_MS_Artificial_Intelligence.pdf",
+   "file": "pdf",
+   "mb": 0.5,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2024,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2024/XII/Artificial_Intelligence.zip",
+   "file": "zip",
+   "mb": 2.0,
+   "checkedOn": "2026-12-23"
+  }
+ ],
  "reviewers": []
 }

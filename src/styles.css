@@ -1670,6 +1670,44 @@ section.later a {
   font-size: 0.92rem;
   color: var(--mute);
 }
+.past summary {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.past > p {
+  font-size: 0.92rem;
+  color: var(--mute);
+}
+.past h3 {
+  margin-top: 14px;
+}
+.past ul {
+  list-style: none;
+  padding: 0;
+}
+.past li {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.past li > span {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 12px;
+}
+.papers .past a {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 52px;
+}
+.past a small {
+  font-weight: 400;
+}
 /* What can be done now, one line each */
 .now {
   list-style: none;

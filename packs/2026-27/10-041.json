@@ -369,6 +369,38 @@
    "front": "Median of grouped data",
    "back": "l + ((n/2 − cf)/f) × h",
    "reviewers": []
+  },
+  {
+   "id": "10-041.card-10",
+   "chapterId": "10-041.trigonometric-identities",
+   "kind": "formula",
+   "front": "sin² A + cos² A",
+   "back": "1",
+   "reviewers": []
+  },
+  {
+   "id": "10-041.card-11",
+   "chapterId": "10-041.trigonometric-identities",
+   "kind": "formula",
+   "front": "1 + tan² A",
+   "back": "sec² A",
+   "reviewers": []
+  },
+  {
+   "id": "10-041.card-12",
+   "chapterId": "10-041.trigonometric-identities",
+   "kind": "formula",
+   "front": "1 + cot² A",
+   "back": "cosec² A",
+   "reviewers": []
+  },
+  {
+   "id": "10-041.card-13",
+   "chapterId": "10-041.trigonometric-identities",
+   "kind": "formula",
+   "front": "sec² A − tan² A",
+   "back": "1",
+   "reviewers": []
   }
  ],
  "papers": [
@@ -379,6 +411,56 @@
   {
    "label": "Marking scheme 2026-27",
    "url": "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/MathsStandard-MS.pdf"
+  }
+ ],
+ "past": [
+  {
+   "year": 2026,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2026/X/Mathematics_Standard.zip",
+   "file": "zip",
+   "mb": 61.9,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2026,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/marking-scheme/2026/X/041_MATHEMATICS_STANDARD.zip",
+   "file": "zip",
+   "mb": 22.8,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2025,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2025/X/041_Mathematics_Standard.zip",
+   "file": "zip",
+   "mb": 54.5,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2025,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/Marking-Scheme/2025/X/Math.zip",
+   "file": "zip",
+   "mb": 56.9,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2024,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2024/X/MATHEMATICS_STANDARD.zip",
+   "file": "zip",
+   "mb": 35.3,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2024,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/Marking-Scheme/2024/X/Mathematics_Standard.zip",
+   "file": "zip",
+   "mb": 23.4,
+   "checkedOn": "2026-12-23"
   }
  ],
  "blueprint": {

@@ -340,6 +340,48 @@
    "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Applied-Maths-MS.pdf"
   }
  ],
+ "past": [
+  {
+   "year": 2026,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2026/XII/Applied_Math.zip",
+   "file": "zip",
+   "mb": 0.6,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2026,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/marking-scheme/2026/XII/Applied_Mathematics.zip",
+   "file": "zip",
+   "mb": 1.1,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2025,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2025/XII/465_Applied_Mathematics.pdf",
+   "file": "pdf",
+   "mb": 4.3,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2024,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2024/XII/Applied_Mathematics.zip",
+   "file": "zip",
+   "mb": 0.5,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2024,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/Marking-Scheme/2024/XII/Applied_Math.zip",
+   "file": "zip",
+   "mb": 1.3,
+   "checkedOn": "2026-12-23"
+  }
+ ],
  "blueprint": {
   "source": {
    "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Applied-Maths-SQP.pdf",

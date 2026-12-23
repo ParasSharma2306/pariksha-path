@@ -26,6 +26,8 @@ const Palette = ready(() => import('../features/palette'))
 const Settings = ready(() => import('../features/settings'))
 const Drive = ready(() => import('../features/drive'))
 const AI = ready(() => import('../features/ai'))
+// Only in the preview build. The public build does not contain this page.
+const Review = __SHOW_UNREVIEWED__ ? ready(() => import('../features/review')) : null
 // Fetch the rest once the first screen is up, so everything opens at once.
 setTimeout(() => {
   for (const part of [Practice, Progress, Drive, Settings, Palette]) part.fetch().catch(() => {})
@@ -202,6 +204,15 @@ export function App() {
     return () => removeEventListener('keydown', key)
   }, [])
 
+  if (Review && nav.page === 'review')
+    return (
+      <main className="review">
+        <Suspense fallback={<p className="empty">Loading</p>}>
+          <Review />
+        </Suspense>
+        <Toaster />
+      </main>
+    )
   if (!state.profile.ready && nav.page !== 'about')
     return (
       <main className="setup">

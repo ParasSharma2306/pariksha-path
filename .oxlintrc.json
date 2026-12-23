@@ -10,7 +10,7 @@
     "worker": true
   },
   "globals": {
-    "__SHOW_UNREVIEWED__": "readonly"
+    "__SHOW_UNREVIEWED__": "readonly", "__SET_REVIEWS__": "readonly"
   },
   "rules": {
     "no-undef": "error",

@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
+import { readReviews, tally } from './reviews.js'
 
 const root = path.resolve(import.meta.dirname, '..')
 const packDir = path.join(root, 'packs/2026-27')
@@ -13,8 +14,10 @@ export function buildPack(file, showUnreviewed) {
   const pack = JSON.parse(fs.readFileSync(path.join(packDir, file), 'utf8'))
   const qPath = path.join(questionDir, `${pack.id}.json`)
   const questions = fs.existsSync(qPath) ? JSON.parse(fs.readFileSync(qPath, 'utf8')) : []
-  const ok = (x) => showUnreviewed || x.reviewers.length >= REVIEWS_NEEDED
-  return { ...pack, cards: pack.cards.filter(ok), questions: questions.filter(ok) }
+  const { names, held } = tally(readReviews())
+  const ok = (x) => showUnreviewed || (x.reviewers.length >= REVIEWS_NEEDED && !held(x))
+  const checked = (list) => list.map((x) => ({ ...x, reviewers: names(x) })).filter(ok)
+  return { ...pack, cards: checked(pack.cards), questions: checked(questions) }
 }
 
 /** Emits one hashed JSON file per pack and exposes a small index as `virtual:packs`. */

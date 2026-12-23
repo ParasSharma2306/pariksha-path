@@ -3,15 +3,24 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { cspPlugin } from './scripts/vite-csp.js'
 import { packsPlugin } from './scripts/vite-packs.js'
+import { readReviews, setReviews } from './scripts/reviews.js'
 
 const showUnreviewed = process.env.SHOW_UNREVIEWED === '1'
 
 export default defineConfig({
-  define: { __SHOW_UNREVIEWED__: JSON.stringify(showUnreviewed) },
+  define: {
+    __SHOW_UNREVIEWED__: JSON.stringify(showUnreviewed),
+    __SET_REVIEWS__: JSON.stringify(setReviews(readReviews())),
+  },
   build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false } },
   worker: { format: 'es' },
   plugins: [
     react(),
+    // Search engines must not list the build with unchecked questions.
+    showUnreviewed && {
+      name: 'no-index',
+      transformIndexHtml: () => [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex' }, injectTo: 'head' }],
+    },
     packsPlugin(showUnreviewed),
     cspPlugin(),
     VitePWA({

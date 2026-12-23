@@ -732,3 +732,153 @@ export const heights = define(
     },
   },
 )
+
+/** 6/10 = 3/5, but 3/5 only once. */
+const eq = (a, b) => (`${a}/${b}` === frac(a, b) ? frac(a, b) : `${a}/${b} = ${frac(a, b)}`)
+export const trigRatios = define(
+  {
+    id: 'trigonometric-ratios',
+    version: 1,
+    title: 'Trigonometric ratios',
+    chapters: ch('introduction-to-trigonometry'),
+  },
+  {
+    easy(r) {
+      const t = r.pick(TRIPLES),
+        [p, q] = r.shuffle([t[0], t[1]]),
+        h = t[2]
+      return {
+        q: `Triangle ABC is right-angled at B. AB = ${q} cm, BC = ${p} cm and AC = ${h} cm. Find sin A.`,
+        a: frac(p, h),
+        wrong: [frac(q, h), frac(p, q), frac(h, p)],
+        steps: [[`sin A = side opposite to A / hypotenuse = BC/AC = ${eq(p, h)}.`, 1]],
+      }
+    },
+    moderate(r) {
+      const t = r.pick(TRIPLES),
+        [p, q] = r.shuffle([t[0], t[1]]),
+        h = t[2]
+      return {
+        q: `If tan A = ${frac(p, q)} and A is an acute angle, find sin A and cos A.`,
+        a: `sin A = ${frac(p, h)}, cos A = ${frac(q, h)}`,
+        steps: [
+          [
+            `Take the opposite side as ${p}k and the adjacent side as ${q}k. The hypotenuse is √(${p}² + ${q}²) k = ${h}k.`,
+            1,
+          ],
+          [`sin A = ${eq(p, h)} and cos A = ${eq(q, h)}`, 1],
+        ],
+      }
+    },
+    difficult(r) {
+      const S = { 30: [1, 4], 45: [1, 2], 60: [3, 4] },
+        C = { 30: [3, 4], 45: [1, 2], 60: [1, 4] },
+        T = { 30: [1, 3], 45: [1, 1], 60: [3, 1] },
+        [i, j, k] = r.shuffle([30, 45, 60]),
+        [a, b, c] = [r.int(2, 8), r.int(2, 8), r.int(1, 6)],
+        [s, u, v] = [S[i], C[j], T[k]],
+        top = 12 * ((a * s[0]) / s[1] + (b * u[0]) / u[1] - (c * v[0]) / v[1]),
+        ans = frac(Math.round(top), 12)
+      return {
+        q: `Without a calculator, find the value of ${a} sin² ${i}° + ${b} cos² ${j}° − ${c === 1 ? '' : `${c} `}tan² ${k}°.`,
+        a: ans,
+        steps: [
+          [`sin² ${i}° = ${frac(...s)}, cos² ${j}° = ${frac(...u)}, tan² ${k}° = ${frac(...v)}`, 1],
+          [`Value = ${a} × ${frac(...s)} + ${b} × ${frac(...u)} − ${c} × ${frac(...v)}`, 1],
+          [`Value = ${ans}`, 1],
+        ],
+      }
+    },
+    boss(r) {
+      const t = r.pick(TRIPLES),
+        [p, q] = r.shuffle([t[0], t[1]]),
+        h = t[2]
+      let m = 0,
+        k = 0
+      while (!m || m * p === k * q) {
+        m = r.int(2, 9)
+        k = r.int(2, 9)
+      }
+      const g = gcd(p, q),
+        [x, y] = [p / g, q / g]
+      return {
+        q: `If tan A = ${frac(p, q)}, where A is an acute angle, find sin A, cos A and the value of (${m} sin A + ${k} cos A) / (${m} sin A − ${k} cos A).`,
+        a: `sin A = ${frac(p, h)}, cos A = ${frac(q, h)}, value = ${frac(m * x + k * y, m * x - k * y)}`,
+        steps: [
+          [`Opposite side ${p}k, adjacent side ${q}k, so the hypotenuse is ${h}k`, 1],
+          [`sin A = ${frac(p, h)} and cos A = ${frac(q, h)}`, 1],
+          [`Divide the top and the bottom by cos A: (${m} tan A + ${k}) / (${m} tan A − ${k})`, 1],
+          [`= (${m} × ${frac(p, q)} + ${k}) / (${m} × ${frac(p, q)} − ${k})`, 1],
+          [`= ${frac(m * x + k * y, m * x - k * y)}`, 1],
+        ],
+      }
+    },
+  },
+)
+
+/** Radii are multiples of 7, so that π = 22/7 divides out. */
+const sector = (r, angles) => {
+  for (;;) {
+    const R = 7 * r.int(1, 6),
+      deg = r.pick(angles)
+    if ((44 * R * R * deg * 10) % (7 * 360) === 0 && (44 * R * deg * 10) % (7 * 360) === 0) return [R, deg]
+  }
+}
+export const circleAreas = define(
+  { id: 'sectors-segments', version: 1, title: 'Sectors and segments', chapters: ch('areas-related-to-circles') },
+  {
+    easy(r) {
+      const [R, deg] = sector(r, [30, 36, 45, 60, 72, 90, 120, 180]),
+        L = (44 * R * deg) / (7 * 360),
+        u = (x) => `${n(x)} cm`
+      return {
+        q: `Find the length of the arc that subtends an angle of ${deg}° at the centre of a circle of radius ${R} cm. (Take π = 22/7.)`,
+        a: u(L),
+        wrong: near(L, [L / 2, (L * R) / 2, L * 2], u),
+        steps: [[`Length = (${deg}/360) × 2 × (22/7) × ${R} = ${n(L)} cm.`, 1]],
+      }
+    },
+    moderate(r) {
+      const [R, deg] = sector(r, [30, 36, 45, 60, 72, 90, 120]),
+        A = (22 * R * R * deg) / (7 * 360)
+      return {
+        q: `Find the area of a sector of a circle of radius ${R} cm if its angle is ${deg}°. (Take π = 22/7.)`,
+        a: `${n(A)} cm²`,
+        steps: [
+          [`Area = (${deg}/360) × (22/7) × ${R}²`, 1],
+          [`Area = ${n(A)} cm²`, 1],
+        ],
+      }
+    },
+    difficult(r) {
+      const [R, deg] = sector(r, [30, 60, 90, 120, 150, 180, 210]),
+        A = (22 * R * R * deg) / (7 * 360)
+      return {
+        q: `The minute hand of a clock is ${R} cm long. Find the area it sweeps in ${deg / 6} minutes. (Take π = 22/7.)`,
+        a: `${n(A)} cm²`,
+        steps: [
+          [`The minute hand turns 360° in 60 minutes, so it turns ${deg}° in ${deg / 6} minutes`, 1],
+          [`Area = (${deg}/360) × (22/7) × ${R}²`, 1],
+          [`Area = ${n(A)} cm²`, 1],
+        ],
+      }
+    },
+    boss(r) {
+      const R = 7 * r.int(1, 8),
+        all = (22 * R * R) / 7,
+        s = all / 4,
+        t = (R * R) / 2
+      return {
+        q: `A chord of a circle of radius ${R} cm subtends a right angle at the centre. Find the areas of the minor sector, the minor segment and the major segment. (Take π = 22/7.)`,
+        a: `Minor sector ${n(s)} cm², minor segment ${n(s - t)} cm², major segment ${n(all - s + t)} cm²`,
+        steps: [
+          [`Minor sector = (90/360) × (22/7) × ${R}² = ${n(s)} cm²`, 1],
+          [`Triangle formed by the two radii and the chord = ½ × ${R} × ${R} = ${n(t)} cm²`, 1],
+          [`Minor segment = ${n(s)} − ${n(t)} = ${n(s - t)} cm²`, 1],
+          [`Whole circle = (22/7) × ${R}² = ${n(all)} cm²`, 1],
+          [`Major segment = ${n(all)} − ${n(s - t)} = ${n(all - s + t)} cm²`, 1],
+        ],
+      }
+    },
+  },
+)

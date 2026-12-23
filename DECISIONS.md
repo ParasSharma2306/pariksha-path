@@ -24,3 +24,13 @@ A short log of choices made while finishing the app, so they can be questioned l
 - **The browser is asked to keep the data** (`navigator.storage.persist`) from the second day of use, because some browsers show a question.
 - **3D road:** measured with our own clock, because GSAP reports a frame longer than half a second as a short one, so the slowest phones were never caught.
 - **Measured** on a pretend phone (360x640, 6 times slower, 1.6 Mbit/s, 150 ms delay): first paint 1.3 s, no layout shift, longest task 79 ms, tabs change in 25 to 60 ms. A real cheap phone has not been tried.
+
+## Content and reviews (December 2026)
+
+- **A review is a file in `reviews/`,** not an edit to the code. The person who checked makes it, the owner commits it, and the build counts it. An approval is tied to the exact version or words, so later changes cancel it.
+- **A report beats an approval.** One report hides the content until it is changed or the owner removes the report.
+- **Three samples at each level,** 12 in all, chosen at random for each reviewer. This keeps the old rule of at least 10 by hand.
+- **The review page is only in the preview build,** which also tells search engines to stay away. `check:dist` fails if the page gets into the public build.
+- **Twelve new question sets**, only where a second calculation can start from the printed question. Topics were checked against the 2026-27 syllabus. For example, Class 10 segments use only a right angle, because CBSE limits the angles. Standard electrode potentials were left out, because they would be data we had not checked.
+- **Fifty-five new cards,** all identities, derivatives and integrals. A test reads the words on the card and compares both sides with numbers, so a wrong sign fails the build. They still need two people.
+- **Past papers link to CBSE's own files.** Each of the 171 was opened on 23 December 2026, and the file names inside each ZIP were read. The size is shown because some are over 100 MB. The second board exam and the compartment papers are left out to keep the list short.

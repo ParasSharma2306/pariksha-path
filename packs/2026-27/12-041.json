@@ -284,6 +284,166 @@
    "front": "Projection of a on b",
    "back": "(a · b) / |b|",
    "reviewers": []
+  },
+  {
+   "id": "12-041.card-4",
+   "chapterId": "12-041.continuity-and-differentiability",
+   "kind": "formula",
+   "front": "Derivative of sin⁻¹ x",
+   "back": "1/√(1 − x²)",
+   "reviewers": []
+  },
+  {
+   "id": "12-041.card-5",
+   "chapterId": "12-041.continuity-and-differentiability",
+   "kind": "formula",
+   "front": "Derivative of cos⁻¹ x",
+   "back": "−1/√(1 − x²)",
+   "reviewers": []
+  },
+  {
+   "id": "12-041.card-6",
+   "chapterId": "12-041.continuity-and-differentiability",
+   "kind": "formula",
+   "front": "Derivative of tan⁻¹ x",
+   "back": "1/(1 + x²)",
+   "reviewers": []
+  },
+  {
+   "id": "12-041.card-7",
+   "chapterId": "12-041.continuity-and-differentiability",
+   "kind": "formula",
+   "front": "Derivative of log x",
+   "back": "1/x",
+   "reviewers": []
+  },
+  {
+   "id": "12-041.card-8",
+   "chapterId": "12-041.continuity-and-differentiability",
+   "kind": "formula",
+   "front": "Derivative of sec x",
+   "back": "sec x tan x",
+   "reviewers": []
+  },
+  {
+   "id": "12-041.card-9",
+   "chapterId": "12-041.continuity-and-differentiability",
+   "kind": "formula",
+   "front": "Derivative of cosec x",
+   "back": "−cosec x cot x",
+   "reviewers": []
+  },
+  {
+   "id": "12-041.card-10",
+   "chapterId": "12-041.continuity-and-differentiability",
+   "kind": "formula",
+   "front": "Derivative of cot x",
+   "back": "−cosec² x",
+   "reviewers": []
+  },
+  {
+   "id": "12-041.card-11",
+   "chapterId": "12-041.integrals",
+   "kind": "formula",
+   "front": "∫ tan x dx",
+   "back": "log |sec x| + C",
+   "reviewers": []
+  },
+  {
+   "id": "12-041.card-12",
+   "chapterId": "12-041.integrals",
+   "kind": "formula",
+   "front": "∫ cot x dx",
+   "back": "log |sin x| + C",
+   "reviewers": []
+  },
+  {
+   "id": "12-041.card-13",
+   "chapterId": "12-041.integrals",
+   "kind": "formula",
+   "front": "∫ sec x dx",
+   "back": "log |sec x + tan x| + C",
+   "reviewers": []
+  },
+  {
+   "id": "12-041.card-14",
+   "chapterId": "12-041.integrals",
+   "kind": "formula",
+   "front": "∫ cosec x dx",
+   "back": "log |cosec x − cot x| + C",
+   "reviewers": []
+  },
+  {
+   "id": "12-041.card-15",
+   "chapterId": "12-041.integrals",
+   "kind": "formula",
+   "front": "∫ 1/(x² + a²) dx",
+   "back": "(1/a) tan⁻¹(x/a) + C",
+   "reviewers": []
+  },
+  {
+   "id": "12-041.card-16",
+   "chapterId": "12-041.integrals",
+   "kind": "formula",
+   "front": "∫ 1/(x² − a²) dx",
+   "back": "(1/(2a)) log |(x − a)/(x + a)| + C",
+   "reviewers": []
+  },
+  {
+   "id": "12-041.card-17",
+   "chapterId": "12-041.integrals",
+   "kind": "formula",
+   "front": "∫ 1/(a² − x²) dx",
+   "back": "(1/(2a)) log |(a + x)/(a − x)| + C",
+   "reviewers": []
+  },
+  {
+   "id": "12-041.card-18",
+   "chapterId": "12-041.integrals",
+   "kind": "formula",
+   "front": "∫ 1/√(a² − x²) dx",
+   "back": "sin⁻¹(x/a) + C",
+   "reviewers": []
+  },
+  {
+   "id": "12-041.card-19",
+   "chapterId": "12-041.integrals",
+   "kind": "formula",
+   "front": "∫ 1/√(x² + a²) dx",
+   "back": "log |x + √(x² + a²)| + C",
+   "reviewers": []
+  },
+  {
+   "id": "12-041.card-20",
+   "chapterId": "12-041.integrals",
+   "kind": "formula",
+   "front": "∫ 1/√(x² − a²) dx",
+   "back": "log |x + √(x² − a²)| + C",
+   "reviewers": []
+  },
+  {
+   "id": "12-041.card-21",
+   "chapterId": "12-041.integrals",
+   "kind": "formula",
+   "front": "∫ √(a² − x²) dx",
+   "back": "(x/2) √(a² − x²) + (a²/2) sin⁻¹(x/a) + C",
+   "reviewers": []
+  },
+  {
+   "id": "12-041.card-22",
+   "chapterId": "12-041.integrals",
+   "kind": "formula",
+   "front": "∫ √(x² + a²) dx",
+   "back": "(x/2) √(x² + a²) + (a²/2) log |x + √(x² + a²)| + C",
+   "reviewers": []
+  },
+  {
+   "id": "12-041.card-23",
+   "chapterId": "12-041.integrals",
+   "kind": "formula",
+   "front": "∫ √(x² − a²) dx",
+   "back": "(x/2) √(x² − a²) − (a²/2) log |x + √(x² − a²)| + C",
+   "reviewers": []
   }
  ],
  "papers": [
@@ -294,6 +454,56 @@
   {
    "label": "Marking scheme 2026-27",
    "url": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Maths-MS.pdf"
+  }
+ ],
+ "past": [
+  {
+   "year": 2026,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2026/XII/Mathematics.zip",
+   "file": "zip",
+   "mb": 13.3,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2026,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/marking-scheme/2026/XII/Mathematics.zip",
+   "file": "zip",
+   "mb": 28.0,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2025,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2025/XII/MATHEMATICS.zip",
+   "file": "zip",
+   "mb": 73.8,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2025,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/Marking-Scheme/2025/XII/Math.zip",
+   "file": "zip",
+   "mb": 50.7,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2024,
+   "kind": "paper",
+   "url": "https://www.cbse.gov.in/cbsenew/question-paper/2024/XII/MATHEMATICS.zip",
+   "file": "zip",
+   "mb": 45.9,
+   "checkedOn": "2026-12-23"
+  },
+  {
+   "year": 2024,
+   "kind": "scheme",
+   "url": "https://www.cbse.gov.in/cbsenew/Marking-Scheme/2024/XII/Mathematics.zip",
+   "file": "zip",
+   "mb": 26.1,
+   "checkedOn": "2026-12-23"
   }
  ],
  "blueprint": {

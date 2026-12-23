@@ -32,6 +32,9 @@ const code = files.filter((f) => f.endsWith('.js'))
 if (code.some((f) => read(f).includes('Preview build. These questions may be unreviewed')))
   problems.push('This is a preview build with unreviewed questions. Run "npm run build" instead.')
 
+if (code.some((f) => read(f).includes('Check questions for students')))
+  problems.push('The review page is in the public build')
+
 // First load: the page, plus every script, style and font it names directly.
 const html = read('index.html')
 const first = [
