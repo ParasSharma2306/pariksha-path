@@ -153,7 +153,7 @@ export default {
         say: 'Before you pay',
         list: [
           'An adult who owns the account must pay, with their own card.',
-          'You buy credit first. The Billing page shows the smallest amount. We could not find it on a public page.',
+          'You buy credit first, at least $5.',
           'Tax is added. Your bank may charge extra for paying in dollars.',
           'Credit ends one year after you buy it.',
           'There are no refunds. Buy the smallest amount.',
@@ -169,8 +169,8 @@ export default {
       },
       {
         say: 'Pay on the real page',
-        text: 'Enter the smallest amount and confirm. We never show a practice screen for card details, and Pariksha Path never asks for them.',
-        check: 'Claude Console: the “Buy credits” form and its smallest amount',
+        text: 'Enter $5, the smallest amount, and confirm. We never show a practice screen for card details, and Pariksha Path never asks for them.',
+        check: 'Claude Console: the “Buy credits” form',
         source: PAY,
       },
       {

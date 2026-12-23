@@ -224,12 +224,7 @@ export function Make({ onMade }) {
             />
             {sight.why ? (
               <p className="why">
-                <small>To write on paper: {sight.why}</small>{' '}
-                {p && (
-                  <button type="button" className="ghost" onClick={setUpKey}>
-                    {sight.fix}
-                  </button>
-                )}
+                <small>To write on paper: {sight.why}</small>
               </p>
             ) : (
               <small>

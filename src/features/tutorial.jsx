@@ -10,7 +10,6 @@ const LOAD = {
   anthropic: () => import('../ai/tutorials/anthropic'),
   openai: () => import('../ai/tutorials/openai'),
   google: () => import('../ai/tutorials/google'),
-  groq: () => import('../ai/tutorials/groq'),
   shared: () => import('../ai/tutorials/shared'),
 }
 /** The tutorials for one provider, in order: [id, tutorial, date checked]. Null while loading. */

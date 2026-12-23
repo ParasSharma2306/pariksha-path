@@ -143,33 +143,6 @@ const API = {
       }
     },
   },
-  groq: {
-    path: () => '/openai/v1/chat/completions',
-    effort: 'low',
-    headers: (key) => ({ authorization: `Bearer ${key}` }),
-    // This model reads text only, so images are never sent to it.
-    body: (model, { system, text, schema, max, effort }) => ({
-      model,
-      messages: [
-        { role: 'system', content: system },
-        { role: 'user', content: text },
-      ],
-      max_completion_tokens: max,
-      reasoning_effort: effort,
-      include_reasoning: false,
-      ...(schema && { response_format: { type: 'json_schema', json_schema: { name: 'reply', strict: true, schema } } }),
-    }),
-    read: (r) => {
-      const c = r.choices?.[0]
-      return {
-        text: c?.message?.content ?? '',
-        refused: false,
-        cut: c?.finish_reason === 'length',
-        input: r.usage?.prompt_tokens,
-        output: r.usage?.completion_tokens,
-      }
-    },
-  },
 }
 
 /** Turns a job into a request. Without its own `effort`, a job gets the lowest one. */
@@ -199,8 +172,7 @@ export function problem(p, status, json) {
     says = String(e.message ?? '')
   if (/credit_balance_exhausted|billing_error/.test(code) || status === 402 || /credit balance/i.test(says))
     return 'credit'
-  if (/spend_limit|usage_limit|blocked_api_access/.test(code) || /specified API usage limits/i.test(says))
-    return 'spend'
+  if (/spend_limit|usage_limit/.test(code) || /specified API usage limits/i.test(says)) return 'spend'
   if (/insufficient_quota/.test(code)) return 'credit'
   if (/CORS requests are not allowed|User location is not supported/i.test(says)) return 'blocked'
   if (/anthropic-workspace-id/.test(says)) return 'workspace'

@@ -26,39 +26,35 @@ const ok = {
     candidates: [{ content: { parts: [{ text: 'x', thought: true }, { text: 'Hi' }] }, finishReason: 'STOP' }],
     usageMetadata: { promptTokenCount: 8, candidatesTokenCount: 6 },
   },
-  groq: {
-    choices: [{ message: { content: 'Hi' }, finish_reason: 'stop' }],
-    usage: { prompt_tokens: 8, completion_tokens: 6 },
-  },
 }
 const answer = (status, json) => vi.fn(async () => new Response(JSON.stringify(json), { status }))
 beforeEach(() => vi.stubGlobal('navigator', { onLine: true }))
 afterEach(() => vi.unstubAllGlobals())
 
-test('the provider file is complete, and only the two paid companies are recommended', () => {
-  expect(PROVIDERS.filter((p) => p.recommended).map((p) => p.id)).toEqual(['anthropic', 'openai'])
+test('the provider file is complete, and only the free one is recommended', () => {
+  expect(PROVIDERS.filter((p) => p.recommended).map((p) => p.id)).toEqual(['google'])
+  expect(PROVIDERS.filter((p) => p.free).map((p) => p.id)).toEqual(['google'])
   expect(PROVIDERS.map((p) => [p.company, p.model])).toEqual([
+    ['Google', 'gemini-3.1-flash-lite'],
     ['Anthropic', 'claude-haiku-5-5'],
     ['OpenAI', 'gpt-6-luna'],
-    ['Google', 'gemini-3.1-flash-lite'],
-    ['Groq', 'openai/gpt-oss-20b'],
   ])
   for (const p of PROVIDERS) {
     expect(p.checked).toMatch(/^\d{4}-\d\d-\d\d$/)
     for (const url of Object.values(p.links)) expect(url).toMatch(/^https:\/\//)
   }
-  expect(PROVIDERS.map((p) => answersFor(p))).toEqual([13000, 13000, 4500, 14000])
+  expect(PROVIDERS.map((p) => answersFor(p))).toEqual([4500, 13000, 13000])
 })
 test('under 18, only providers whose terms allow it are offered, and nobody is offered one before answering', () => {
   const shown = (adult) => PROVIDERS.filter((p) => allowed(p, adult)).map((p) => p.id)
   expect(shown(null)).toEqual([])
   expect(shown(false)).toEqual(['openai'])
-  expect(shown(true)).toEqual(['anthropic', 'openai', 'google', 'groq'])
+  expect(shown(true)).toEqual(['google', 'anthropic', 'openai'])
 })
 test('saved AI settings keep only allowed keys', () => {
   const keys = Object.fromEntries(PROVIDERS.map((p) => [p.id, KEY]))
-  expect(Object.keys(clean({ adult: true, using: 'groq', keys }).keys)).toHaveLength(4)
-  expect(clean({ adult: false, using: 'groq', keys })).toMatchObject({ using: 'openai', keys: { openai: KEY } })
+  expect(Object.keys(clean({ adult: true, using: 'google', keys }).keys)).toHaveLength(3)
+  expect(clean({ adult: false, using: 'google', keys })).toMatchObject({ using: 'openai', keys: { openai: KEY } })
   expect(clean({ using: 'openai', keys })).toEqual({
     adult: null,
     using: null,
@@ -83,7 +79,6 @@ test('the key goes in a header only, and each request is short with little reaso
   expect(body('anthropic')).toMatchObject({ thinking: { type: 'disabled' }, output_config: { effort: 'low' } })
   expect(body('openai')).toMatchObject({ reasoning: { effort: 'none' }, store: false })
   expect(body('google').generationConfig.thinkingConfig).toEqual({ thinkingLevel: 'MINIMAL' })
-  expect(body('groq')).toMatchObject({ reasoning_effort: 'low', include_reasoning: false })
 })
 test('a prompt holds the question, marks, scheme and answer, and nothing else about the student', () => {
   const full = { ...ask, name: 'Asha', progress: 88 }
@@ -155,10 +150,8 @@ test('each kind of failure is named', async () => {
     ['google', 400, { error: { status: 'INVALID_ARGUMENT', details: [{ reason: 'API_KEY_INVALID' }] } }, 'key'],
     ['google', 402, { error: {} }, 'credit'],
     ['google', 429, { error: { status: 'RESOURCE_EXHAUSTED' } }, 'limit'],
-    ['groq', 401, { error: { code: 'invalid_api_key' } }, 'key'],
-    ['groq', 400, { error: { code: 'blocked_api_access' } }, 'spend'],
-    ['groq', 413, { error: {} }, 'long'],
-    ['groq', 418, null, 'other'],
+    ['google', 413, { error: {} }, 'long'],
+    ['google', 418, null, 'other'],
   ]
   for (const [id, status, json, kind] of cases) {
     expect([id, status, problem(provider(id), status, json)]).toEqual([id, status, kind])
@@ -192,10 +185,20 @@ test('each kind of failure is named', async () => {
 test('Markdown marks are removed and maths is left alone', () => {
   expect(plain('## Steps\n**Step 1** 2 * 3 * 4 = 24\n\n\n\nEnd ')).toBe('Steps\nStep 1 2 * 3 * 4 = 24\n\nEnd')
 })
-test('the content policy allows this site, the statistics and the four providers only', () => {
+test('the content policy allows this site, the statistics and the three providers only', () => {
   const p = policy('<script>a()</script><style>b{}</style>')
   expect(p.match(/connect-src ([^;]+)/)[1].split(' ')).toEqual(["'self'", 'https://umami.parassharma.in', ...HOSTS])
   expect(p).not.toMatch(/unsafe-|\*/)
+})
+test('the factsheet and the README name the same models and prices as the app', () => {
+  const sheet = fs.readFileSync('docs/MODELS.md', 'utf8'),
+    readme = fs.readFileSync('README.md', 'utf8')
+  for (const p of PROVIDERS)
+    for (const doc of [sheet, readme]) {
+      expect(doc).toContain(`\`${p.model}\``)
+      expect(doc, p.name).toContain(`$${p.price.input.toFixed(2)} / $${p.price.output.toFixed(2)}`)
+      expect(doc, p.name).toContain(answersFor(p).toLocaleString('en-IN'))
+    }
 })
 test('no file that handles keys logs anything', () => {
   for (const f of ['ai/call.js', 'ai/keys.js', 'features/ai.jsx', 'features/ai-buttons.jsx'])

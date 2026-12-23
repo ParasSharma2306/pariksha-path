@@ -6,7 +6,7 @@ const hash = (s) => `'sha256-${crypto.createHash('sha256').update(s).digest('bas
 const inside = (html, tag) =>
   [...html.matchAll(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`, 'g'))].map((m) => hash(m[1]))
 
-/** This site, the statistics server and the four AI providers. Nothing else can be loaded or contacted. */
+/** This site, the statistics server and the three AI providers. Nothing else can be loaded or contacted. */
 export const policy = (html) =>
   [
     `default-src 'none'`,

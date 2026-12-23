@@ -1,12 +1,12 @@
 /**
- * Runs the same 20 questions through all four AI models, with your own keys, on your own computer.
+ * Runs the same 20 questions through all three AI models, with your own keys, on your own computer.
  *
  *   node scripts/compare-ai.mjs                 the settings the app uses
  *   node scripts/compare-ai.mjs --effort low    a little more reasoning, to compare
  *
  * It asks for each key without showing it. Press Enter to skip a company. A key already in ANTHROPIC_API_KEY,
- * OPENAI_API_KEY, GEMINI_API_KEY or GROQ_API_KEY is used from there. Keys are never saved or printed.
- * Each company should cost less than $0.02. Groq takes about 3 minutes because of its free limit.
+ * OPENAI_API_KEY or GEMINI_API_KEY is used from there. Keys are never saved or printed.
+ * Each company should cost less than $0.02. Gemini takes about 2 minutes, to stay inside its free limit.
  * The answers go to ai-comparison.md, which git ignores.
  */
 import fs from 'node:fs'
@@ -14,9 +14,9 @@ import { plain, problem, read, request } from '../src/ai/call.js'
 import { answersFor, cost, PROVIDERS } from '../src/ai/providers.js'
 import { marksIn, QUESTIONS, score } from './compare-ai-questions.js'
 
-const ENV = { anthropic: 'ANTHROPIC_API_KEY', openai: 'OPENAI_API_KEY', google: 'GEMINI_API_KEY', groq: 'GROQ_API_KEY' }
+const ENV = { anthropic: 'ANTHROPIC_API_KEY', openai: 'OPENAI_API_KEY', google: 'GEMINI_API_KEY' }
 /** Free plans allow few requests a minute, so leave a gap. */
-const GAP = { google: 4500, groq: 7000 }
+const GAP = { google: 4500 }
 const flag = process.argv.indexOf('--effort'),
   effort = flag > 0 ? process.argv[flag + 1] : undefined
 if (flag > 0 && !['low', 'medium', 'high'].includes(effort)) {

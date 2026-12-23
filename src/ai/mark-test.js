@@ -70,10 +70,7 @@ export async function markTest({ doc, change, ask, able, picture }) {
     const batch = nextToMark(doc(), bad ? 1 : able.mark)
     if (!batch.length) return null
     const answers = doc().answers,
-      drawn =
-        batch.length === 1 && able.images && batch[0].points.some((p) => p.diagram)
-          ? (answers[batch[0].n].drawn ?? [])
-          : [],
+      drawn = batch.length === 1 && batch[0].points.some((p) => p.diagram) ? (answers[batch[0].n].drawn ?? []) : [],
       images = []
     for (const id of drawn.slice(0, 3)) {
       const data = await picture(id),

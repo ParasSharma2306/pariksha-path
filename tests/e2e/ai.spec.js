@@ -8,9 +8,8 @@ const REPLY = {
   anthropic: (text) => ({ content: [{ type: 'text', text }], stop_reason: 'end_turn' }),
   openai: (text) => ({ output: [{ type: 'message', content: [{ type: 'output_text', text }] }] }),
   google: (text) => ({ candidates: [{ content: { parts: [{ text }] }, finishReason: 'STOP' }] }),
-  groq: (text) => ({ choices: [{ message: { content: text }, finish_reason: 'stop' }] }),
 }
-/** Stands in for all four companies. Nothing in these tests reaches the internet. */
+/** Stands in for all three companies. Nothing in these tests reaches the internet. */
 async function mock(context, reply = (id) => ({ json: REPLY[id]('Marks: 1 out of 2\n<b>Step 1</b> is right.') })) {
   const seen = []
   for (const p of PROVIDERS)
@@ -81,21 +80,22 @@ test('nothing is chosen for you, and under 18 only allowed providers are shown',
   await expect(box(page).locator('.providers')).toHaveCount(0)
   await box(page).getByRole('radio', { name: 'I’m under 18' }).check()
   await expect(box(page).locator('.providers button b')).toHaveText(['ChatGPT'])
-  await expect(box(page)).not.toContainText(/Claude|Google|Groq|Anthropic/)
+  await expect(box(page)).not.toContainText(/Claude|Gemini|Google|Anthropic|Recommended/)
   await clean(page, 'AI setup, under 18')
   await box(page).getByRole('radio', { name: 'I am 18 or older' }).check()
-  await expect(box(page).locator('.providers button b')).toHaveText(['Claude', 'ChatGPT', 'Google AI Studio', 'Groq'])
+  await expect(box(page).locator('.providers button b')).toHaveText(['Gemini', 'Claude', 'ChatGPT'])
   await expect(box(page).locator('.providers [aria-pressed="true"]')).toHaveCount(0)
   await expect(
-    box(page).locator('.providers button', { hasText: 'Recommended: good quality for the price' }),
-  ).toHaveText([/^Claude/, /^ChatGPT/])
+    box(page).locator('.providers button', { hasText: 'Recommended: free, within a daily limit' }),
+  ).toHaveText([/^Gemini/])
   await expect(box(page)).toContainText('Claude Pro and ChatGPT Plus do not include API use.')
   const [a, b] = await box(page)
-    .locator('.providers button')
+    .getByRole('group', { name: 'Paid' })
+    .getByRole('button')
     .evaluateAll((l) => l.map((x) => x.getBoundingClientRect()).map((r) => [r.top, r.width, r.height]))
   expect(a).toEqual(b)
   await box(page)
-    .getByRole('button', { name: /^Google/ })
+    .getByRole('button', { name: /^Gemini/ })
     .click()
   await expect(box(page)).toContainText('Google may use what you send to improve its products')
   // Axe skips what is scrolled out of view, so look at the chosen company while it is on the screen.
@@ -127,7 +127,7 @@ test('each provider answers, as plain text, and gets only the question and answe
     await expect(box(page).locator('.reply')).toContainText(`${p.company}, ${p.model}`)
     await expect(box(page).getByText('AI can be wrong.')).toBeVisible()
   }
-  await expect(box(page).getByText('Groq: 4 requests today from this device')).toBeVisible()
+  await expect(box(page).getByText('ChatGPT: 3 requests today from this device')).toBeVisible()
   await clean(page, 'AI answer')
   expect(seen.map((x) => x.id)).toEqual(PROVIDERS.map((p) => p.id))
   for (const x of seen) {
@@ -191,12 +191,33 @@ test('saying you are under 18 deletes keys that need an adult', async ({ page, c
   await mock(context)
   await setup(page)
   await open(page)
-  await addKey(page, 'Groq')
+  await addKey(page, 'Gemini')
   await box(page).getByRole('button', { name: 'Key and provider' }).click()
   await box(page).getByRole('radio', { name: 'I’m under 18' }).check()
   expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain(KEY)
   await box(page).getByRole('button', { name: 'Back to the question' }).click()
   await expect(box(page).getByRole('button', { name: /^Ask / })).toHaveCount(0)
+})
+test('a saved key for a company the app no longer offers is deleted', async ({ page }) => {
+  await setup(page)
+  // The first save has to be on the device before the page is opened again.
+  await page.waitForTimeout(600)
+  await page.evaluate((key) => {
+    const ai = {
+      adult: true,
+      using: 'gone',
+      keys: { gone: key, google: 'kept-key' },
+      seen: {},
+      used: { day: '', n: 0 },
+    }
+    localStorage.setItem('pariksha-ai', JSON.stringify(ai))
+  }, KEY)
+  await page.reload()
+  await open(page)
+  await expect(box(page).getByRole('button', { name: 'Ask Gemini' })).toBeVisible()
+  const kept = await page.evaluate(() => localStorage.getItem('pariksha-ai'))
+  expect(kept).not.toContain(KEY)
+  expect(kept).toContain('kept-key')
 })
 test('failures are explained, and a limit offers another way', async ({ page, context }) => {
   let now = { status: 401, json: { error: { type: 'authentication_error' } } }
@@ -227,7 +248,7 @@ test('failures are explained, and a limit offers another way', async ({ page, co
   await page.goBack()
   await expect(box(page).getByPlaceholder('Type or paste one question')).toHaveValue('Find the HCF of 12 and 18.')
 })
-test('the page can only contact this site, the statistics and the four providers', async ({ page }) => {
+test('the page can only contact this site, the statistics and the three providers', async ({ page }) => {
   await page.goto('/')
   const policy = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content')
   for (const h of HOSTS) expect(policy).toContain(h)
@@ -309,15 +330,16 @@ test('tutorials work offline, and under 18 only for the provider that is allowed
   await sim(page).getByRole('button', { name: 'Add payment details' }).click()
   await expect(box(page)).toContainText('We could not see this page ourselves')
   await clean(page, 'tutorial text')
-  await expect(box(page)).not.toContainText(/Claude|Google|Groq/)
+  await expect(box(page)).not.toContainText(/Claude|Gemini|Google/)
 })
 test('the arrow appears after a pause, and at once when nothing may move', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await learn(page, 'Groq', /^Create a free key/)
+  await learn(page, 'Gemini', /^Create a free key/)
   await expect(sim(page)).toBeVisible()
   expect(await sim(page).getAttribute('data-waiting')).toBe(null)
   await expect(sim(page)).toHaveAttribute('data-waiting', 'true', { timeout: 6000 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await sim(page).getByRole('button', { name: 'API Keys' }).click()
+  await sim(page).getByRole('button', { name: 'Create API key' }).click()
+  await box(page).getByRole('button', { name: 'Next', exact: true }).click()
   await expect(sim(page)).toHaveAttribute('data-waiting', 'true', { timeout: 1000 })
 })

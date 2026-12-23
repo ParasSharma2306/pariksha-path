@@ -76,18 +76,17 @@ test('pages of a PDF are counted, also in newer files, and bad files are named',
     ])
   expect(await count({ buffer: file })).toEqual({ count: 7 })
 })
-test('each company gets a PDF in its own form, and one that reads only text gets neither', () => {
+test('each company gets a PDF and a photo in its own form', () => {
   const images = [
     { label: 'PDF:', data: 'UERG', pdf: true },
     { label: 'Page 2:', data: 'SlBH' },
   ]
-  for (const p of PROVIDERS.filter((x) => ABILITIES[x.id].images)) {
+  for (const p of PROVIDERS) {
     const { body } = build(p, 'key', { system: 's', text: 'the text', max: 100, images }).init
     expect(jobFrom(p.id, body).images).toEqual(['UERG', 'SlBH'])
     expect(body.match(/application\/pdf/g)).toHaveLength(1)
     expect(body.match(/image\/jpeg/g)).toHaveLength(1)
   }
-  expect(ABILITIES.groq.images).toBe(false)
 })
 test('photos of one kind go together, a PDF goes a few pages at a time, and answers are not sent with the paper', async () => {
   const model = fakeModel({

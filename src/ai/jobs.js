@@ -87,11 +87,6 @@ export async function start(id, kind, using) {
     key = p && keyOf(p.id),
     able = p && abilities(p)
   if (!key) return false
-  // Asked to copy a page it cannot see, a model could make up an answer. So nothing is sent.
-  if (kind === 'read' && !able.images) {
-    put(id, { kind, problem: 'sight' })
-    return false
-  }
   const c = new AbortController(),
     doc = () => shelf.get(id),
     change = (fn) => shelf.change(id, fn)

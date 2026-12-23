@@ -150,7 +150,7 @@ const wanted = (text) =>
 const asked = (text) =>
   inTag('question', text).map((body) => ({ number: Number(/^Number (\d+)\./.exec(body)[1]), body }))
 
-/** A job, read back from the body of a request to any of the four companies. */
+/** A job, read back from the body of a request to any of the three companies. */
 export function jobFrom(id, body) {
   const b = JSON.parse(body)
   if (id === 'anthropic') {
@@ -171,19 +171,11 @@ export function jobFrom(id, body) {
       images: c ? c.filter((x) => x.type !== 'input_text').map((x) => (x.image_url ?? x.file_data).split(',')[1]) : [],
     }
   }
-  if (id === 'google') {
-    const c = b.contents[0].parts
-    return {
-      system: b.systemInstruction.parts[0].text,
-      schema: b.generationConfig.responseFormat?.text.schema,
-      text: c.at(-1).text,
-      images: c.filter((x) => x.inlineData).map((x) => x.inlineData.data),
-    }
-  }
+  const c = b.contents[0].parts
   return {
-    system: b.messages[0].content,
-    schema: b.response_format?.json_schema.schema,
-    text: b.messages[1].content,
-    images: [],
+    system: b.systemInstruction.parts[0].text,
+    schema: b.generationConfig.responseFormat?.text.schema,
+    text: c.at(-1).text,
+    images: c.filter((x) => x.inlineData).map((x) => x.inlineData.data),
   }
 }

@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { abilities } from '../../ai/abilities'
 import { toMark } from '../../ai/estimate'
 import { useAI } from '../../ai/keys'
 import { giveUp, needsAI } from '../../ai/mark-test'
@@ -7,7 +6,7 @@ import { pagesOf } from '../../ai/own-paper'
 import { acceptSheet, place, unclearIn } from '../../ai/read-pages'
 import { shelf } from '../../storage/tests'
 import { Dialog } from '../../ui/kit'
-import { plural, setUpKey, using } from './kit'
+import { plural, using } from './kit'
 import { GetMarks } from './marking'
 import { Maths } from './maths'
 import { PageDialog } from './photos'
@@ -22,7 +21,6 @@ export function Check({ doc }) {
     unread = pages.filter((x) => x.state !== 'done').length,
     missed = pages.reduce((a, x) => a + (x.missed?.length ?? 0), 0),
     unclear = doc.questions.reduce((a, q) => a + (q.options ? 0 : unclearIn(answers[q.n]?.text)), 0),
-    drawn = doc.questions.some((q) => q.points?.some((x) => x.diagram) && answers[q.n]?.drawn?.length),
     next = acceptSheet(doc)
   const sheet = (fn) => shelf.change(doc.id, (d) => (d.stage === 'check' ? { ...d, sheet: fn(d.sheet) } : d)),
     put = (n, x) =>
@@ -157,14 +155,6 @@ export function Check({ doc }) {
         {loose.length > 0 && (
           <p className="notice" role="status">
             First choose a question for {plural(loose.length, 'loose answer')} at the top.
-          </p>
-        )}
-        {drawn && p && !abilities(p).images && (
-          <p className="notice">
-            {p.name} cannot see drawings, so they would get no marks.{' '}
-            <button className="ghost" onClick={setUpKey}>
-              Use another provider
-            </button>
           </p>
         )}
         {needsAI(next) ? (

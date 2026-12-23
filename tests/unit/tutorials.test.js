@@ -9,7 +9,6 @@ const HOME = {
   anthropic: /^(platform|support)\.claude\.com$/,
   openai: /^(platform|help)\.openai\.com$/,
   google: /^(aistudio|accounts)\.google\.com$/,
-  groq: /^console\.groq\.com$/,
 }
 const all = await Promise.all(
   PROVIDERS.map(async (p) => [p, (await import(`../../src/ai/tutorials/${p.id}.js`)).default]),
@@ -22,7 +21,6 @@ test('each provider has three tutorials, and a free key comes before any payment
     expect(x.checked).toBe(p.checked)
     expect(!!x.money.optional).toBe(!!p.free)
   }
-  expect(all.find(([p]) => p.id === 'groq')[1].money.title).toBe('Upgrade to paid')
 })
 test('every step is either a practice screen with one thing to do, or text, and links only to its own company', () => {
   for (const [p, x] of all)

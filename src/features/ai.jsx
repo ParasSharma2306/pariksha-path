@@ -319,16 +319,16 @@ function Setup({ say, onLesson, onDone, back }) {
           <section className="stack">
             <h3>Choose a company</h3>
             <p>
-              You need your own API key. You pay the company, never us.{' '}
+              You need your own API key. Any cost is paid to the company, never to us.{' '}
               <b>{ai.adult ? 'Claude Pro and ChatGPT Plus do' : 'ChatGPT Plus does'} not include API use.</b>
               {ai.adult === false && ' Companies that only allow adults are not shown.'}
             </p>
-            <Group title="Paid" list={shown.filter((x) => !x.free)} pick={p} onPick={choose} keys={ai.keys} />
             {shown.some((x) => x.free) ? (
-              <Group title="Free options" list={shown.filter((x) => x.free)} pick={p} onPick={choose} keys={ai.keys} />
+              <Group title="Free" list={shown.filter((x) => x.free)} pick={p} onPick={choose} keys={ai.keys} />
             ) : (
               <p className="notice">No free option allows your age. Copy for AI is always free and needs no key.</p>
             )}
+            <Group title="Paid" list={shown.filter((x) => !x.free)} pick={p} onPick={choose} keys={ai.keys} />
             <Prices list={shown} />
           </section>
           {p && <KeyForm key={p.id} p={p} saved={ai.keys[p.id]} say={say} onLesson={onLesson} onDone={onDone} />}
@@ -355,7 +355,7 @@ const Group = ({ title, list, pick, onPick, keys }) => (
       <button key={x.id} aria-pressed={x === pick} onClick={() => onPick(x.id)}>
         <b>{x.name}</b>
         <small>by {x.company}</small>
-        {x.recommended && <small className="good">Recommended: good quality for the price</small>}
+        {x.recommended && <small className="good">Recommended: free, within a daily limit</small>}
         {keys[x.id] && <small className="good">Key saved</small>}
       </button>
     ))}
@@ -407,24 +407,21 @@ function KeyForm({ p, saved, say, onLesson, onDone }) {
   const list = useTutorials(p)
   const [key, setKey] = useState(''),
     [agree, setAgree] = useState(false)
-  const pays =
-    p.minimum === null
-      ? 'You buy credit first. The Billing page shows the smallest amount.'
-      : p.minimum
-        ? `Paid use starts with at least $${p.minimum} of credit.`
-        : 'Paid use is billed after you use it.'
   return (
     <section className="stack key-form" aria-label={`${p.name} key`}>
       <h3>{p.name}</h3>
       <p>
         Age rule: {p.age}. <Out href={p.links.age}>Read the rule</Out>
       </p>
-      <p>{pays} Set a low spending limit on their site too, in case someone else gets your key.</p>
       {p.free && (
         <p>
           {p.free.text} <Out href={p.free.where}>See the limits</Out>
         </p>
       )}
+      <p>
+        Paid use starts with at least ${p.minimum} of credit. Set a low spending limit on their site too, in case
+        someone else gets your key.
+      </p>
       {p.warning && <p className="notice">{p.warning}</p>}
       <TutorialList p={p} list={list} onOpen={(id) => onLesson({ id, p, list })} />
       {saved ? (

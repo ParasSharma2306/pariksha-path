@@ -31,11 +31,21 @@ export function clean(x) {
 let now = null
 const ls = new Set()
 function load() {
+  let saved
   try {
-    return clean(JSON.parse(localStorage.getItem(PLACE)))
+    saved = JSON.parse(localStorage.getItem(PLACE))
   } catch {
     return blank()
   }
+  const out = clean(saved)
+  // A key for a company the app no longer offers is deleted, not only ignored.
+  if (Object.keys(saved?.keys ?? {}).length > Object.keys(out.keys).length)
+    try {
+      localStorage.setItem(PLACE, JSON.stringify(out))
+    } catch {
+      // The browser would not save. The next change tries again.
+    }
+  return out
 }
 const get = () => (now ??= load())
 /** Returns false if the browser would not keep it. The app then works until the page is closed. */

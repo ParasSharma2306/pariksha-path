@@ -11,10 +11,9 @@ const REPLY = {
   anthropic: (text) => ({ content: [{ type: 'text', text }], stop_reason: 'end_turn', usage }),
   openai: (text) => ({ output: [{ type: 'message', content: [{ type: 'output_text', text }] }], usage }),
   google: (text) => ({ candidates: [{ content: { parts: [{ text }] }, finishReason: 'STOP' }] }),
-  groq: (text) => ({ choices: [{ message: { content: text }, finish_reason: 'stop' }] }),
 }
 /**
- * Stands in for all four companies with a model that does the sums. Nothing reaches the internet.
+ * Stands in for all three companies with a model that does the sums. Nothing reaches the internet.
  * `twist` returns a changed reply, `{ status, json }` for an error, or `{ raw }` for text that is not JSON.
  */
 async function mock(context, options = {}) {
@@ -531,7 +530,7 @@ test('if photos cannot be saved the student is told, and can still get marks', a
   await expect(page.getByText('could not be saved')).toHaveCount(0)
   expect(seen.calls.filter((c) => c.kind === 'read')).toHaveLength(1)
 })
-test('a model that reads only text shows photo upload in grey with the reason, and is never asked to read one', async ({
+test('without a key, half way through, photos are kept, upload is grey with the reason, and nothing is sent', async ({
   page,
   context,
 }) => {
@@ -544,29 +543,20 @@ test('a model that reads only text shows photo upload in grey with the reason, a
   await page.getByLabel('Choose photos').setInputFiles(await takePhoto(page))
   await page.getByRole('button', { name: 'Read 1 page' }).click()
   await expect(page.getByRole('alert')).toContainText('There is no credit left on this account.')
-  // The student moves to a provider that cannot see, half way through.
-  const use = (id) =>
-    page.evaluate((id) => {
-      const ai = JSON.parse(localStorage.getItem('pariksha-ai'))
-      localStorage.setItem('pariksha-ai', JSON.stringify({ ...ai, using: id, keys: { ...ai.keys, groq: 'gsk-x' } }))
-    }, id)
-  const again = async () => {
-    await page.waitForTimeout(500)
-    await page.reload()
-    await openTests(page)
-    await page.locator('.test').click()
-  }
-  await use('groq')
-  await again()
+  // The student deletes the key, half way through.
+  await page.evaluate(() => localStorage.removeItem('pariksha-ai'))
+  await page.waitForTimeout(500)
+  await page.reload()
+  await openTests(page)
+  await page.locator('.test').click()
   failing = false
   const before = seen.calls.length
-  await page.getByRole('button', { name: 'Continue' }).click()
-  await expect(page.getByRole('alert')).toContainText('This provider reads only text, so it cannot read photos.')
+  await expect(page.getByRole('button', { name: 'Set up a key' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Continue' })).toHaveCount(0)
   await page.getByRole('button', { name: 'Change my photos' }).click()
-  await expect(page.getByText('Groq reads only text, so it cannot read photos.')).toBeVisible()
+  await expect(page.getByText('You have not set one up yet.')).toBeVisible()
   await expect(page.getByText('1 photo is kept here until then.')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Add photos', exact: true })).toBeDisabled()
-  await expect(page.getByRole('button', { name: 'Change provider' })).toBeVisible()
   await expect(page.locator('.ai-tests input[type="file"]')).toHaveCount(0)
   expect(seen.calls).toHaveLength(before)
   await page.getByRole('button', { name: 'Delete the photos' }).click()

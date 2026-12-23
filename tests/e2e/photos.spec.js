@@ -55,20 +55,13 @@ test('the card on Practice explains what is missing, and never just hides photos
   await page.goBack()
   await expect(card).toBeVisible()
 
-  await use(page, 'groq')
-  await page.reload()
-  await card.getByRole('button', { name: 'Add photos' }).click()
-  await expect(page.getByText('Groq reads only text, so it cannot read photos.')).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Photo of my answers' })).toBeDisabled()
-  await expect(page.getByRole('button', { name: 'Change provider' })).toBeVisible()
-  await page.locator('.ai-tests').getByRole('button', { name: 'Practice' }).click()
   // The choice when making a test is grey too, with the reason.
   await page.getByRole('button', { name: 'Open AI tests' }).click()
   await page.getByRole('button', { name: 'Make a new test' }).click()
   await page.getByLabel('Type of question').getByRole('button', { name: 'Written' }).click()
   await expect(page.getByRole('button', { name: 'Write on paper' })).toBeDisabled()
-  await expect(page.getByText('To write on paper: Groq reads only text')).toBeVisible()
-  await clean(page, 'make a test with Groq')
+  await expect(page.getByText('To write on paper: Photos are read by an AI company')).toBeVisible()
+  await clean(page, 'make a test without a key')
   expect(seen.bodies).toEqual([])
 })
 

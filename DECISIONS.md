@@ -59,3 +59,12 @@ A short log of choices made while finishing the app, so they can be questioned l
 - **Found and fixed:** a long word in a name pushed rows off the screen in about ten places, scores broke over three lines, and a button was stretched across the desktop page. A test now covers long names.
 - **A damaged backup is refused** before it replaces good data. The check is loose on purpose: refusing a real backup is worse than one odd entry.
 - **Labels on the Marks Map** start with the group's name and not with the marks shown first. A name is what a voice user says and what a screen reader user looks for.
+
+## AI companies (23 December 2026)
+
+- **Gemini is the recommended one,** in place of Claude and ChatGPT. It is the only one with free use, and it is good enough for short, fixed jobs. This is the owner's judgement, made before the comparison was run. It is listed first and is still shown only to adults, as Google's terms say. Under 18, nothing is recommended, because only ChatGPT is allowed.
+- **It is called "Gemini" in the app,** not "Google AI Studio", because students know that name. The tutorials still name the site where the key is made.
+- **Groq is gone.** Its model read only text, so photos did not work, and Gemini is free too. The code for a model that cannot see went with it. A Groq key saved in a browser is deleted the next time the app opens there.
+- **The code for limits by the minute and by the day stays,** although no company uses it now. It is there for Google's free limits, once somebody has read them after signing in.
+- **`gemini-3.1-flash-lite` and not a newer one,** because it is stable, costs less than `gemini-3.5-flash-lite` for a student who pays, and stays on at least until 7 May 2027, after the last main exam.
+- **Facts about the models are in [docs/MODELS.md](docs/MODELS.md),** with sources. A test compares its models and prices, and those in the README, with the app.

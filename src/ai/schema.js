@@ -1,4 +1,4 @@
-/** Short ways to write the few kinds of JSON Schema all four providers accept. Everything in an object is required. */
+/** Short ways to write the few kinds of JSON Schema all three providers accept. Everything in an object is required. */
 export const text = { type: 'string' }
 export const whole = { type: 'integer' }
 export const number = { type: 'number' }

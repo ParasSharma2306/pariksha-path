@@ -2,19 +2,19 @@
 
 ## Needs people first
 
-- [ ] **Review the 34 generators.** None has a reviewer, so the public Practice tab says "not available yet". One named reviewer each. [docs/REVIEWING.md](docs/REVIEWING.md) has the steps and a post for Reddit.
+- [ ] **Review the 35 generators.** None has a reviewer, so the public Practice tab says "not available yet". One named reviewer each. [docs/REVIEWING.md](docs/REVIEWING.md) has the steps and a post for Reddit.
 - [ ] Review the draft cards in `9-041`, `10-041`, `10-241`, `10-086`, `11-041`, `12-041` and `12-042`. Two reviewers each.
 - [ ] Host the preview build at an address that is not linked from the site, so that teachers can open the review page.
 - [ ] Write and review case-study questions. The full whole-paper mode needs them.
 
 ## AI help
 
-- [ ] **Run `node scripts/compare-ai.mjs` with your own keys and read `ai-comparison.md`.** Claude and ChatGPT already say "Recommended: good quality for the price". That was the owner's choice on 22 December 2026, before any comparison. If either is clearly worse, set `recommended: false` for it in `src/ai/providers.js`.
-- [ ] **Google's terms.** They say you will not use the API in a site "likely to be accessed by individuals under the age of 18". This site is for school students. Google is shown only to people who say they are 18 or older, which was the owner's decision on 22 December 2026, but the clause is about the site and not the user. If Google objects, remove its entry from `src/ai/providers.js`, then its tutorials and tests.
+- [ ] **Run `node scripts/compare-ai.mjs` with your own keys and read `ai-comparison.md`.** Gemini says "Recommended: free, within a daily limit". That was the owner's choice on 23 December 2026, because it is free and good enough, before any comparison. If it turns out clearly worse, set `recommended: false` for it in `src/ai/providers.js`.
+- [ ] **Google's terms.** They say you will not use the API in a site "likely to be accessed by individuals under the age of 18", and that it is for professional or business purposes, "not for consumer use". This site is for school students. Google is shown only to people who say they are 18 or older, which was the owner's decision on 22 December 2026, but the clause is about the site and not the user. Since 23 December 2026 it is also the recommended one, so this matters more. Ask Google, or decide if the risk is acceptable. If Google objects, remove its entry from `src/ai/providers.js`, then its tutorials and tests.
+- [ ] **Move to `gemini-3.5-flash-lite` before 7 May 2027.** That is the earliest day Google may switch off `gemini-3.1-flash-lite`. The last main exam is on 9 April 2027, but the second Class 10 exam could be later. [docs/MODELS.md](docs/MODELS.md) says how to change a model.
 - [ ] OpenAI's safety page advises against putting keys in browsers, because a site's own key could be stolen. Here each student uses their own key on their own device, but the risk is theirs. The app says so and suggests a spending limit.
-- [ ] Google's free limit for `gemini-3.1-flash-lite` is not on a public page. The app sends people to their own limits page.
-- [ ] Anthropic's smallest credit purchase is not on a public page. The app says the Billing page shows it.
-- [ ] Prices, limits, age rules and tutorial steps were checked on 22 December 2026. Check them again every few months.
+- [ ] Google's free limit for `gemini-3.1-flash-lite` is not on a public page. The app sends people to their own limits page. Sign in, look at https://aistudio.google.com/rate-limit, and fill in `minute` and `day` in `src/ai/abilities.js`. The app then stays inside the first and tells students the second.
+- [ ] Prices, limits, age rules and tutorial steps were checked on 22 December 2026, and the facts in `docs/MODELS.md` on 23 December 2026. Check them again every few months.
 
 ### Tutorial steps to check on the real sites
 
@@ -22,7 +22,7 @@ We could not see these pages without an account, so the tutorials describe them 
 
 - [ ] Claude Console: the sign-up pages after “Continue with email”
 - [ ] Claude Console: the name of the last button in the “Create key” form, and how your workspace is written under Scope
-- [ ] Claude Console: the “Buy credits” form and its smallest amount
+- [ ] Claude Console: the “Buy credits” form
 - [ ] Claude Console: the form after “Set limit”
 - [ ] OpenAI Platform: the sign-in and sign-up pages. They block automated visits, so we could not see them
 - [ ] OpenAI Platform: the fields and the last button of the “Create new secret key” form
@@ -34,11 +34,7 @@ We could not see these pages without an account, so the tutorials describe them 
 - [ ] Google AI Studio: the billing set-up form
 - [ ] Google AI Studio: how auto-reload is turned off inside “Manage auto-reload”
 - [ ] Google AI Studio: the form after “Edit spend cap”
-- [ ] GroqCloud: the sign-up pages after “Continue with email”
-- [ ] GroqCloud: the “Create API Key” form
-- [ ] GroqCloud: how a key is deleted on the API Keys page
-- [ ] GroqCloud: the upgrade button and the payment form
-- [ ] All four: how the copy button next to a new key looks, and the title of each window. The practice screens say “Copy”, which only OpenAI's help page confirms, and draw no window titles.
+- [ ] All three: how the copy button next to a new key looks, and the title of each window. The practice screens say “Copy”, which only OpenAI's help page confirms, and draw no window titles.
 - [ ] OpenAI: a card must belong to an adult, and a student must use their own key. Decide what a student under 18 should do if a parent pays, and say it in `openai.js`.
 
 ## AI tests

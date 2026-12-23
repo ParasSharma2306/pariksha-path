@@ -48,7 +48,6 @@ const WHY = {
   none: 'No question passed the checks. Try other chapters or another difficulty.',
   cap: 'This took more requests than expected, so it was stopped to protect your money.',
   stopped: 'Stopped. What was done is saved.',
-  sight: 'This provider reads only text, so it cannot read photos.',
 }
 /** Why a job stopped, with the ways to go on. */
 export function Stopped({ problem, onAgain, again = 'Continue', children }) {
@@ -65,7 +64,7 @@ export function Stopped({ problem, onAgain, again = 'Continue', children }) {
             {again}
           </button>
         )}
-        {(OFFER_OTHER.includes(problem) || ['key', 'workspace', 'sight'].includes(problem)) && (
+        {(OFFER_OTHER.includes(problem) || ['key', 'workspace'].includes(problem)) && (
           <button onClick={setUpKey}>{problem === 'key' ? 'Change the key' : 'Use another provider'}</button>
         )}
         {children}
